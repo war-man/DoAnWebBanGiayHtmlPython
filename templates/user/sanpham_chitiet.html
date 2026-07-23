@@ -1,69 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web bán mỹ phẩm</title>
-    <link href="../../static/css/style.css" rel="stylesheet" />
+    <title>{{ sanpham['TenSP'] }} - Shoe Store</title>
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 </head>
 <body>
-    <!-- JavaScript -->
-    <script>
-       $(document).on('click', '.add-to-cart', function () {
-    const masp = $(this).data('masp');
-    const tensp = $(this).data('tensp');
-    const gia = $(this).data('gia');
-    const anhsp = $(this).data('anhsp');
-
-    $.ajax({
-        url: "{{ url_for('add_to_cart') }}",
-        method: "POST",
-        data: {
-            masp: masp,
-            tensp: tensp,
-            gia: gia,
-            anhsp: anhsp
-        },
-        success: function (response) {
-            if (response.status === 'success') {
-                alert('Sản phẩm đã được thêm vào giỏ hàng!');
-                console.log(response.cart); // Debug giỏ hàng
-            }
-        },
-        error: function () {
-            alert('Có lỗi xảy ra, vui lòng thử lại.');
-        }
-    });
-});
-
-    </script>
     <!-- Header -->
     <header class="header navbar-area">
         <div class="topbar">
-            <i class="user"></i>
-            <span>Xin chào!</span>
+            <div class="user-greeting">
+                <i class="fas fa-store"></i> <span>Chào mừng bạn đến với Shoe Store!</span>
+            </div>
             <ul class="user-login">
                 {% if session.get('loggedin') %}
-                    <span>{{ session['username'] }}</span>
+                    <span><i class="fas fa-user-circle"></i> {{ session['username'] }}</span>
                     <li>
                         <a href="/dangxuat" id="logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
                     </li>
                 {% else %}
-                    <span>Chưa đăng nhập</span>
+                    <li>
+                        <a href="{{ url_for('dangnhap') }}"><i class="fas fa-sign-in-alt"></i> Đăng nhập</a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('dangky') }}"><i class="fas fa-user-plus"></i> Đăng ký</a>
+                    </li>
                 {% endif %}
             </ul>
         </div>
 
         <div class="main-nav">
-            <a href="#" class="logo">
-                <img src="../../static/img/logomypham.png" alt="Logo" />
+            <a href="{{ url_for('trangchu') }}" class="logo">
+                <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store Logo" onerror="this.src='/static/img/default_shoe.png'" style="max-height: 50px;" />
             </a>
-            <form class="search-bar" action="#" method="get">
-                <input type="text" name="searchQuery" id="searchQuery" placeholder="Tìm kiếm..." />
+            <form class="search-bar" action="/trangchu" method="post">
+                <input type="text" name="search" id="search" placeholder="Tìm kiếm..." />
                 <button type="submit"><i class="fas fa-search"></i></button>
             </form>
 
@@ -73,12 +47,12 @@
                     <li><a href="{{ url_for('sanphamus') }}">Sản phẩm</a></li>
                     <li><a href="{{ url_for('lienhe') }}">Liên hệ</a></li>
                     <li>
-                        <a href="{{ url_for('cart') }}">
+                        <a href="{{ url_for('cart') }}" title="Giỏ hàng">
                             <i class="fas fa-shopping-cart"></i>
                         </a>
                     </li>
                     <li>
-                        <a href="{{ url_for('lsdonhang') }}">
+                        <a href="{{ url_for('lsdonhang') }}" title="Đơn hàng">
                             <i class="fas fa-box"></i>
                         </a>
                     </li>
@@ -86,276 +60,120 @@
             </nav>            
         </div>
     </header>
+
     <!------------- Chi tiết sản phẩm -------------->  
-<div class="product-container">
-    <div class="product-image">
-        <img src="/static/img/{{ sanpham['AnhSP'] }}" alt="{{ sanpham['TenSP'] }}">
-    </div>
-    <div class="product-info">
-        <h2>{{ sanpham['TenSP'] }}</h2>
-        <p>Thương hiệu: {{ sanpham['TenTH'] }}</p>
-        <p>Loại sản phẩm: {{ sanpham['TenLoai'] }}</p>
-        <div class="price-info">
-            <p>Giá gốc: {{ "{:,.0f}".format(sanpham['Gia']) }} VND</p>
+    <div class="product-container">
+        <div class="product-image">
+            <img src="/static/img/{{ sanpham['AnhSP'] or 'default_shoe.png' }}" alt="{{ sanpham['TenSP'] }}" onerror="this.src='/static/img/default_shoe.png'">
         </div>
-        <div class="quantity-selector">
-            <p>Số lượng:</p>
-            <div class="quantity-controls">
-                <button class="quantity-minus">-</button>
-                <input id="product-quantity" type="number" value="1" min="1" max="{{ sanpham['SoLuong'] }}">
-                <button class="quantity-plus">+</button>
+        <div class="product-info">
+            <h2>{{ sanpham['TenSP'] }}</h2>
+            <p class="brand-info">Thương hiệu: <strong>{{ sanpham['TenTH'] }}</strong></p>
+            <p class="category-info">Loại sản phẩm: <strong>{{ sanpham['TenLoai'] }}</strong></p>
+            
+            <div class="price-info">
+                <span class="sale-price">{{ "{:,.0f}".format(sanpham['Gia']) }} VNĐ</span>
+            </div>
+
+            <!-- Chọn Size nút bấm -->
+            <div class="size-picker-section">
+                <p><strong>Chọn Size Giày:</strong></p>
+                <div class="size-buttons" id="sizeButtonsContainer">
+                    {% set size_list = (sanpham['Size'] or '38, 39, 40, 41, 42, 43').split(',') %}
+                    {% for sz in size_list %}
+                        <button type="button" class="btn-size-item {% if loop.first %}selected{% endif %}" data-size="{{ sz.strip() }}">
+                            {{ sz.strip() }}
+                        </button>
+                    {% endfor %}
+                </div>
+                <input type="hidden" id="selected-size-val" value="{{ (size_list[0] or '40').strip() }}">
+            </div>
+
+            <div class="description-section" style="margin-top: 15px;">
+                <p><strong>Mô tả sản phẩm:</strong></p>
+                <p>{{ sanpham['MoTa'] }}</p>
+            </div>
+
+            <div class="action-buttons" style="margin-top: 20px;">
+                <button type="button" class="btn add-to-cart-detail" 
+                        data-masp="{{ sanpham['MaSP'] }}" 
+                        data-tensp="{{ sanpham['TenSP'] }}" 
+                        data-gia="{{ sanpham['Gia'] }}" 
+                        data-anhsp="{{ sanpham['AnhSP'] or 'default_shoe.png' }}">
+                    <i class="fas fa-cart-plus"></i> THÊM VÀO GIỎ HÀNG
+                </button>
             </div>
         </div>
-        <button type="button" class="add-to-cart" 
-                data-masp="{{ sanpham['MaSP'] }}" 
-                data-tensp="{{ sanpham['TenSP'] }}" 
-                data-gia="{{ sanpham['Gia'] }}" 
-                data-anhsp="{{ sanpham['AnhSP'] }}">
-                <i class="fas fa-cart-plus"></i> THÊM GIỎ HÀNG
-        </button>
     </div>
-</div>
 
     <!-------------- Các sản phẩm liên quan ---------------->
     <div class="related-products">
-        <h3>Sản phẩm liên quan</h3>
+        <h3>SẢN PHẨM LIÊN QUAN</h3>
         <div class="related-product-list">
             {% for sp in related_products %}
             <div class="related-product-item">
-                <a href="/sanpham/chi-tiet/{{ sp.MaSP }}">
-                    <img src="/static/img/{{ sp.AnhSP }}" alt="{{ sp.TenSP }}">
+                <a href="{{ url_for('chitiet_sanpham', masp=sp.MaSP) }}">
+                    <img src="/static/img/{{ sp.AnhSP or 'default_shoe.png' }}" alt="{{ sp.TenSP }}" onerror="this.src='/static/img/default_shoe.png'">
                     <p>{{ sp.TenSP }}</p>
-                    <p>{{ "{:,.0f}".format(sp.Gia) }} VND</p>
+                    <p class="price-text">{{ "{:,.0f}".format(sp.Gia) }} VNĐ</p>
                 </a>
             </div>
             {% endfor %}
         </div>
     </div>
+
     <!-- Footer -->
     <footer>
-        <div class="newsletter">
-            <div class="newsletter-left">
-                <h3>ĐĂNG KÝ ĐỂ NHẬN THÔNG TIN KHUYẾN MÃI</h3>
-            </div>
-            <div class="newsletter-right">
-                <div class="newsletter-input">
-                    <input type="email" placeholder="Nhập email của bạn...">
-                    <button>ĐĂNG KÝ</button>
-                </div>
-            </div>
-        </div>
         <div class="footer-content">
             <div class="footer-section">
-                <h4>ND COSMETIC</h4>
-                <p>Với kinh nghiệm hơn 10 năm trong sản xuất mỹ phẩm, ND Cosmetic tự hào là cung cấp mỹ hàng đầu tại Việt Nam.</p>
-                <p>Phương thức vận chuyển</p>
-                <p>Hướng dẫn đặt hàng</p>
-            </div>
-            <div class="footer-section">
-                <h4>VỀ CHÚNG TÔI</h4>
-                <ul>
-                    <li><a href="#">Giới thiệu về Shop Girls</a></li>
-                    <li><a href="#">Tuyển dụng</a></li>
-                    <li><a href="#">Chính sách bảo mật</a></li>
-                    <li><a href="#">Điều khoản sử dụng</a></li>
-                    <li><a href="#">Tin tức</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>CHÍNH SÁCH</h4>
-                <ul>
-                    <li><a href="#">Gửi yêu cầu hỗ trợ</a></li>
-                    <li><a href="#">Các câu hỏi thường gặp</a></li>
-                    <li><a href="#">Giao hàng nhanh miễn phí</a></li>
-                    <li><a href="#">Tin tức</a></li>
-                    <li><a href="#">Thương hiệu uy tín toàn cầu</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>HƯỚNG DẪN</h4>
-                <p><i class="fas fa-map-marker-alt"></i> 266 Đội Cấn, Ba Đình, Hà Nội</p>
-                <p><i class="fas fa-phone"></i> 190006750</p>
-                <p><i class="fas fa-envelope"></i> support@sapo.vn</p>
-                <div class="social-icons">
-                    <a href="#"><i class="fab fa-facebook"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-youtube"></i></a>
-                </div>
+                <h4>SHOE STORE</h4>
+                <p>Cửa hàng sản phẩm giày thể thao, sneaker uy tín chất lượng.</p>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; Bản quyền thuộc về Team VH</p>
+            <p>&copy; 2026 Bản quyền thuộc về SHOE STORE</p>
         </div>
     </footer> 
+
+    <script>
+        // Chọn size nút bấm
+        $(document).on('click', '.btn-size-item', function() {
+            $('.btn-size-item').removeClass('selected');
+            $(this).addClass('selected');
+            $('#selected-size-val').val($(this).data('size'));
+        });
+
+        // Add to cart
+        $(document).on('click', '.add-to-cart-detail', function () {
+            const masp = $(this).data('masp');
+            const tensp = $(this).data('tensp');
+            const gia = $(this).data('gia');
+            const anhsp = $(this).data('anhsp');
+            const size = $('#selected-size-val').val() || '40';
+
+            $.ajax({
+                url: "{{ url_for('add_to_cart') }}",
+                method: "POST",
+                data: {
+                    masp: masp,
+                    tensp: tensp,
+                    gia: gia,
+                    anhsp: anhsp,
+                    size: size
+                },
+                success: function (response) {
+                    if (response.status === 'login_required') {
+                        alert(response.message);
+                        window.location.href = response.redirect;
+                    } else if (response.status === 'success') {
+                        alert('Đã thêm sản phẩm ' + tensp + ' (Size ' + size + ') vào giỏ hàng!');
+                    }
+                },
+                error: function () {
+                    alert('Có lỗi xảy ra, vui lòng thử lại.');
+                }
+            });
+        });
+    </script>
 </body>
 </html>
-
-<style>
-   .product-container {
-  display: flex;
-  align-items: center;
-  padding: 20px;
-  border-radius: 8px;
-}
-
-.product-image {
-  flex-basis: 60%;
-  margin-right: 20px;
-}
-
-.product-image img {
-  width: 70%;
-  height: auto;
-  border-radius: 8px;
-  border: 2px solid #ddd; 
-  margin-top: 30px;
-}
-
-.related-products {
-    margin-top: 20px;
-    padding: 15px;
-    background-color: #f9f9f9;
-    border-radius: 8px;
-    font-size: 14px; /* Adjust the font size for smaller appearance */
-}
-
-.related-product-list {
-    display: flex;
-    gap: 10px; /* Decrease the gap between items */
-    justify-content: space-between;
-    flex-wrap: wrap; /* Allow the items to wrap into the next line if needed */
-}
-
-.related-product-item {
-    text-align: center;
-    flex: 1;
-    border: 1px solid #e0e0e0;
-    padding: 10px;
-    border-radius: 8px;
-    background-color: #fff;
-    transition: transform 0.2s, box-shadow 0.2s;
-    max-width: 150px; /* Limit the width of each item */
-    min-width: 120px; /* Set a minimum width */
-}
-
-.related-product-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.related-product-item img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 4px;
-    margin-bottom: 10px;
-}
-
-.related-product-item p {
-    font-size: 12px; /* Reduce the font size of the product name */
-    margin: 5px 0;
-    color: #000;
-}
-
-.related-product-item a{
-    text-decoration: none;
-    color: #000;
-}
-
-.product-info {
-  flex-basis: 60%;
-}
-h2{
-    margin-left: -420px;
-}
-
-.price-info {
-  display: flex;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.price-info p {
-  margin-right: 10px;
-}
-
-.sale-price {
-  color: #ff0000;
-  font-weight: bold;
-}
-
-.quantity-selector {
-  display: flex;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.quantity-selector p {
-  margin-right: 10px;
-}
-
-.quantity-controls {
-  display: flex;
-  align-items: center;
-}
-
-.quantity-controls button {
-  background-color: #f2f2f2;
-  border: none;
-  padding: 5px 10px;
-  cursor: pointer;
-}
-
-.quantity-controls input {
-  width: 50px;
-  text-align: center;
-  border: 1px solid #ccc;
-  padding: 5px;
-}
-
-.add-to-cart {
-  background-color: #f97085;
-  color: #fff;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 4px;
-  cursor: pointer;
-  margin-right: 10px;
-}
-.related-products {
-    margin-top: 20px;
-    padding: 20px;
-    background-color: #f9f9f9;
-    border-radius: 8px;
-}
-
-.related-product-list {
-    display: flex;
-    gap: 15px;
-    justify-content: space-between;
-}
-
-.related-product-item {
-    text-align: center;
-    flex: 1;
-    border: 1px solid #e0e0e0;
-    padding: 10px;
-    border-radius: 8px;
-    background-color: #fff;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.related-product-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.related-product-item img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 4px;
-    margin-bottom: 10px;
-}
-
-
-</style>

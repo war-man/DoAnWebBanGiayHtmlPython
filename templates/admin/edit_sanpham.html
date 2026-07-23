@@ -1,85 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <title>Chỉnh sửa sản phẩm</title>
+    <title>Chỉnh Sửa Sản Phẩm Giày</title>
 </head>
 <body>
-    <div class="container mt-5">
-        <h2 class="mb-4 text-center">Sửa sản phẩm</h2>
+    <div class="container mt-5" style="max-width: 650px;">
+        <h2 class="mb-4 text-center">Sửa Sản Phẩm Giày</h2>
 
         <form method="POST" enctype="multipart/form-data">
-            <!-- Product Name -->
+            <!-- Tên sản phẩm -->
             <div class="mb-3">
                 <label for="TenSP" class="form-label">Tên sản phẩm:</label>
                 <input type="text" name="TenSP" id="TenSP" class="form-control" value="{{ san_pham.TenSP }}" required>
             </div>
 
-            <!-- Product Type -->
-            <div class="mb-3">
-                <label for="MaLoai" class="form-label">Loại sản phẩm:</label>
-                <select name="MaLoai" id="MaLoai" class="form-select" required>
-                    {% for loai in loai_san_pham %}
-                    <option value="{{ loai.MaLoai }}" {% if loai.MaLoai == san_pham.MaLoai %}selected{% endif %}>
-                        {{ loai.TenLoai }}
-                    </option>
-                    {% endfor %}
-                </select>
+            <div class="row">
+                <!-- Danh mục -->
+                <div class="col-md-6 mb-3">
+                    <label for="MaLoai" class="form-label">Loại sản phẩm:</label>
+                    <select name="MaLoai" id="MaLoai" class="form-select" required>
+                        {% for loai in loai_san_pham %}
+                        <option value="{{ loai.MaLoai }}" {% if loai.MaLoai == san_pham.MaLoai %}selected{% endif %}>
+                            {{ loai.TenLoai }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Thương hiệu -->
+                <div class="col-md-6 mb-3">
+                    <label for="MaTH" class="form-label">Thương hiệu:</label>
+                    <select name="MaTH" id="MaTH" class="form-select" required>
+                        {% for th in thuong_hieu %}
+                        <option value="{{ th.MaTH }}" {% if th.MaTH == san_pham.MaTH %}selected{% endif %}>
+                            {{ th.TenTH }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
             </div>
 
-            <!-- Brand -->
-            <div class="mb-3">
-                <label for="MaTH" class="form-label">Thương hiệu:</label>
-                <select name="MaTH" id="MaTH" class="form-select" required>
-                    {% for th in thuong_hieu %}
-                    <option value="{{ th.MaTH }}" {% if th.MaTH == san_pham.MaTH %}selected{% endif %}>
-                        {{ th.TenTH }}
-                    </option>
-                    {% endfor %}
-                </select>
+            <div class="row">
+                <!-- Giá -->
+                <div class="col-md-4 mb-3">
+                    <label for="Gia" class="form-label">Giá (VNĐ):</label>
+                    <input type="number" name="Gia" id="Gia" class="form-control" value="{{ san_pham.Gia }}" required>
+                </div>
+
+                <!-- Số lượng -->
+                <div class="col-md-4 mb-3">
+                    <label for="SoLuong" class="form-label">Số lượng:</label>
+                    <input type="number" name="SoLuong" id="SoLuong" class="form-control" value="{{ san_pham.SoLuong }}" required>
+                </div>
+
+                <!-- Size -->
+                <div class="col-md-4 mb-3">
+                    <label for="Size" class="form-label">Các Size khả dụng:</label>
+                    <input type="text" name="Size" id="Size" class="form-control" value="{{ san_pham.Size or '38, 39, 40, 41, 42, 43' }}" required>
+                </div>
             </div>
 
-            <!-- Price -->
-            <div class="mb-3">
-                <label for="Gia" class="form-label">Giá:</label>
-                <input type="number" name="Gia" id="Gia" class="form-control" value="{{ san_pham.Gia }}" required>
-            </div>
-
-            <!-- Quantity -->
-            <div class="mb-3">
-                <label for="SoLuong" class="form-label">Số lượng:</label>
-                <input type="number" name="SoLuong" id="SoLuong" class="form-control" value="{{ san_pham.SoLuong }}" required>
-            </div>
-
-            <!-- Description -->
+            <!-- Mô tả -->
             <div class="mb-3">
                 <label for="MoTa" class="form-label">Mô tả:</label>
                 <textarea name="MoTa" id="MoTa" class="form-control" rows="3" required>{{ san_pham.MoTa }}</textarea>
             </div>
 
-            <!-- Product Image -->
+            <!-- Ảnh sản phẩm -->
             <div class="mb-3">
-                <label for="AnhSP" class="form-label">Ảnh sản phẩm:</label>
+                <label for="AnhSP" class="form-label">Ảnh sản phẩm (Chọn nếu muốn đổi ảnh):</label>
                 <input type="file" name="AnhSP" id="AnhSP" class="form-control" onchange="previewImage(event)">
                 <div class="mt-2">
-                    <img id="imagePreview" src="{{ url_for('static', filename='img/' + san_pham.AnhSP) }}" alt="Ảnh sản phẩm" style="width: 100px; height: auto;">
+                    <img id="imagePreview" src="{{ url_for('static', filename='img/' + (san_pham.AnhSP or 'default_shoe.png')) }}" alt="Ảnh sản phẩm" onerror="this.src='/static/img/default_shoe.png'" style="width: 100px; height: 100px; object-fit: cover; border-radius: 5px;">
                 </div>
             </div>
 
-            <!-- Action Buttons -->
-            <div class="button-wrapper">
-                <button type="submit" class="btn btn-primary">Lưu</button>
+            <!-- Thao tác -->
+            <div class="d-flex justify-content-end gap-2 mt-4">
                 <a href="{{ url_for('sanpham') }}" class="btn btn-secondary">Hủy</a>
+                <button type="submit" class="btn btn-primary">Lưu Thay Đổi</button>
             </div>
         </form>
     </div>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Image Preview Script -->
     <script>
         function previewImage(event) {
             const reader = new FileReader();
@@ -92,82 +98,5 @@
             }
         }
     </script>
-
-    <!-- Custom CSS -->
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #f4f7fa;
-        }
-
-        .container {
-            max-width: 600px;
-            background-color: #fff;
-            border-radius: 8px;
-            padding: 30px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        h2 {
-            color: #333;
-            font-size: 2rem;
-            margin-bottom: 30px;
-        }
-
-        .form-label {
-            font-weight: bold;
-            color: #555;
-        }
-
-        .form-control, .form-select {
-            border-radius: 4px;
-            border: 1px solid #ccc;
-            padding: 10px;
-            font-size: 1rem;
-        }
-
-        .btn-primary, .btn-secondary {
-            font-size: 1rem;
-            padding: 10px 20px;
-            border-radius: 5px;
-            transition: all 0.3s ease;
-        }
-
-        .btn-primary:hover {
-            background-color: #0056b3;
-            border-color: #004085;
-        }
-
-        .btn-secondary:hover {
-            background-color: #495057;
-            border-color: #343a40;
-        }
-
-        .form-control:focus, .form-select:focus {
-            border-color: #007bff;
-            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
-        }
-
-        .button-wrapper {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-            margin-top: 20px;
-        }
-
-        .button-wrapper .btn {
-            padding: 10px 20px;
-        }
-
-        .mt-2 {
-            margin-top: 10px;
-        }
-
-        #imagePreview {
-            width: 100px;
-            height: auto;
-            border-radius: 5px;
-        }
-    </style>
 </body>
 </html>

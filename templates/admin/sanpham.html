@@ -1,21 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <!-- Latest compiled and minified CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Latest compiled JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
-    
-    <title>Admin</title>
+    <title>Quản Lý Sản Phẩm Giày - Admin</title>
 </head>
 
 <body>
@@ -23,9 +16,9 @@
         <div class="logo">
             <ul class="menu">
                 <li>
-                    <a href="{{ url_for('thongke') }}" class="active">
+                    <a href="{{ url_for('thongke') }}">
                         <i class="fas fa-tachometer-alt"></i>
-                        <span>Trang chủ</span>
+                        <span>Thống kê</span>
                     </a>
                 </li>
                 <li>
@@ -47,9 +40,9 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{ url_for('sanpham') }}">
+                    <a href="{{ url_for('sanpham') }}" class="active">
                         <i class="fas fa-cube"></i> 
-                        <span>Sản phẩm</span>
+                        <span>Sản phẩm Giày</span>
                     </a>
                 </li>
                 <li>
@@ -68,277 +61,218 @@
         </div>
     </div>
     
-    <!------------- --------------------- Main content ---------------------------->
     <div class="main-content">
         <div class="header-wrapper">
             <div class="header-title">
-                <h2>Sản Phẩm</h2>
+                <h2>Quản Lý Sản Phẩm Giày</h2>
             </div>
             <div class="user-info">
                 <form method="GET" class="search-box">
                     <i class="fas fa-search"></i>
-                    <input type="text" name="search" placeholder="Tìm kiếm" value="{{ request.args.get('search', '') }}">
+                    <input type="text" name="search" placeholder="Tìm tên giày..." value="{{ request.args.get('search', '') }}">
                 </form>
                 
                 {% if session.get('loggedin') %}
                     <span>{{ session['username'] }}</span>
-                {% else %}
-                    <span>Chưa đăng nhập</span>
                 {% endif %}
             </div>
         </div>
-        <!--------- Nút thêm --------->
+
         <div class="themsanpham">
             <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProductModal">
-                <i class="fas fa-plus-circle"></i> Thêm sản phẩm
+                <i class="fas fa-plus-circle"></i> Thêm giày mới
             </button>
         </div>
-        <div class="dropdown">
-            <label for="thuonghieu-select">Lọc theo thương hiệu:</label>
-            <select id="thuonghieu-select" class="dropdown-select">
-                <option value="">Tất cả thương hiệu</option>
-                {% for th in thuong_hieu %}
-                <option value="{{ th.MaTH }}" {% if th.MaTH|string == request.args.get('thuonghieu') %}selected{% endif %}>
-                    {{ th.TenTH }}
-                </option>
-                {% endfor %}
-            </select>
+
+        <!-- Filters -->
+        <div class="d-flex gap-3 my-3">
+            <div class="dropdown">
+                <label for="thuonghieu-select">Lọc theo thương hiệu:</label>
+                <select id="thuonghieu-select" class="dropdown-select form-select">
+                    <option value="">Tất cả thương hiệu</option>
+                    {% for th in thuong_hieu %}
+                    <option value="{{ th.MaTH }}" {% if th.MaTH|string == request.args.get('thuonghieu') %}selected{% endif %}>
+                        {{ th.TenTH }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="dropdown">
+                <label for="loaisanpham-select">Lọc theo danh mục:</label>
+                <select id="loaisanpham-select" class="dropdown-select form-select">
+                    <option value="">Tất cả danh mục</option>
+                    {% for loai in loai_san_pham %}
+                    <option value="{{ loai.MaLoai }}" {% if loai.MaLoai|string == request.args.get('loaisanpham') %}selected{% endif %}>
+                        {{ loai.TenLoai }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
         </div>
         
-        <div class="dropdown">
-            <label for="loaisanpham-select">Lọc theo danh mục:</label>
-            <select id="loaisanpham-select" class="dropdown-select">
-                <option value="">Tất cả danh mục</option>
-                {% for loai in loai_san_pham %}
-                <option value="{{ loai.MaLoai }}" {% if loai.MaLoai|string == request.args.get('loaisanpham') %}selected{% endif %}>
-                    {{ loai.TenLoai }}
-                </option>
-                {% endfor %}
-            </select>
-        </div>
-        
-        
-        <!------------------------------ Form thêm sản phẩm ---------------------->
-        <!-- Add Product Modal -->
+        <!-- Modal Thêm sản phẩm -->
         <div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
-            <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                <h5 class="modal-title" id="addProductModalLabel">Thêm mới sản phẩm</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addProductModalLabel">Thêm Mới Sản Phẩm Giày</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form action="{{ url_for('sanpham') }}" method="POST" enctype="multipart/form-data">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="TenSP" class="form-label">Tên sản phẩm giày *</label>
+                                    <input type="text" class="form-control" id="TenSP" name="TenSP" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="Gia" class="form-label">Giá (VNĐ) *</label>
+                                    <input type="number" class="form-control" id="Gia" name="Gia" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="SoLuong" class="form-label">Số lượng tồn kho *</label>
+                                    <input type="number" class="form-control" id="SoLuong" name="SoLuong" value="50" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="Size" class="form-label">Các Size hỗ trợ (phân cách dấu phẩy) *</label>
+                                    <input type="text" class="form-control" id="Size" name="Size" value="38, 39, 40, 41, 42, 43" required>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="MaLoai" class="form-label">Danh mục giày *</label>
+                                    <select class="form-select" id="MaLoai" name="MaLoai">
+                                        {% for loai in loai_san_pham %}
+                                        <option value="{{ loai.MaLoai }}">{{ loai.TenLoai }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="MaTH" class="form-label">Thương hiệu *</label>
+                                    <select class="form-select" id="MaTH" name="MaTH">
+                                        {% for th in thuong_hieu %}
+                                        <option value="{{ th.MaTH }}">{{ th.TenTH }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="AnhSP" class="form-label">Ảnh sản phẩm (Để trống sẽ dùng ảnh mặc định):</label>
+                                <input type="file" class="form-control" id="AnhSP" name="AnhSP" onchange="previewImage(event)">
+                                <div class="mt-2">
+                                    <img id="imagePreview" src="/static/img/default_shoe.png" alt="Xem trước ảnh" style="width: 100px; height: auto;">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="MoTa" class="form-label">Mô tả chi tiết:</label>
+                                <textarea class="form-control" id="MoTa" name="MoTa" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                                <button type="submit" class="btn btn-primary">Thêm mới</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
-                <div class="modal-body">
-                <form action="{{ url_for('sanpham') }}" method="POST" enctype="multipart/form-data">
-                    <div class="mb-3">
-                        <label for="TenSP" class="form-label">Tên sản phẩm:</label>
-                        <input type="text" class="form-control" id="TenSP" name="TenSP" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="Gia" class="form-label">Giá:</label>
-                        <input type="number" class="form-control" id="Gia" name="Gia" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="SoLuong" class="form-label">Số lượng:</label>
-                        <input type="number" class="form-control" id="SoLuong" name="SoLuong" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="AnhSP" class="form-label">Ảnh sản phẩm:</label>
-                        <input type="file" class="form-control" id="AnhSP" name="AnhSP" onchange="previewImage(event)">
-                    </div>
-                    <div class="mt-2">
-                        <img id="imagePreview" src="#" alt="Ảnh sản phẩm" style="width: 100px; height: auto; display: none;">
-                    </div>                    
-                    <div class="mb-3">
-                    <label for="MaLoai" class="form-label">Loại sản phẩm:</label>
-                    <select class="form-control" id="MaLoai" name="MaLoai">
-                        {% for loai in loai_san_pham %}
-                        <option value="{{ loai.MaLoai }}">{{ loai.TenLoai }}</option>
-                        {% endfor %}
-                    </select>
-                    </div>
-                    <div class="mb-3">
-                    <label for="MaTH" class="form-label">Thương hiệu:</label>
-                    <select class="form-control" id="MaTH" name="MaTH">
-                        {% for th in thuong_hieu %}
-                        <option value="{{ th.MaTH }}">{{ th.TenTH }}</option>
-                        {% endfor %}
-                    </select>
-                    </div>
-                    <div class="mb-3">
-                        <label for="MoTa" class="form-label">Mô tả:</label>
-                        <textarea class="form-control" id="MoTa" name="MoTa" rows="3"></textarea>
-                    </div>
-                    <div class="button-wrapper">
-                        <button type="submit" class="btn btn-primary">Thêm mới</button>
-                        <a href="{{ url_for('sanpham') }}" class="btn btn-secondary">Hủy</a>
-                    </div>
-                </form>
-                </div>
-            </div>
             </div>
         </div>
-        <!---------------------------------------- Bang danh sach san pham ------------------------>
-        <div class="table-wrapper">
-            <h3 class="main-title"></h3>
+
+        <!-- Bảng danh sách sản phẩm -->
+        <div class="table-wrapper mt-3">
             <div class="table-container">
-                <table class="employee-table">
-                    <thead>
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
                         <tr>
-                            <th>#</th>
-                            <th>Mã sản phẩm</th>
-                            <th>Tên sản phẩm</th>
+                            <th>Mã</th>
                             <th>Ảnh</th>  
-                            <th>Giá tiền</th>    
-                            <th>Số lượng</th>
-                            <th>Mô tả</th>
-                            <th>Thương hiệu</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Giá (VNĐ)</th>    
+                            <th>Size khả dụng</th>
+                            <th>Kho</th>
                             <th>Danh mục</th>
-                            <th>Sửa</th>
-                            <th>Xóa</th>
+                            <th>Thương hiệu</th>
+                            <th>Thao tác</th>
                         </tr>
                     </thead>
                     <tbody>
                         {% for item in san_pham %}
                             <tr>
-                                <td>
-                                    <div class="custom-checkbox">
-                                        <input type="checkbox" id="checkbox{{ item.MaSP }}" />
-                                        <label for="checkbox{{ item.MaSP }}"></label>
-                                    </div>
-                                </td>
                                 <td>{{ item.MaSP }}</td>
-                                <td>{{ item.TenSP }}</td>
-                                <td><img src="{{ url_for('static', filename='img/' + item.AnhSP) }}" alt="{{ item.TenSP }}" width="50"></td>
-                                <td>{{ item.Gia|int }}</td>
+                                <td>
+                                    <img src="{{ url_for('static', filename='img/' + (item.AnhSP or 'default_shoe.png')) }}" alt="{{ item.TenSP }}" onerror="this.src='/static/img/default_shoe.png'" width="50" height="50" style="object-fit: cover; border-radius: 4px;">
+                                </td>
+                                <td class="fw-bold">{{ item.TenSP }}</td>
+                                <td class="text-danger fw-bold">{{ "{:,.0f}".format(item.Gia) }}</td>
+                                <td><span class="badge bg-secondary">{{ item.Size or '38-43' }}</span></td>
                                 <td>{{ item.SoLuong }}</td>
-                                <td>{{ item.MoTa }}</td>
                                 <td>{{ item.TenLoai }}</td> 
                                 <td>{{ item.TenTH }}</td> 
                                 <td>
-                                    <a href="{{ url_for('edit_sanpham', id=item.MaSP) }}">
-                                        <i class="fas fa-edit"></i> 
+                                    <a href="{{ url_for('edit_sanpham', id=item.MaSP) }}" class="btn btn-sm btn-outline-warning me-1">
+                                        <i class="fas fa-edit"></i>
                                     </a>
-                                </td>
-                                <td>
-                                    <a href="#" class="button delete" data-bs-toggle="modal" data-bs-target="#deleteModal{{ item.MaSP }}">
+                                    <a href="#" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ item.MaSP }}">
                                         <i class="fas fa-trash"></i>
                                     </a>
                                 </td>
                             </tr>
+
+                            <!-- Modal Delete -->
+                            <div class="modal fade" id="deleteModal{{ item.MaSP }}" tabindex="-1" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">Xác nhận xóa</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            Bạn có chắc chắn muốn xóa sản phẩm <strong>"{{ item.TenSP }}"</strong>?
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                                            <a href="{{ url_for('delete_sanpham', id=item.MaSP) }}" class="btn btn-danger">Xóa</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         {% endfor %}
                     </tbody>
                 </table>
             </div>
         </div>
-        <!-- Form xác nhận xóa sản phẩm -->
-        {% for item in san_pham %}
-        <div class="modal fade" id="deleteModal{{ item.MaSP }}" tabindex="-1" aria-labelledby="deleteModalLabel{{ item.MaSP }}" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="deleteModalLabel{{ item.MaSP }}">Xác nhận</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        Bạn có chắc chắn muốn xóa sản phẩm "{{ item.TenSP }}" không?
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                        <a href="{{ url_for('delete_sanpham', id=item.MaSP) }}" class="btn btn-danger">Xóa</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        {% endfor %}
-        <!-- The Modal for Edit -->
-        <div class="pagination">
-            <button class="page-btn" disabled>&laquo;</button>
-            <button class="page-btn active">1</button>
-            <button class="page-btn">2</button>
-            <button class="page-btn">3</button>
-            <button class="page-btn">&raquo;</button>
-        </div>
-        
     </div>
-      
+
+    <script>
+        document.getElementById('thuonghieu-select').addEventListener('change', function () {
+            const thuonghieu = this.value;
+            const loaisanpham = document.getElementById('loaisanpham-select').value;
+            window.location.href = `/sanpham?thuonghieu=${thuonghieu}&loaisanpham=${loaisanpham}`;
+        });
+
+        document.getElementById('loaisanpham-select').addEventListener('change', function () {
+            const loaisanpham = this.value;
+            const thuonghieu = document.getElementById('thuonghieu-select').value;
+            window.location.href = `/sanpham?thuonghieu=${thuonghieu}&loaisanpham=${loaisanpham}`;
+        });
+
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const output = document.getElementById('imagePreview');
+                output.src = reader.result;
+            };
+            if (event.target.files[0]) {
+                reader.readAsDataURL(event.target.files[0]);
+            }
+        }
+    </script>
 </body>
 </html>
-<script>
-    // Sự kiện thay đổi dropdown lọc
-    document.getElementById('thuonghieu-select').addEventListener('change', function () {
-        const thuonghieu = this.value;
-        const loaisanpham = document.getElementById('loaisanpham-select').value;
-        window.location.href = `/sanpham?thuonghieu=${thuonghieu}&loaisanpham=${loaisanpham}`;
-    });
-
-    document.getElementById('loaisanpham-select').addEventListener('change', function () {
-        const loaisanpham = this.value;
-        const thuonghieu = document.getElementById('thuonghieu-select').value;
-        window.location.href = `/sanpham?thuonghieu=${thuonghieu}&loaisanpham=${loaisanpham}`;
-    });
-
-    //Phân trang
-
-</script>
-
-<script>
-    function previewImage(event) {
-        const reader = new FileReader();
-        reader.onload = function() {
-            const output = document.getElementById('imagePreview');
-            output.src = reader.result;
-            output.style.display = 'block'; // Make the image visible
-        };
-        if (event.target.files[0]) {
-            reader.readAsDataURL(event.target.files[0]);
-        }
-    }
-</script>
-<style>
-     .button-wrapper {
-        display: flex;
-        justify-content: flex-end;  
-        gap: 10px;  
-        margin-top: 20px;  
-    }
-
-    .button-wrapper .btn {
-        width: auto;  
-        padding: 10px 20px; 
-    }
-    .alert-container {
-    margin-top: 20px;
-}
-
-.alert {
-    padding: 10px;
-    border-radius: 5px;
-    font-size: 16px;
-    margin-bottom: 15px;
-}
-
-.alert-success {
-    background-color: #d4edda;
-    color: #155724;
-    border: 1px solid #c3e6cb;
-}
-
-.alert-danger {
-    background-color: #f8d7da;
-    color: #721c24;
-    border: 1px solid #f5c6cb;
-}
-
-</style>
-
-<script>
-    // Function to hide flash messages after 2 seconds
-    window.onload = function() {
-        setTimeout(function() {
-            let alerts = document.querySelectorAll('.alert');
-            alerts.forEach(function(alert) {
-                alert.style.display = 'none';
-            });
-        }, 2000); // 2000ms = 2 seconds
-    };
-</script>

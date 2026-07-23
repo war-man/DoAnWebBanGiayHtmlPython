@@ -28,7 +28,7 @@ app.secret_key = os.urandom(24)  # Tạo secret_key ngẫu nhiên
 # Route cho trang chủ
 @app.route('/')
 def home():
-    return redirect(url_for('dangnhap'))  # Chuyển hướng đến trang danh mục
+    return redirect(url_for('trangchu'))  # Chuyển hướng trực tiếp đến trang chủ người dùng
 
 # Route cho trang danh mục
 @app.route('/danhmuc', methods=['GET', 'POST'])
@@ -181,20 +181,21 @@ def sanpham():
         ten_sp = request.form['TenSP']
         gia = request.form['Gia']
         so_luong = request.form['SoLuong']
+        size = request.form.get('Size', '38, 39, 40, 41, 42, 43')
         mo_ta = request.form['MoTa']
         ma_loai = request.form['MaLoai']
         ma_th = request.form['MaTH']
         
         # Xử lý upload hình ảnh
-        anh_sp = request.files['AnhSP'].filename if 'AnhSP' in request.files and request.files['AnhSP'].filename else None
-        if anh_sp:
+        anh_sp = request.files['AnhSP'].filename if 'AnhSP' in request.files and request.files['AnhSP'].filename else 'default_shoe.png'
+        if anh_sp and anh_sp != 'default_shoe.png':
             request.files['AnhSP'].save(os.path.join('static', 'img', anh_sp))
 
         # Thêm sản phẩm mới vào database
         cursor.execute("""
-            INSERT INTO SanPham (TenSP, Gia, SoLuong, MoTa, MaLoai, MaTH, AnhSP)
-            VALUES (%s, %s, %s, %s, %s, %s, %s)
-        """, (ten_sp, gia, so_luong, mo_ta, ma_loai, ma_th, anh_sp))
+            INSERT INTO SanPham (TenSP, Gia, SoLuong, Size, MoTa, MaLoai, MaTH, AnhSP)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+        """, (ten_sp, gia, so_luong, size, mo_ta, ma_loai, ma_th, anh_sp))
         mysql.connection.commit()
         flash('Sản phẩm đã được thêm thành công!', 'success')
         return redirect(url_for('sanpham'))
@@ -220,7 +221,7 @@ def sanpham():
     
     # Truy vấn sản phẩm
     query = """
-        SELECT SanPham.MaSP, SanPham.TenSP, SanPham.Gia, SanPham.SoLuong, 
+        SELECT SanPham.MaSP, SanPham.TenSP, SanPham.Gia, SanPham.SoLuong, SanPham.Size, 
                SanPham.AnhSP, SanPham.MoTa, 
                LoaiSanPham.TenLoai, 
                ThuongHieu.TenTH
@@ -259,6 +260,7 @@ def edit_sanpham(id):
         ma_th = request.form.get('MaTH')
         gia = request.form.get('Gia')
         so_luong = request.form.get('SoLuong')
+        size = request.form.get('Size', '38, 39, 40, 41, 42, 43')
         mo_ta = request.form.get('MoTa')
         anh_sp = request.files.get('AnhSP')  # Optional image upload
 
@@ -270,21 +272,22 @@ def edit_sanpham(id):
         else:
             # Get current image if no new image is uploaded
             cursor.execute("SELECT AnhSP FROM SanPham WHERE MaSP = %s", (id,))
-            filename = cursor.fetchone()[0]
+            row = cursor.fetchone()
+            filename = row['AnhSP'] if isinstance(row, dict) and 'AnhSP' in row else (row[0] if row else 'default_shoe.png')
 
-        # Update the product, only updating the image if changed, other info is updated if changed
+        # Update the product
         cursor.execute("""
             UPDATE SanPham 
-            SET TenSP = %s, MaLoai = %s, MaTH = %s, Gia = %s, SoLuong = %s, MoTa = %s, AnhSP = %s
+            SET TenSP = %s, MaLoai = %s, MaTH = %s, Gia = %s, SoLuong = %s, Size = %s, MoTa = %s, AnhSP = %s
             WHERE MaSP = %s
-        """, (ten_sp, ma_loai, ma_th, gia, so_luong, mo_ta, filename, id))
+        """, (ten_sp, ma_loai, ma_th, gia, so_luong, size, mo_ta, filename, id))
         mysql.connection.commit()
         flash('Sản phẩm đã được cập nhật thành công!', 'success')
         return redirect(url_for('sanpham'))
 
     # If GET request, retrieve current product data
     cursor.execute("""
-        SELECT SanPham.MaSP, SanPham.TenSP, SanPham.Gia, SanPham.SoLuong, 
+        SELECT SanPham.MaSP, SanPham.TenSP, SanPham.Gia, SanPham.SoLuong, SanPham.Size, 
                SanPham.AnhSP, SanPham.MoTa, SanPham.MaLoai, SanPham.MaTH,
                LoaiSanPham.TenLoai, ThuongHieu.TenTH
         FROM SanPham
@@ -697,7 +700,7 @@ def dangky():
             ))
             mysql.connection.commit()
             flash("Đăng ký thành công! Bạn có thể đăng nhập ngay bây giờ.", "success")
-            return redirect(url_for('login'))
+            return redirect(url_for('dangnhap'))
         except Exception as e:
             flash("Có lỗi xảy ra hoặc tài khoản/email đã tồn tại.", "error")
             print(e)
@@ -906,7 +909,7 @@ def chitiet_sanpham(masp):
         # Lấy chi tiết sản phẩm từ CSDL
         cursor = mysql.connection.cursor()
         cursor.execute("""
-            SELECT sp.MaSP, sp.TenSP, sp.Gia, sp.SoLuong, sp.AnhSP, sp.MoTa, lsp.TenLoai, th.TenTH, sp.MaLoai, sp.MaTH 
+            SELECT sp.MaSP, sp.TenSP, sp.Gia, sp.SoLuong, sp.Size, sp.AnhSP, sp.MoTa, lsp.TenLoai, th.TenTH, sp.MaLoai, sp.MaTH 
             FROM SanPham sp
             LEFT JOIN LoaiSanPham lsp ON sp.MaLoai = lsp.MaLoai
             LEFT JOIN ThuongHieu th ON sp.MaTH = th.MaTH
@@ -937,39 +940,45 @@ def chitiet_sanpham(masp):
 
 @app.route('/add_to_cart', methods=['POST'])
 def add_to_cart():
+    # Kiểm tra xem người dùng đã đăng nhập chưa
+    if not session.get('loggedin'):
+        return jsonify({
+            'status': 'login_required',
+            'message': 'Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng!',
+            'redirect': url_for('dangnhap')
+        })
+
     masp = request.form.get('masp')
     tensp = request.form.get('tensp')
     gia = request.form.get('gia')
     anhsp = request.form.get('anhsp')
+    size = request.form.get('size', '40').strip()
 
     try:
-        # Chuyển giá từ chuỗi sang số thực, rồi sang số nguyên
         gia_int = int(float(gia))
-    except ValueError:
-        return "Giá trị 'gia' không hợp lệ", 400  # Trả về lỗi nếu không chuyển được
+    except (ValueError, TypeError):
+        return jsonify({'status': 'error', 'message': "Giá trị 'gia' không hợp lệ"}), 400
 
-    # Kiểm tra xem sản phẩm đã có trong giỏ hàng chưa
+    # Kiểm tra xem sản phẩm cùng size đã có trong giỏ hàng chưa
     cart = session.get('cart', [])
     product_exists = False
     for item in cart:
-        if item['masp'] == masp:
+        if str(item['masp']) == str(masp) and str(item.get('size', '40')) == str(size):
             product_exists = True
             item['soluong'] += 1
             break
 
     if not product_exists:
-        # Nếu sản phẩm chưa có, thêm mới vào giỏ hàng
         cart.append({
             'masp': masp,
             'tensp': tensp,
-            'gia': gia_int,  # Giá đã được chuyển thành số nguyên
+            'gia': gia_int,
             'anhsp': anhsp,
-            'soluong': 1
+            'soluong': 1,
+            'size': size
         })
 
-    # Lưu lại giỏ hàng vào session
     session['cart'] = cart
-
     return jsonify({'status': 'success', 'cart': cart})
 
 #Route lưu dô session cart 
@@ -981,22 +990,18 @@ def cart():
 #Route sửa số lượng lưu dô session cart 
 @app.route('/update_cart', methods=['POST'])
 def update_cart():
-    # Lấy mã sản phẩm và số lượng từ request
     masp = request.form.get('masp')
+    size = request.form.get('size', '40')
     soluong = int(request.form.get('soluong'))
 
     if 'cart' in session:
         for item in session['cart']:
-            if item['masp'] == masp:
-                # Cập nhật số lượng và thành tiền
+            if str(item['masp']) == str(masp) and str(item.get('size', '40')) == str(size):
                 item['soluong'] = soluong
                 item['thanh_tien'] = item['gia'] * soluong
                 break
-
-        # Lưu lại session
         session.modified = True
 
-    # Sau khi xử lý, quay lại trang giỏ hàng
     return redirect('/cart')
 
 
@@ -1004,9 +1009,11 @@ def update_cart():
 @app.route('/delete_cart_item', methods=['POST'])
 def delete_cart_item():
     masp = request.form.get('masp')
+    size = request.form.get('size', '40')
 
     if 'cart' in session:
-        session['cart'] = [item for item in session['cart'] if item['masp'] != masp]
+        session['cart'] = [item for item in session['cart'] if not (str(item['masp']) == str(masp) and str(item.get('size', '40')) == str(size))]
+        session.modified = True
 
     return jsonify({'status': 'success'})
 
@@ -1052,11 +1059,11 @@ def checkout():
 
         # Chèn dữ liệu vào bảng ChiTietDonHang và cập nhật số lượng sản phẩm trong bảng SanPham
         for item in cart:
-            # Chèn chi tiết đơn hàng vào bảng ChiTietDonHang
+            item_size = item.get('size', '40')
             cur.execute("""
-                INSERT INTO ChiTietDonHang (MaDH, MaSP, SoLuong, DonGia)
-                VALUES (%s, %s, %s, %s)
-            """, (ma_dh, item['masp'], item['soluong'], item['gia']))
+                INSERT INTO ChiTietDonHang (MaDH, MaSP, SoLuong, DonGia, Size)
+                VALUES (%s, %s, %s, %s, %s)
+            """, (ma_dh, item['masp'], item['soluong'], item['gia'], item_size))
 
             # Cập nhật số lượng sản phẩm trong bảng SanPham
             cur.execute("""

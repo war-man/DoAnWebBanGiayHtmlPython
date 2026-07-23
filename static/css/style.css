@@ -29,16 +29,18 @@ body {
 }
 
 .topbar {
-    background: linear-gradient(22deg, rgb(255, 192, 201) 0%, rgb(255, 170, 181) 38%, rgb(255, 124, 144) 100%);
-    color: rgb(0, 0, 0);
+    background: linear-gradient(90deg, #111111 0%, #222222 100%);
+    color: #ffffff;
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
     align-items: center;
-    padding: 10px 20px;
+    padding: 8px 30px;
+    font-size: 13px;
 }
 
-.topbar .user {
-    margin-right: 10px;
+.topbar .user-greeting {
+    color: #ff5722;
+    font-weight: 600;
 }
 
 .topbar .user-login {
@@ -47,20 +49,22 @@ body {
     padding: 0;
     display: flex;
     align-items: center;
+    gap: 15px;
 }
 
 .topbar .user-login li {
-    margin-left: 20px;
+    margin-left: 0;
 }
 
 .topbar .user-login a {
-    color: rgb(0, 0, 0);
+    color: #ffffff;
     text-decoration: none;
     transition: color 0.3s ease;
+    font-weight: 600;
 }
 
 .topbar .user-login a:hover {
-    color: #FFB6C1;
+    color: #ff5722;
 }
 
 .topbar .user-login a i {
@@ -73,45 +77,41 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 2px 40px;
-    background: rgba(255,253,253,1);
+    padding: 8px 40px;
+    background: #ffffff;
+    border-bottom: 2px solid #f0f0f0;
 }
 
 .main-nav .logo img {
-    height: 80px;
+    height: 55px;
+    object-fit: contain;
 }
 
 .main-nav .search-bar {
     display: flex;
     align-items: center;
     flex-grow: 1;
-    margin: 0 20px;
-    background: #fff;
-    border-radius: 30px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 0 30px;
+    background: #f5f5f5;
+    border-radius: 25px;
+    border: 1px solid #e0e0e0;
     overflow: hidden;
-    max-width: 600px;
+    max-width: 500px;
 }
 
 .main-nav .search-bar input[type="text"] {
     flex-grow: 1;
-    padding: 10px 15px;
+    padding: 10px 18px;
     border: none;
-    border-radius: 30px 0 0 30px;
-    font-size: 16px;
+    background: transparent;
+    font-size: 14px;
     outline: none;
-    transition: border-color 0.3s ease;
-}
-
-.main-nav .search-bar input[type="text"]:focus {
-    border-color: #FFB6C1;
 }
 
 .main-nav .search-bar button {
-    background-color: #FFB6C1;
+    background-color: #ff5722;
     border: none;
-    border-radius: 0 30px 30px 0;
-    padding: 15px 20px;
+    padding: 12px 20px;
     cursor: pointer;
     transition: background-color 0.3s ease;
     display: flex;
@@ -121,11 +121,11 @@ body {
 
 .main-nav .search-bar button i {
     color: white;
-    font-size: 16px;
+    font-size: 15px;
 }
 
 .main-nav .search-bar button:hover {
-    background-color: #FF9C9F;
+    background-color: #e64a19;
 }
 
 .main-nav .navbar ul {
@@ -1636,7 +1636,200 @@ strong {
 }
 
 .bipbip {
-    color: #0c6e5b; /* Màu hồng */
+    color: #ff5722;
+}
+
+/* =========================================================
+   SHOE STORE CUSTOM MODERN STYLES
+========================================================= */
+.banners {
+    background: linear-gradient(135deg, #111111 0%, #262626 100%);
+    color: #ffffff;
+    padding: 50px 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    margin: 20px 0;
+}
+
+.box-left h2 span {
+    color: #ff5722;
+    font-size: 36px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.box-left p {
+    color: #cccccc;
+    font-size: 15px;
+    max-width: 500px;
+    margin: 15px 0 25px;
+    line-height: 1.6;
+}
+
+.btn-banner {
+    display: inline-block;
+    background: #ff5722;
+    color: #ffffff;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 87, 34, 0.4);
+}
+
+.btn-banner:hover {
+    background: #e64a19;
+    transform: translateY(-2px);
+}
+
+.danhmuch2 h2 {
+    font-weight: 800;
+    color: #111111;
+    border-left: 5px solid #ff5722;
+    padding-left: 15px;
+    margin: 30px 0 20px;
+    font-size: 22px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 25px;
+    padding: 15px 0;
+}
+
+.product-card {
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #eeeeee;
+    padding: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-color: #ff5722;
+}
+
+.product-img-wrapper {
+    display: block;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    background: #f9f9f9;
+}
+
+.product-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-img-wrapper img {
+    transform: scale(1.08);
+}
+
+.product-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 8px 0;
+    height: 40px;
+    overflow: hidden;
+}
+
+.product-title a {
+    color: #222222;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.product-title a:hover {
+    color: #ff5722;
+}
+
+.product-card .price {
+    color: #d32f2f;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 6px 0;
+}
+
+.size-selection {
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+.product-size-select {
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-size: 13px;
+    outline: none;
+}
+
+.btn.add-to-cart {
+    background-color: #111111;
+    color: #ffffff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s ease;
+}
+
+.btn.add-to-cart:hover {
+    background-color: #ff5722;
+}
+
+/* Detail page size picker buttons */
+.size-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.btn-size-item {
+    background: #f5f5f5;
+    border: 1.5px solid #dddddd;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-size-item:hover, .btn-size-item.selected {
+    background: #ff5722;
+    color: #ffffff;
+    border-color: #ff5722;
+}
+
+.add-to-cart-detail {
+    background: #ff5722;
+    color: #ffffff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.add-to-cart-detail:hover {
+    background: #e64a19;
 }
 /*--------------------- Gio hàng -------------------*/
 

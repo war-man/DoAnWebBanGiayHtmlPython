@@ -1,168 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web bán mỹ phẩm</title>
-    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.svg" />
-    <link href="../../static/css/style.css" rel="stylesheet" />
+    <title>Liên Hệ - Shoe Store</title>
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
 </head>
-
 <body>
     <!-- Header -->
     <header class="header navbar-area">
         <div class="topbar">
-            <i class="user"></i>
-            <span>Xin chào!</span>
+            <div class="user-greeting">
+                <i class="fas fa-store"></i> <span>Chào mừng bạn đến với Shoe Store!</span>
+            </div>
             <ul class="user-login">
                 {% if session.get('loggedin') %}
-                    <span>{{ session['username'] }}</span>
-                    <li>
-                        <a href="/dangxuat" id="logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
-                    </li>
+                    <span><i class="fas fa-user-circle"></i> {{ session['username'] }}</span>
+                    <li><a href="/dangxuat"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a></li>
                 {% else %}
-                    <span>Chưa đăng nhập</span>
+                    <li><a href="{{ url_for('dangnhap') }}"><i class="fas fa-sign-in-alt"></i> Đăng nhập</a></li>
                 {% endif %}
             </ul>
         </div>
-
         <div class="main-nav">
-            <a href="#" class="logo">
-                <img src="../../static/img/logomypham.png" alt="Logo" />
+            <a href="{{ url_for('trangchu') }}" class="logo">
+                <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store Logo" onerror="this.src='/static/img/default_shoe.png'" style="max-height: 50px;" />
             </a>
-            <form class="search-bar" action="#" method="get">
-                <input type="text" name="searchQuery" id="searchQuery" placeholder="Tìm kiếm..." />
-                <button type="submit"><i class="fas fa-search"></i></button>
-            </form>
-
             <nav class="navbar">
                 <ul>
                     <li><a href="{{ url_for('trangchu') }}">Trang chủ</a></li>
                     <li><a href="{{ url_for('sanphamus') }}">Sản phẩm</a></li>
-                    <li><a href="{{ url_for('lienhe') }}">Liên hệ</a></li>
-                    <li>
-                        <a href="{{ url_for('cart') }}">
-                            <i class="fas fa-shopping-cart"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ url_for('lsdonhang') }}">
-                            <i class="fas fa-box"></i>
-                        </a>
-                    </li>
+                    <li><a href="{{ url_for('lienhe') }}" class="active">Liên hệ</a></li>
+                    <li><a href="{{ url_for('cart') }}"><i class="fas fa-shopping-cart"></i></a></li>
+                    <li><a href="{{ url_for('lsdonhang') }}"><i class="fas fa-box"></i></a></li>
                 </ul>
             </nav>
         </div>
     </header>
-    <!-------- Liên hệ --------->
-    <div class="contact-container">
-        <div class="bannerlh">
-            <img src="../../static/img/lienhebanner.jpg" alt="Logo" />
-        </div>
-        <div class="contact-header">
-            <h1>Liên Hệ Với Chúng Tôi</h1>
-            <p>Nếu bạn có bất kỳ câu hỏi nào, hãy gửi thông tin cho chúng tôi hoặc ghé thăm văn phòng của chúng tôi trên bản đồ.</p>
-        </div>
-        <div class="contact-content">
-            <div class="contact-form">
-                <form>
-                    <label for="name">Họ và Tên:</label>
-                    <input type="text" id="name" name="name" placeholder="Nhập họ và tên của bạn" required>
-                    
-                    <label for="email">Email:</label>
-                    <input type="email" id="email" name="email" placeholder="Nhập email của bạn" required>
-                    
-                    <label for="email">Số điện thoại:</label>
-                    <input type="number" id="phone" name="phone" placeholder="Nhập số điện thoại của bạn" required>
 
-                    <label for="message">Nội dung:</label>
-                    <textarea id="message" name="message" rows="5" placeholder="Nhập nội dung liên hệ" required></textarea>
-                    
-                    <button type="submit">Gửi Tin Nhắn</button>
-                </form>
+    <div class="contact-container" style="max-width: 900px; margin: 40px auto; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+        <h2>THÔNG TIN LIÊN HỆ CỬA HÀNG GIÀY SHOE STORE</h2>
+        <div style="margin-top: 20px; display: flex; gap: 30px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 280px;">
+                <p><i class="fas fa-map-marker-alt" style="color: #ff5722;"></i> <strong>Địa chỉ:</strong> 266 Đội Cấn, Ba Đình, Hà Nội</p>
+                <p><i class="fas fa-phone" style="color: #ff5722;"></i> <strong>Hotline:</strong> 190006750 - 0987.654.321</p>
+                <p><i class="fas fa-envelope" style="color: #ff5722;"></i> <strong>Email:</strong> support@shoestore.vn</p>
+                <p><i class="fas fa-clock" style="color: #ff5722;"></i> <strong>Giờ mở cửa:</strong> 08:00 - 22:00 (Tất cả các ngày)</p>
             </div>
-            <div class="contact-map">
-                <!-- Nhúng Google Maps -->
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3924.0232398470407!2d105.6412427735466!3d10.419728765674847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x310a64d83b2792df%3A0x17bca5e601420f5a!2zVHLGsOG7nW5nIMSQ4bqhaSBo4buNYyDEkOG7k25nIFRow6Fw!5e0!3m2!1svi!2s!4v1732241975436!5m2!1svi!2s" 
-                    width="600" height="450" style="border:0;" 
-                    allowfullscreen="" loading="lazy" 
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
+            <div style="flex: 1; min-width: 280px;">
+                <h4>Gửi thông tin góp ý / thắc mắc:</h4>
+                <form action="#" method="post" style="margin-top: 10px;">
+                    <input type="text" placeholder="Họ và tên..." style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                    <input type="email" placeholder="Email của bạn..." style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                    <textarea placeholder="Nội dung lời nhắn..." rows="4" style="width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+                    <button type="button" onclick="alert('Cảm ơn bạn đã gửi lời nhắn cho Shoe Store!')" style="background: #ff5722; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold;">GỬI LỜI NHẮN</button>
+                </form>
             </div>
         </div>
     </div>
-    <!-- Footer -->
+
     <footer>
-        <div class="newsletter">
-            <div class="newsletter-left">
-                <h3>ĐĂNG KÝ ĐỂ NHẬN THÔNG TIN KHUYẾN MÃI</h3>
-            </div>
-            <div class="newsletter-right">
-                <div class="newsletter-input">
-                    <input type="email" placeholder="Nhập email của bạn...">
-                    <button>ĐĂNG KÝ</button>
-                </div>
-            </div>
-        </div>
-        <div class="footer-content">
-            <div class="footer-section">
-                <h4>ND COSMETIC</h4>
-                <p>Với kinh nghiệm hơn 10 năm trong sản xuất mỹ phẩm, ND Cosmetic tự hào là cung cấp mỹ hàng đầu tại Việt Nam.</p>
-                <p>Phương thức vận chuyển</p>
-                <p>Hướng dẫn đặt hàng</p>
-            </div>
-            <div class="footer-section">
-                <h4>VỀ CHÚNG TÔI</h4>
-                <ul>
-                    <li><a href="#">Giới thiệu về Shop Girls</a></li>
-                    <li><a href="#">Tuyển dụng</a></li>
-                    <li><a href="#">Chính sách bảo mật</a></li>
-                    <li><a href="#">Điều khoản sử dụng</a></li>
-                    <li><a href="#">Tin tức</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>CHÍNH SÁCH</h4>
-                <ul>
-                    <li><a href="#">Gửi yêu cầu hỗ trợ</a></li>
-                    <li><a href="#">Các câu hỏi thường gặp</a></li>
-                    <li><a href="#">Giao hàng nhanh miễn phí</a></li>
-                    <li><a href="#">Tin tức</a></li>
-                    <li><a href="#">Thương hiệu uy tín toàn cầu</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>HƯỚNG DẪN</h4>
-                <p><i class="fas fa-map-marker-alt"></i> 266 Đội Cấn, Ba Đình, Hà Nội</p>
-                <p><i class="fas fa-phone"></i> 190006750</p>
-                <p><i class="fas fa-envelope"></i> support@sapo.vn</p>
-                <div class="social-icons">
-                    <a href="#"><i class="fab fa-facebook"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-youtube"></i></a>
-                </div>
-            </div>
-        </div>
         <div class="footer-bottom">
-            <p>&copy; Bản quyền thuộc về Team VH</p>
+            <p>&copy; 2026 Bản quyền thuộc về SHOE STORE</p>
         </div>
     </footer>
 </body>
-
 </html>
-<style>
-    .bannerlh {
-        text-align: center; /* Căn giữa nội dung */
-        margin: 10px 0; /* Khoảng cách trên và dưới */
-    }
-
-    .bannerlh img {
-        max-width: 100%; /* Đảm bảo hình ảnh không vượt quá chiều rộng */
-        height: auto; /* Đảm bảo tỷ lệ khung hình */
-    }
-</style>
