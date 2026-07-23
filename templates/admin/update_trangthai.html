@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sửa Trạng thái Đơn Hàng</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css">
+</head>
+<body>
+
+<div class="container mt-5">
+    <h3>Sửa trạng thái</h3>
+    <form method="POST">
+        <div class="mb-3">
+            <label for="statusSelect" class="form-label">Chọn trạng thái:</label>
+            <select class="form-select" name="trangthai" id="statusSelect">
+                <option value="Chờ xử lý" {% if don_hang.TrangThai == 'Chờ xử lý' %}selected{% endif %}>Chờ xử lý</option>
+                <option value="Đang giao hàng" {% if don_hang.TrangThai == 'Đang giao hàng' %}selected{% endif %}>Đang giao hàng</option>
+                <option value="Hoàn thành" {% if don_hang.TrangThai == 'Hoàn thành' %}selected{% endif %}>Hoàn thành</option>
+                <option value="Đã hủy" {% if don_hang.TrangThai == 'Đã hủy' %}selected{% endif %}>Đã hủy</option>
+            </select>
+        </div>
+        <div class="button-wrapper">
+            <button type="submit" class="btn btn-primary">Cập nhật</button>
+            <a href="{{ url_for('donhang') }}" class="btn btn-secondary">Hủy</a>
+        </div>        
+    </form>
+</div>
+
+</body>
+</html>
+<style>
+    body {
+        background-color: #f4f7fc;
+        font-family: 'Arial', sans-serif;
+    }
+    .container {
+        background-color: #ffffff;
+        border-radius: 8px;
+        padding: 40px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        max-width: 600px;
+        margin-top: 50px;
+    }
+    h3 {
+        font-weight: bold;
+        margin-bottom: 30px;
+        text-align: center;
+        color: #333;
+    }
+    .form-label {
+        font-weight: bold;
+    }
+    .form-select {
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        padding: 12px;
+        font-size: 16px;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .form-select:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 8px rgba(0, 123, 255, 0.25);
+    }
+    .btn {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: background-color 0.3s;
+    }
+    .btn-primary {
+        background-color: #007bff;
+        border: none;
+    }
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+    .btn-secondary {
+        background-color: #6c757d;
+        border: none;
+    }
+    .btn-secondary:hover {
+        background-color: #5a6268;
+    }
+    .button-wrapper {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px; 
+        margin-top: 20px; 
+    }
+
+    .button-wrapper .btn {
+        width: auto; 
+        padding: 10px 20px; 
+        
+    }
+</style>

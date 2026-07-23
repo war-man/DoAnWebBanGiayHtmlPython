@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{url_for('static', filename='css/admin.css')}}">
+    <style>
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 600px;
+            background-color: #ece8e8;
+        }
+
+        .register__form {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            color: #444444;
+            box-sizing: border-box;
+            margin: 20px;
+        }
+
+        .register__form img {
+            max-width: 150px;
+            margin-bottom: 1rem;
+        }
+
+        .form__heading {
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            color: #FFB6C1;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input {
+            padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+            border-radius: 0.25rem;
+            border: none;
+            width: 100%;
+            box-sizing: border-box;
+            border: 2px solid #FFB6C1;
+        }
+
+        .form-group .fa {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #FFB6C1;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #FFB6C1;
+            color: #ffffff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.25rem;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #FFB6C1;
+        }
+
+        .login-info {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .login-info p {
+      margin-right: 10px;
+    }
+
+    .back-to-login {
+      color: #FFB6C1;
+      text-decoration: none;
+    }
+
+    .back-to-login:hover {
+      text-decoration: underline;
+    }
+        .form-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .form-group i {
+      position: absolute;
+      left: 10px;
+      color: #999;
+    }
+
+    .form-group input {
+      flex: 1;
+      padding: 10px 10px 10px 35px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+    }
+
+    .form-group button {
+      margin-left: 10px;
+      padding: 1rem 2.5rem;
+      background-color: #FFB6C1;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .form-group button:hover {
+      background-color: #FFB6C1;
+    }
+      .form-group input {
+      padding: 1rem 1rem 1rem 2.5rem;
+      border-radius: 0.25rem;
+      border: 1px solid #FFB6C1; /* Remove the border */
+      width: 100%;
+      box-sizing: border-box;
+  }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+      <form class="register__form" method="POST">
+        <h2 class="form__heading">ĐĂNG KÝ</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        <div class="form-group">
+            <i class="fa fa-user"></i>
+            <input type="text" name="username" placeholder="Tên đăng nhập" required>
+        </div>
+        <div class="form-group">
+            <i class="fa fa-envelope"></i>
+            <input type="email" name="email" placeholder="Email" required>
+        </div>
+        <div class="form-group">
+            <i class="fa fa-key"></i>
+            <input type="password" name="password" placeholder="Mật khẩu" required>
+        </div>
+        <div class="form-group">
+            <i class="fa fa-key"></i>
+            <input type="password" name="confirm_password" placeholder="Nhập lại mật khẩu" required>
+        </div>
+        <button type="submit" name="registerAccount" class="btn btn-lg">Đăng ký</button>
+        <div class="login-info">
+            <p>Bạn đã có tài khoản?</p>
+            <a href="{{ url_for('dangnhap') }}" class="back-to-login">Trở về đăng nhập</a>
+        </div>
+      </form>
+    </div>
+</body>
+</html>

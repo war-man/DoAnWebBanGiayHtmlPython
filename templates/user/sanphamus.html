@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web bán mỹ phẩm</title>
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.svg" />
+    <link href="../../static/css/style.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header navbar-area">
+        <div class="topbar">
+            <i class="user"></i>
+            <span>Xin chào!</span>
+            <ul class="user-login">
+                {% if session.get('loggedin') %}
+                    <span>{{ session['username'] }}</span>
+                    <li>
+                        <a href="/dangxuat" id="logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                    </li>
+                {% else %}
+                    <span>Chưa đăng nhập</span>
+                {% endif %}
+            </ul>
+        </div>
+
+        <div class="main-nav">
+            <a href="#" class="logo">
+                <img src="../../static/img/logomypham.png" alt="Logo" />
+            </a>
+            <form class="search-bar" action="/trangchu" method="post">
+                <input type="text" name="search" id="search" placeholder="Tìm kiếm..." />
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+            
+            <nav class="navbar">
+                <ul>
+                    <li><a href="{{ url_for('trangchu') }}">Trang chủ</a></li>
+                    <li><a href="{{ url_for('sanphamus') }}">Sản phẩm</a></li>
+                    <li><a href="{{ url_for('lienhe') }}">Liên hệ</a></li>
+                    <li>
+                        <a href="{{ url_for('cart') }}">
+                            <i class="fas fa-shopping-cart"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('lsdonhang') }}">
+                            <i class="fas fa-box"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>            
+        </div>
+    </header>
+
+    <!---------- Menu con ---------->
+    <div class="main-content">
+        <div class="filters">
+            <!-- Thương hiệu -->
+            <div class="brand-filter">
+                <h4>THƯƠNG HIỆU</h4>
+                <ul>
+                    {% for brand in brands %}
+                        <li>
+                            <input type="checkbox" name="brand" value="{{ brand.MaTH }}"> {{ brand.TenTH }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        
+            <!-- Danh mục -->
+            <div class="origin-filter">
+                <h4>DANH MỤC</h4>
+                <ul>
+                    {% for category in categories %}
+                        <li>
+                            <input type="checkbox" name="category" value="{{ category.MaLoai }}"> {{ category.TenLoai }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        
+            <!-- Lọc theo giá -->
+            <div class="price-filter">
+                <h4>Lọc theo giá</h4>
+                <label>
+                    <input type="radio" name="priceRange" value="0-100000"> Từ 0 đến 100000
+                </label>
+                <br>
+                <label>
+                    <input type="radio" name="priceRange" value="100000-500000"> Từ 100000 đến 300000
+                </label>
+                <br>
+                <label>
+                    <input type="radio" name="priceRange" value="100000-500000"> Từ 300000 đến 500000
+                </label>
+                <br>
+                <label>
+                    <input type="radio" name="priceRange" value="500000+"> Trên 500000
+                </label>
+            </div>
+        </div>
+        <div class="product-grid">
+            {% for item in products %}    
+                <div class="product">
+                    <!-- Link dẫn đến chi tiết sản phẩm -->
+                    <a href="{{ url_for('chitiet_sanpham', masp=item.MaSP) }}">
+                        <img src="{{ url_for('static', filename='img/' + item.AnhSP) }}" alt="Ảnh sản phẩm" style="width:80%;">
+                    </a>
+                    <p class="tensan">
+                        <a href="{{ url_for('chitiet_sanpham', masp=item.MaSP) }}">{{ item.TenSP }}</a>
+                    </p>
+                    <p class="price">{{ item.Gia|int }} đ</p>
+                    <button type="button" class="btn add-to-cart" 
+                            data-masp="{{ item.MaSP }}" 
+                            data-tensp="{{ item.TenSP }}" 
+                            data-gia="{{ item.Gia|int }}" 
+                            data-anhsp="{{ item.AnhSP }}">
+                        <i class="fas fa-cart-plus"></i> THÊM GIỎ HÀNG
+                    </button>
+                </div>
+            {% endfor %}
+        </div>        
+          
+      </div>
+      
+    <!-- Phân trang -->
+    <div class="phantrang" id="pagination">
+        <a href="#">&laquo;</a>
+        <a href="#" class="active">1</a>
+        <a href="#">2</a>
+        <a href="#">3</a>
+        <a href="#">&raquo;</a>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="newsletter">
+            <div class="newsletter-left">
+                <h3>ĐĂNG KÝ ĐỂ NHẬN THÔNG TIN KHUYẾN MÃI</h3>
+            </div>
+            <div class="newsletter-right">
+                <div class="newsletter-input">
+                    <input type="email" placeholder="Nhập email của bạn...">
+                    <button>ĐĂNG KÝ</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>ND COSMETIC</h4>
+                <p>Với kinh nghiệm hơn 10 năm trong sản xuất mỹ phẩm, ND Cosmetic tự hào là cung cấp mỹ hàng đầu tại Việt Nam.</p>
+                <p>Phương thức vận chuyển</p>
+                <p>Hướng dẫn đặt hàng</p>
+            </div>
+            <div class="footer-section">
+                <h4>VỀ CHÚNG TÔI</h4>
+                <ul>
+                    <li><a href="#">Giới thiệu về Shop Girls</a></li>
+                    <li><a href="#">Tuyển dụng</a></li>
+                    <li><a href="#">Chính sách bảo mật</a></li>
+                    <li><a href="#">Điều khoản sử dụng</a></li>
+                    <li><a href="#">Tin tức</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>CHÍNH SÁCH</h4>
+                <ul>
+                    <li><a href="#">Gửi yêu cầu hỗ trợ</a></li>
+                    <li><a href="#">Các câu hỏi thường gặp</a></li>
+                    <li><a href="#">Giao hàng nhanh miễn phí</a></li>
+                    <li><a href="#">Tin tức</a></li>
+                    <li><a href="#">Thương hiệu uy tín toàn cầu</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>HƯỚNG DẪN</h4>
+                <p><i class="fas fa-map-marker-alt"></i> 266 Đội Cấn, Ba Đình, Hà Nội</p>
+                <p><i class="fas fa-phone"></i> 190006750</p>
+                <p><i class="fas fa-envelope"></i> support@sapo.vn</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; Bản quyền thuộc về Team VH</p>
+        </div>
+    </footer>
+</body>
+
+</html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    $(document).on('click', '.add-to-cart', function () {
+        const masp = $(this).data('masp');
+        const tensp = $(this).data('tensp');
+        const gia = $(this).data('gia');
+        const anhsp = $(this).data('anhsp');
+
+        $.ajax({
+            url: "{{ url_for('add_to_cart') }}",
+            method: "POST",
+            data: {
+                masp: masp,
+                tensp: tensp,
+                gia: gia,
+                anhsp: anhsp
+            },
+            success: function (response) {
+                if (response.status === 'success') {
+                    alert('Sản phẩm đã được thêm vào giỏ hàng!');
+                    console.log(response.cart); // Debug giỏ hàng
+                }
+            },
+            error: function () {
+                alert('Có lỗi xảy ra, vui lòng thử lại.');
+            }
+        });
+    });
+    document.addEventListener("DOMContentLoaded", function () {
+    const allProducts = [...document.querySelectorAll(".product")]; // Tất cả sản phẩm
+    const brandFilters = document.querySelectorAll("input[name='brand']");
+    const categoryFilters = document.querySelectorAll("input[name='category']");
+    const priceFilters = document.querySelectorAll("input[name='priceRange']");
+
+    // Hàm lọc sản phẩm
+    function filterProducts() {
+        const selectedBrands = [...brandFilters]
+            .filter((input) => input.checked)
+            .map((input) => input.value);
+
+        const selectedCategories = [...categoryFilters]
+            .filter((input) => input.checked)
+            .map((input) => input.value);
+
+        const selectedPriceRange = [...priceFilters]
+            .filter((input) => input.checked)
+            .map((input) => input.value)[0]; // Chỉ có một khoảng giá được chọn
+
+        // Hiển thị sản phẩm phù hợp
+        allProducts.forEach((product) => {
+            const productBrand = product.querySelector("button").dataset.masp; // Thương hiệu
+            const productCategory = product.querySelector("button").dataset.masp; // Danh mục
+            const productPrice = parseInt(
+                product.querySelector(".price").textContent.replace(/\D/g, "")
+            );
+
+            // Điều kiện lọc
+            const brandMatch = selectedBrands.length === 0 || selectedBrands.includes(productBrand);
+            const categoryMatch = selectedCategories.length === 0 || selectedCategories.includes(productCategory);
+            const priceMatch = (() => {
+                if (!selectedPriceRange) return true; // Không có bộ lọc giá
+                const [min, max] = selectedPriceRange.split("-").map((x) => parseInt(x) || Infinity);
+                return productPrice >= min && productPrice <= max;
+            })();
+
+            // Hiển thị hoặc ẩn sản phẩm
+            if (brandMatch && categoryMatch && priceMatch) {
+                product.style.display = "block"; // Hiển thị
+            } else {
+                product.style.display = "none"; // Ẩn
+            }
+        });
+    }
+
+    // Lắng nghe thay đổi trên bộ lọc
+    [...brandFilters, ...categoryFilters, ...priceFilters].forEach((filter) => {
+        filter.addEventListener("change", filterProducts);
+    });
+
+    // Khởi tạo hiển thị ban đầu
+    filterProducts();
+});
+
+</script>
+<style>
+/*----------------Sản phẩm -------------*/
+.main-content {
+  display: flex;
+  margin-top: 10px;
+}
+
+.filters {
+  width: 25%;
+  background-color: #f5f5f5;
+  padding: 20px;
+  margin-right: 10px;
+  margin-left: -10px;
+}
+
+.brand-filter,
+.origin-filter,
+.price-filter {
+  margin-bottom: 30px;
+}
+
+.brand-filter h4,
+.origin-filter h4,
+.price-filter h4 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.brand-filter ul,
+.origin-filter ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.brand-filter li,
+.origin-filter li {
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.brand-filter li:before,
+.origin-filter li:before {
+  color: #FFB6C1;
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+.price-filter label {
+  display: block;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.product-grid {
+  flex-grow: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 20px;
+  padding: 20px;
+}
+
+.product {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+.product img {
+  max-width: 65%;
+  height: auto;
+}
+
+.product h2 {
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.product .price {
+  font-weight: bold;
+  color: #FFB6C1;
+}
+
+.btn.add-to-cart {
+  background-color: #FFB6C1;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.tensan a{
+    text-decoration: none;
+    font-size: 18px;
+    color: black;
+}
+
+</style>

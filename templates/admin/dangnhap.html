@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý hồ sơ nhân viên</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <style>
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f8ff; /* Tông nền nhẹ hơn */
+        }
+
+        .heading {
+            text-align: center;
+            font-weight: 900;
+            font-size: 30px;
+            color: #FFB6C1; /* Màu tiêu đề chính */
+            margin-bottom: 20px;
+        }
+
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px; /* Khoảng cách giữa các phần tử */
+            background-color: #ffffff;
+            padding: 30px;
+            width: 300px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Đổ bóng cho form */
+        }
+
+        .inputForm {
+            border: 1.5px solid #dfe4ea;
+            border-radius: 10px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            transition: 0.2s ease-in-out;
+            background-color: #f9fbfc; /* Tông màu nhẹ */
+        }
+
+        .input {
+            margin-left: 10px;
+            border-radius: 10px;
+            border: none;
+            width: 100%;
+            height: 100%;
+            font-size: 14px;
+            background-color: transparent;
+        }
+
+        .button-submit {
+            background-color: #FFB6C1;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 10px;
+            height: 50px;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+            .button-submit:hover {
+                background-color: #FFB6C1; /* Tông đậm hơn khi hover */
+            }
+
+        .link-forgot-password {
+            text-align: right;
+            color: #FFB6C1;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+            .link-forgot-password:hover {
+                text-decoration: underline; /* Gạch chân khi hover */
+            }
+
+        .hidden {
+            display: none;
+        }
+
+        .resend {
+            text-align: center;
+            color: #FFB6C1;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+            .resend:hover {
+                text-decoration: underline;
+            }
+
+        #input_otp {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+            #input_otp .input {
+                width: 50px;
+                text-align: center;
+                font-size: 18px;
+                border: 1.5px solid #dfe4ea;
+                border-radius: 8px;
+                height: 50px;
+            }
+        .inputForm input[type="email"] {
+            border: none;
+            background-color: #ffff;
+            outline: none;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            padding: 10px 15px ;
+            border-radius: 5px; /* Hiệu ứng chuyển đổi */
+        }
+        .register-link {
+            margin-top: 10px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .register-link .link-register {
+            color: #FFB6C1;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .register-link .link-register:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+
+</head>
+<body>
+    <div class="container">
+        <!-- Form đăng nhập -->
+        <form id="loginForm" class="form" method="post">
+            <h2 class="heading">ĐĂNG NHẬP</h2>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}   
+            <div class="inputForm" style="border-color: #FFB6C1;">
+                <i class="fa fa-envelope" style="color: #FFB6C1;"></i>
+                <input type="email" name="email" placeholder="Nhập email" required style="border: none; background-color:none; outline: none; font-size: 16px; margin-left: 10px;">
+            </div>
+            <div class="inputForm" style="border-color: #FFB6C1;">
+                <i class="fa fa-key" style="color: #FFB6C1;"></i>
+                <input type="password" name="password" id="passwordInput" placeholder="Mật khẩu" required style="border: none; outline: none; background-color: #f9fbfc; font-size: 16px; margin-left: 10px;">
+                <i id="togglePassword" class="fa fa-eye" style="cursor: pointer; margin-left: 10px;"></i>
+            </div>
+            <a id="forgotPasswordLink" class="link-forgot-password">Quên mật khẩu?</a>
+            <button type="submit" class="button-submit">Đăng nhập</button>
+            <div class="register-link">
+                <p>Bạn chưa có tài khoản? <a href="/dangky" class="link-register">Đăng ký ngay</a></p>
+            </div>
+        </form>
+
+        <!-- Form quên mật khẩu -->
+        <form id="forgotPasswordForm" class="form hidden">
+            <h2 class="heading">Quên mật khẩu</h2>
+            <div class="inputForm" style=" border-color: #FFB6C1;">
+                <i class="fa fa-envelope" style="color: #FFB6C1;"></i>
+                <input type="email" placeholder="Nhập email của bạn" name="forgotEmail" id="forgotEmail" style="border: none; outline: none; background-color: #f9fbfc; font-size: 16px; margin-left: 10px; " />
+            </div>
+            <button class="button-submit" type="button" id="sendOTPButton">Gửi mã OTP</button>
+        </form>
+
+        <!-- Form nhập OTP -->
+        <form id="otpForm" class="form hidden">
+            <h2 class="heading">Nhập mã OTP</h2>
+            <div id="input_otp" class="input_number">
+                <input name="otp1" class="input" type="text" inputmode="numeric" maxlength="1" />
+                <input name="otp2" class="input" type="text" inputmode="numeric" maxlength="1" />
+                <input name="otp3" class="input" type="text" inputmode="numeric" maxlength="1" />
+                <input name="otp4" class="input" type="text" inputmode="numeric" maxlength="1" />
+            </div>
+            <p class="resend">Gửi lại</p>
+            <button type="submit" class="button-submit">Xác nhận</button>
+        </form>
+
+        <!-- Form đổi mật khẩu -->
+        <form id="resetPasswordForm" class="form hidden">
+            <h2 class="heading">Đổi mật khẩu</h2>
+            <div class="inputForm" style=" border-color: #FFB6C1;">
+                <i class="fa fa-key" style="color: #FFB6C1;"></i>
+                <input type="password" placeholder="Nhập mật khẩu mới" name="newPassword" id="newPassword" style="border: none; outline: none; background-color: #f9fbfc; font-size: 16px; margin-left: 10px; " />
+            </div>
+            <div class="inputForm">
+                <i class="fa fa-key" style="color: #FFB6C1;"></i>
+                <input type="password" placeholder="Nhập lại mật khẩu mới" name="confirmPassword" id="confirmPassword" style="border: none; outline: none; background-color: #f9fbfc; font-size: 16px; margin-left: 10px; " />
+            </div>
+            <button type="submit" class="button-submit">Cập nhật</button>
+        </form>
+    </div>
+    <script>
+        // Get references to the password input and the eye icon
+        const passwordInput = document.getElementById('passwordInput');
+        const togglePassword = document.getElementById('togglePassword');
+
+        // Add click event listener to toggle password visibility
+        togglePassword.addEventListener('click', function () {
+            // Toggle the input type between "password" and "text"
+            const type = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = type;
+
+            // Toggle the eye icon between 'fa-eye' and 'fa-eye-slash'
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+    </script>
+    <script>
+       // Lấy các phần tử
+        const forgotPasswordLink = document.getElementById("forgotPasswordLink");
+        const loginForm = document.getElementById("loginForm");
+        const forgotPasswordForm = document.getElementById("forgotPasswordForm");
+        const otpForm = document.getElementById("otpForm");
+        const resetPasswordForm = document.getElementById("resetPasswordForm");
+        const sendOTPButton = document.getElementById("sendOTPButton");
+
+        // Sự kiện khi nhấn "Quên mật khẩu?"
+        forgotPasswordLink.addEventListener("click", () => {
+            loginForm.classList.add("hidden");
+            forgotPasswordForm.classList.remove("hidden");
+        });
+
+        // Sự kiện gửi mã OTP
+        sendOTPButton.addEventListener("click", () => {
+            const forgotEmail = document.getElementById("forgotEmail").value.trim();
+
+            if (forgotEmail === "") {
+                alert("Vui lòng nhập email!");
+                return;
+            }
+
+            fetch("/CheckLossPassEmail", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ lossPassEmail: forgotEmail }),
+            })
+                .then((response) => response.json())
+                .then((data) => {
+                    if (data.status === "success") {
+                        alert(data.message);
+                        forgotPasswordForm.classList.add("hidden");
+                        otpForm.classList.remove("hidden");
+                    } else {
+                        alert(data.message);
+                    }
+                })
+                .catch((error) => {
+                    console.error("Error:", error);
+                });
+        });
+
+
+        // Quản lý hiển thị form OTP và đổi mật khẩu
+        otpForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            // Lấy mã OTP nhập vào
+            const otpInputs = otpForm.querySelectorAll("input");
+            const otpCode = Array.from(otpInputs).map((input) => input.value).join("");
+
+            if (otpCode.length !== 4) {
+                alert("Vui lòng nhập đầy đủ mã OTP.");
+                return;
+            }
+
+            // TODO: Xác thực OTP từ server và chuyển sang form đổi mật khẩu nếu đúng
+            otpForm.classList.add("hidden");
+            resetPasswordForm.classList.remove("hidden");
+        });
+
+        resetPasswordForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            // Lấy giá trị mật khẩu mới và xác nhận mật khẩu
+            const newPassword = document.getElementById("newPassword").value.trim();
+            const confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+            // Kiểm tra các trường hợp đầu vào
+            if (!newPassword || !confirmPassword) {
+                alert("Vui lòng nhập đầy đủ thông tin!");
+                return;
+            }
+
+            if (newPassword.length < 8) {
+                alert("Mật khẩu mới phải có ít nhất 8 ký tự!");
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                alert("Mật khẩu xác nhận không khớp!");
+                return;
+            }
+
+            try {
+                // Gửi yêu cầu đổi mật khẩu tới server
+                const response = await fetch("/ResetPassword", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ newPassword }),
+                });
+
+                const result = await response.json();
+
+                // Kiểm tra phản hồi từ server
+                if (result.status === "success") {
+                    alert(result.message);
+                    resetPasswordForm.classList.add("hidden");
+                    loginForm.classList.remove("hidden");
+                } else {
+                    alert(result.message || "Đổi mật khẩu không thành công.");
+                }
+            } catch (error) {
+                console.error("Lỗi khi gửi yêu cầu đổi mật khẩu:", error);
+                alert("Đã xảy ra lỗi khi đổi mật khẩu. Vui lòng thử lại.");
+            }
+        });
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web bán mỹ phẩm</title>
+    <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.svg" />
+    <link href="../../static/css/style.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header navbar-area">
+        <div class="topbar">
+            <i class="user"></i>
+            <span>Xin chào!</span>
+            <ul class="user-login">
+                {% if session.get('loggedin') %}
+                    <span>{{ session['username'] }}</span>
+                    <li>
+                        <a href="/dangxuat" id="logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                    </li>
+                {% else %}
+                    <span>Chưa đăng nhập</span>
+                {% endif %}
+            </ul>
+        </div>
+        
+
+        <div class="main-nav">
+            <a href="#" class="logo">
+                <img src="../../static/img/logomypham.png" alt="Logo" />
+            </a>
+            <form class="search-bar" action="/trangchu" method="post">
+                <input type="text" name="search" id="search" placeholder="Tìm kiếm..." />
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+            
+            <nav class="navbar">
+                <ul>
+                    <li><a href="{{ url_for('trangchu') }}">Trang chủ</a></li>
+                    <li><a href="{{ url_for('sanphamus') }}">Sản phẩm</a></li>
+                    <li><a href="{{ url_for('lienhe') }}">Liên hệ</a></li>
+                    <li>
+                        <a href="{{ url_for('cart') }}">
+                            <i class="fas fa-shopping-cart"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('lsdonhang') }}">
+                            <i class="fas fa-box"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>            
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <div class="anhbanner">
+        <div class="banners" style="margin-top:35px;">
+            <img src="../../static/img/banner.webp" alt="Banner" class="banner-image">
+            <div class="box-left">
+                <h2>
+                    <span>MUA BÁN</span><br>
+                    <span>LOẠI MỸ PHẨM</span>
+                </h2>
+                <p>
+                    Chuyên cung cấp các sản phẩm làm đẹp chuyên dùng cho phái nữ từ chăm sóc da, mỹ phẩm trang điểm
+                    hoàn hảo nhất.
+                </p>
+                <button>Mua ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Danh mục nổi bật -->
+    <div class="danhmuch2">
+        <h2>DANH MỤC NỔI BẬT</h2>
+    </div>
+    <div class="danhmuc">
+        {% for item in danh_muc %}
+        <div class="danhmuc-con">
+            <a href="{{ url_for('trangchu', danhmuc_id=item.MaLoai) }}" style="text-decoration:none;">
+                <img src="{{ url_for('static', filename='img/' + item.AnhLoai) }}" alt="{{ item.TenLoai }}">
+                <h6>{{ item.TenLoai }}</h6>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    
+
+    <!-- Sản phẩm -->
+    <div class="danhmuch2">
+        <h2>SẢN PHẨM</h2>
+    </div>
+    <form id="sortForm" method="POST" action="/trangchu">
+        <div class="sort-options">
+            <span>Sắp xếp theo:</span>
+            <label>
+                <input type="radio" name="sortOrder" value="az" {% if sort_order == 'az' %}checked{% endif %}>
+                <span>Từ A → Z</span>
+            </label>
+            <label>
+                <input type="radio" name="sortOrder" value="za" {% if sort_order == 'za' %}checked{% endif %}>
+                <span>Từ Z → A</span>
+            </label>
+            <label>
+                <input type="radio" name="sortOrder" value="price-asc" {% if sort_order == 'price-asc' %}checked{% endif %}>
+                <span>Giá tăng dần</span>
+            </label>
+            <label>
+                <input type="radio" name="sortOrder" value="price-desc" {% if sort_order == 'price-desc' %}checked{% endif %}>
+                <span>Giá giảm dần</span>
+            </label>
+        </div>
+    </form>
+    <div class="product-grid">
+        {% for item in san_pham %}
+        <div class="product">
+            <!-- Link dẫn đến chi tiết sản phẩm -->
+            <a href="{{ url_for('chitiet_sanpham', masp=item.MaSP) }}">
+                <img src="{{ url_for('static', filename='img/' + item.AnhSP) }}" alt="Ảnh sản phẩm" style="width:80%;">
+            </a>
+            <h2>
+                <a href="{{ url_for('chitiet_sanpham', masp=item.MaSP) }}">{{ item.TenSP }}</a>
+            </h2>
+            <p class="price">
+                {{ item.Gia|int }} đ
+            </p>
+            <button type="button" class="btn add-to-cart" 
+                    data-masp="{{ item.MaSP }}" 
+                    data-tensp="{{ item.TenSP }}" 
+                    data-gia="{{ item.Gia|int }}" 
+                    data-anhsp="{{ item.AnhSP }}">
+                <i class="fas fa-cart-plus"></i> THÊM GIỎ HÀNG
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!----------- Tin tức nổi bật ------->
+    <section class="bai-viet-moi">
+        <h2>BÀI VIẾT MỚI</h2>
+        <div class="articles">
+            <div class="article">
+                <img src="../../static/img/tt3.png" alt="Article 1">
+                <h3>NHỮNG TÀI KHOẢN INSTAGRAM 'HOT'</h3>
+                <p>Có hơn 300 triệu người dùng Instagram trên toàn thế giới...</p>
+                <a href="#">Đọc Tiếp</a>
+            </div>
+            <div class="article">
+                <img src="../../static/img/tt4.jpg" alt="Article 2">
+                <h3>BIẾN HÓA BỜ MÔI BẰNG NHỮNG PHONG CÁCH</h3>
+                <p>Vẫn là vẻ đẹp nổi bật và ấn tượng nhưng sắc màu...</p>
+                <a href="#">Đọc Tiếp</a>
+            </div>
+            <div class="article">
+                <img src="../../static/img/tt5.png" alt="Article 3">
+                <h3>TỔNG VỆ SINH MỸ PHẨM ĐÓN XUÂN, MÙA HÈ</h3>
+                <p>Hãy cùng Stella Shop tổng vệ sinh mỹ phẩm chào đón Xuân - Hè...</p>
+                <a href="#">Đọc Tiếp</a>
+            </div>
+            <div class="article">
+                <img src="../../static/img/tt6.jpg" alt="Article 4">
+                <h3>7 XU HƯỚNG LÀM ĐẸP CHO MÙA XUÂN</h3>
+                <p>Chăm sóc da gần đây tôi chú ý khá nhiều đến việc chăm sóc da...</p>
+                <a href="#">Đọc Tiếp</a>
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- Footer -->
+    <footer>
+        <div class="newsletter">
+            <div class="newsletter-left">
+                <h3>ĐĂNG KÝ ĐỂ NHẬN THÔNG TIN KHUYẾN MÃI</h3>
+            </div>
+            <div class="newsletter-right">
+                <div class="newsletter-input">
+                    <input type="email" placeholder="Nhập email của bạn...">
+                    <button>ĐĂNG KÝ</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>ND COSMETIC</h4>
+                <p>Với kinh nghiệm hơn 10 năm trong sản xuất mỹ phẩm, ND Cosmetic tự hào là cung cấp mỹ hàng đầu tại Việt Nam.</p>
+                <p>Phương thức vận chuyển</p>
+                <p>Hướng dẫn đặt hàng</p>
+            </div>
+            <div class="footer-section">
+                <h4>VỀ CHÚNG TÔI</h4>
+                <ul>
+                    <li><a href="#">Giới thiệu về Shop Girls</a></li>
+                    <li><a href="#">Tuyển dụng</a></li>
+                    <li><a href="#">Chính sách bảo mật</a></li>
+                    <li><a href="#">Điều khoản sử dụng</a></li>
+                    <li><a href="#">Tin tức</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>CHÍNH SÁCH</h4>
+                <ul>
+                    <li><a href="#">Gửi yêu cầu hỗ trợ</a></li>
+                    <li><a href="#">Các câu hỏi thường gặp</a></li>
+                    <li><a href="#">Giao hàng nhanh miễn phí</a></li>
+                    <li><a href="#">Tin tức</a></li>
+                    <li><a href="#">Thương hiệu uy tín toàn cầu</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>HƯỚNG DẪN</h4>
+                <p><i class="fas fa-map-marker-alt"></i> 266 Đội Cấn, Ba Đình, Hà Nội</p>
+                <p><i class="fas fa-phone"></i> 190006750</p>
+                <p><i class="fas fa-envelope"></i> support@sapo.vn</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; Bản quyền thuộc về Team VH</p>
+        </div>
+    </footer>
+</body>
+
+</html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    $(document).on('click', '.add-to-cart', function () {
+        const masp = $(this).data('masp');
+        const tensp = $(this).data('tensp');
+        const gia = $(this).data('gia');
+        const anhsp = $(this).data('anhsp');
+
+        $.ajax({
+            url: "{{ url_for('add_to_cart') }}",
+            method: "POST",
+            data: {
+                masp: masp,
+                tensp: tensp,
+                gia: gia,
+                anhsp: anhsp
+            },
+            success: function (response) {
+                if (response.status === 'success') {
+                    alert('Sản phẩm đã được thêm vào giỏ hàng!');
+                    console.log(response.cart); // Debug giỏ hàng
+                }
+            },
+            error: function () {
+                alert('Có lỗi xảy ra, vui lòng thử lại.');
+            }
+        });
+    });
+</script>
+
+<script>
+    // Tự động gửi form khi radio được chọn
+    document.querySelectorAll('input[name="sortOrder"]').forEach(function(radio) {
+        radio.addEventListener('change', function() {
+            document.getElementById('sortForm').submit();
+        });
+    });
+</script>

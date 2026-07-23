@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Latest compiled and minified CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Latest compiled JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    
+    <title>Admin</title>
+</head>
+
+<body>
+    <div class="slidebar">
+        <div class="logo">
+            <ul class="menu">
+                <li>
+                    <a href="{{ url_for('thongke') }}" class="active">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Trang chủ</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('taikhoan') }}">
+                        <i class="fas fa-user-cog"></i>  
+                        <span>Tài khoản</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('danhmuc') }}">
+                        <i class="fas fa-th-list"></i> 
+                        <span>Danh mục</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('thuonghieu') }}">
+                        <i class="fas fa-cogs"></i> 
+                        <span>Thương hiệu</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('sanpham') }}">
+                        <i class="fas fa-cube"></i> 
+                        <span>Sản phẩm</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('donhang') }}">
+                        <i class="fas fa-box"></i> 
+                        <span>Đơn hàng</span>
+                    </a>
+                </li>
+                <li class="dangnhap">
+                    <a href="{{ url_for('dangxuat') }}">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Đăng xuất</span>
+                    </a>
+                </li> 
+            </ul>
+        </div>
+    </div>
+    
+    <!------------- --------------------- Main content ---------------------------->
+    <div class="main-content">
+        <div class="header-wrapper">
+            <div class="header-title">
+                <h2>Thương Hiệu</h2>
+            </div>
+            <div class="user-info">
+                <form method="POST" class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" name="search" placeholder="Tìm kiếm" value="{{ request.form.get('search', '') }}">
+                </form>
+                {% if session.get('loggedin') %}
+                    <span>{{ session['username'] }}</span>
+                    {% else %}
+                    <span>Chưa đăng nhập</span>
+                {% endif %}
+            </div>
+        </div>
+        <!------------- Thông báo -->
+        <!-- Flash message display section -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="alert-container">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        <!-------------Nút thêm ---->
+        <div class="themsanpham">
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addBrandModal">
+                <i class="fas fa-plus-circle"></i> Thêm mới 
+            </button>
+        </div>
+       
+        <!-- Modal thêm thương hiệu -->
+        <div class="modal fade" id="addBrandModal" tabindex="-1" aria-labelledby="addBrandModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <!-- Modal Header -->
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addBrandModalLabel">Thêm Thương Hiệu Mới</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <!-- Modal Body -->
+                    <div class="modal-body">
+                        <form method="POST" action="{{ url_for('thuonghieu') }}">
+                            <div class="mb-3">
+                                <label for="TenTH" class="form-label">Tên Thương Hiệu</label>
+                                <input type="text" class="form-control" id="TenTH" name="TenTH" placeholder="Nhập tên thương hiệu" required>
+                            </div>
+                            <div class="text-end">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-check-circle"></i> Thêm Thương Hiệu
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!---------------------------------------- Bang danh sach san pham ------------------------>
+        <div class="table-wrapper">
+            <h3 class="main-title"></h3>
+            <div class="table-container">
+                <table class="employee-table">
+                    <thead>
+                        <tr>
+                            <th>Mã thương hiệu</th>
+                            <th>Tên thương hiệu</th>     
+                            <th>Sửa</th>
+                            <th>Xóa</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in thuong_hieu %}
+                            <tr>
+                                <td>{{ item.MaTH }}</td>
+                                <td>{{ item.TenTH }}</td>
+                                <td>
+                                    <!-- Nút sửa mở modal -->
+                                    <a href="#" class="button edit" data-bs-toggle="modal" data-bs-target="#editBrandModal{{ item.MaTH }}">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                </td>
+                                <td>
+                                    <!-- Nút xóa -->
+                                    <a href="#" class="button delete" data-bs-toggle="modal" data-bs-target="#deleteModal{{ item.MaTH }}">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- Modal xác nhận xóa -->
+        {% for item in thuong_hieu %}
+        <div class="modal fade" id="deleteModal{{ item.MaTH }}" tabindex="-1" aria-labelledby="deleteModalLabel{{ item.MaTH }}" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <!-- Modal Header -->
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="deleteModalLabel{{ item.MaTH }}">Xác nhận xóa</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <!-- Modal Body -->
+                    <div class="modal-body">
+                        Bạn có chắc chắn muốn xóa thương hiệu <strong>{{ item.TenTH }}</strong> không?
+                    </div>
+                    <!-- Modal Footer -->
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                        <form method="POST" action="/thuonghieu/xoa/{{ item.MaTH }}" style="display: inline;">
+                            <button type="submit" class="btn btn-danger">Xóa</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        <!---------------- Form sửa thương hiệu --------->
+        <!-- Modal sửa thương hiệu -->
+        {% for item in thuong_hieu %}
+        <div class="modal fade" id="editBrandModal{{ item.MaTH }}" tabindex="-1" aria-labelledby="editBrandModalLabel{{ item.MaTH }}" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <!-- Modal Header -->
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="editBrandModalLabel{{ item.MaTH }}">Sửa Thương Hiệu</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <!-- Modal Body -->
+                    <div class="modal-body">
+                        <form method="POST" action="/thuonghieu/sua/{{ item.MaTH }}">
+                            <div class="mb-3">
+                                <label for="editTenTH{{ item.MaTH }}" class="form-label">Tên Thương Hiệu</label>
+                                <input type="text" class="form-control" id="editTenTH{{ item.MaTH }}" name="TenTH" value="{{ item.TenTH }}" required>
+                            </div>
+                            <div class="text-end">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-check-circle"></i> Cập Nhật
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
+<style>
+    .alert-container {
+    margin-top: 20px;
+}
+
+.alert {
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+</style>
+<script>
+    // Function to hide flash messages after 2 seconds
+    window.onload = function() {
+        setTimeout(function() {
+            let alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                alert.style.display = 'none';
+            });
+        }, 2000); // 2000ms = 2 seconds
+    };
+</script>
