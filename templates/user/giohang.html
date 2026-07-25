@@ -5,163 +5,175 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giỏ hàng - Shoe Store</title>
+    <title>Giỏ Hàng - Shoe Store</title>
     <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='img/logo_giay.png') }}" />
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
     <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
 </head>
 
-<body>
-    <!-- Header -->
-    <header class="header navbar-area">
-        <div class="topbar">
-            <div class="user-greeting">
-                <i class="fas fa-store"></i> <span>Chào mừng bạn đến với Shoe Store!</span>
+<body class="bg-light">
+    <!-- Topbar -->
+    <div class="topbar-area bg-dark text-light py-2">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="user-greeting d-flex align-items-center gap-2">
+                <i class="fas fa-store text-warning"></i>
+                <span class="fw-semibold">Chào mừng bạn đến với Shoe Store!</span>
             </div>
-            <ul class="user-login">
+            <ul class="user-login d-flex align-items-center gap-3 m-0 p-0 list-unstyled">
                 {% if session.get('loggedin') %}
-                    <span><i class="fas fa-user-circle"></i> {{ session['username'] }}</span>
-                    <li>
-                        <a href="/dangxuat" id="logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                    <li class="d-flex align-items-center gap-1 text-warning fw-bold">
+                        <i class="fas fa-user-circle"></i> {{ session['username'] }}
                     </li>
-                {% else %}
-                    <li>
-                        <a href="{{ url_for('dangnhap') }}"><i class="fas fa-sign-in-alt"></i> Đăng nhập</a>
-                    </li>
+                    <li><a href="/dangxuat" class="btn btn-sm btn-outline-light"><i class="fas fa-sign-out-alt me-1"></i> Đăng xuất</a></li>
                 {% endif %}
             </ul>
         </div>
+    </div>
 
-        <div class="main-nav">
-            <a href="{{ url_for('trangchu') }}" class="logo">
+    <!-- Header Navigation -->
+    <header class="sticky-top bg-white border-bottom shadow-sm">
+        <div class="container d-flex align-items-center justify-content-between py-2 flex-wrap gap-2">
+            <a href="{{ url_for('trangchu') }}" class="navbar-brand">
                 <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store Logo" onerror="this.src='/static/img/default_shoe.png'" style="max-height: 50px;" />
             </a>
-            <form class="search-bar" action="/trangchu" method="post">
-                <input type="text" name="search" id="search" placeholder="Tìm kiếm..." />
-                <button type="submit"><i class="fas fa-search"></i></button>
-            </form>
 
-            <nav class="navbar">
-                <ul>
-                    <li><a href="{{ url_for('trangchu') }}">Trang chủ</a></li>
-                    <li><a href="{{ url_for('sanphamus') }}">Sản phẩm</a></li>
-                    <li><a href="{{ url_for('lienhe') }}">Liên hệ</a></li>
-                    <li>
-                        <a href="{{ url_for('cart') }}" class="active" title="Giỏ hàng">
-                            <i class="fas fa-shopping-cart"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ url_for('lsdonhang') }}" title="Đơn hàng">
-                            <i class="fas fa-box"></i>
-                        </a>
-                    </li>
+            <nav class="nav-links">
+                <ul class="nav d-flex align-items-center gap-3 m-0">
+                    <li class="nav-item"><a href="{{ url_for('trangchu') }}" class="nav-link fw-bold text-dark">Trang chủ</a></li>
+                    <li class="nav-item"><a href="{{ url_for('sanphamus') }}" class="nav-link fw-bold text-dark">Sản phẩm</a></li>
+                    <li class="nav-item"><a href="{{ url_for('cart') }}" class="nav-link fw-bold text-warning active">Giỏ hàng</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <!-------- Gio hang --------->
-    <div class="cart-page-container" style="padding: 30px 50px; min-height: 500px;">
-        <h1 class="tt" style="margin-bottom: 20px;">GIỎ HÀNG CỦA BẠN</h1>
+    <!-- Giỏ hàng (Flexbox Layout) -->
+    <div class="container my-5" style="min-height: 500px;">
+        <h2 class="fw-extrabold border-start border-4 border-warning ps-3 mb-4">GIỎ HÀNG CỦA BẠN</h2>
         
         {% if cart %}
-        <div class="cart-table-wrapper" style="overflow-x: auto;">
-            <table class="cart-table" style="width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-radius: 8px;">
-                <thead>
-                    <tr style="background: #222; color: #fff; text-align: center; height: 45px;">
-                        <th style="padding: 10px;">Ảnh</th>
-                        <th style="padding: 10px;">Tên sản phẩm</th>
-                        <th style="padding: 10px;">Size</th>
-                        <th style="padding: 10px;">Đơn giá</th>
-                        <th style="padding: 10px;">Số lượng</th>
-                        <th style="padding: 10px;">Thành tiền</th>
-                        <th style="padding: 10px;">Thao tác</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% set total_cart = namespace(value=0) %}
-                    {% for item in cart %}
-                    {% set item_total = item.gia * item.soluong %}
-                    {% set total_cart.value = total_cart.value + item_total %}
-                    <tr style="border-bottom: 1px solid #eee; text-align: center;">
-                        <td style="padding: 12px;">
-                            <img src="{{ url_for('static', filename='img/' + (item.anhsp or 'default_shoe.png')) }}" alt="{{ item.tensp }}" onerror="this.src='/static/img/default_shoe.png'" style="width: 70px; height: 70px; object-fit: cover; border-radius: 6px;">
-                        </td>
-                        <td style="padding: 12px; font-weight: bold; text-align: left;">{{ item.tensp }}</td>
-                        <td style="padding: 12px;">
-                            <span class="badge-size" style="background: #ff5722; color: white; padding: 4px 10px; border-radius: 4px; font-weight: bold;">{{ item.size or '40' }}</span>
-                        </td>
-                        <td style="padding: 12px; font-weight: bold; color: #ff5722;">{{ "{:,.0f}".format(item.gia) }} đ</td>
-                        <td style="padding: 12px;">
-                            <form method="POST" action="/update_cart" style="display: inline-flex; align-items: center; gap: 5px;">
-                                <input type="hidden" name="masp" value="{{ item.masp }}">
-                                <input type="hidden" name="size" value="{{ item.size or '40' }}">
-                                <input type="number" name="soluong" value="{{ item.soluong }}" min="1" style="width: 60px; text-align: center; padding: 5px; border: 1px solid #ccc; border-radius: 4px;">
-                                <button type="submit" class="btn-update-qty" style="background: #333; color: white; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer;">Sửa</button>
-                            </form>
-                        </td>
-                        <td style="padding: 12px; font-weight: bold; color: #d32f2f;">{{ "{:,.0f}".format(item_total) }} đ</td>
-                        <td style="padding: 12px;">
-                            <button class="delete-cart-btn" data-masp="{{ item.masp }}" data-size="{{ item.size or '40' }}" style="background: #e53935; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">
-                                <i class="fas fa-trash"></i> Xóa
-                            </button>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
+        <div class="row g-4">
+            <!-- Bảng sản phẩm Giỏ hàng (Flexbox Responsive Table) -->
+            <div class="col-lg-8">
+                <div class="card border-0 rounded-4 shadow-sm p-3">
+                    <div class="table-responsive">
+                        <table class="table align-middle m-0">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Sản phẩm</th>
+                                    <th class="text-center">Size</th>
+                                    <th class="text-center">Đơn giá</th>
+                                    <th class="text-center">Số lượng</th>
+                                    <th class="text-center">Thành tiền</th>
+                                    <th class="text-center">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% set total_cart = namespace(value=0) %}
+                                {% for item in cart %}
+                                {% set item_total = item.gia * item.soluong %}
+                                {% set total_cart.value = total_cart.value + item_total %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <img src="{{ url_for('static', filename='img/' + (item.anhsp or 'default_shoe.png')) }}" alt="{{ item.tensp }}" onerror="this.src='/static/img/default_shoe.png'" class="rounded-3 border" style="width: 65px; height: 65px; object-fit: cover;">
+                                            <span class="fw-bold text-dark fs-6">{{ item.tensp }}</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-warning text-dark fw-bold px-3 py-2 fs-7">{{ item.size or '40' }}</span>
+                                    </td>
+                                    <td class="text-center fw-bold text-danger">{{ "{:,.0f}".format(item.gia) }} đ</td>
+                                    <td class="text-center">
+                                        <form method="POST" action="/update_cart" class="d-inline-flex align-items-center gap-1">
+                                            <input type="hidden" name="masp" value="{{ item.masp }}">
+                                            <input type="hidden" name="size" value="{{ item.size or '40' }}">
+                                            <input type="number" name="soluong" value="{{ item.soluong }}" min="1" class="form-control form-control-sm text-center fw-bold" style="width: 55px;">
+                                            <button type="submit" class="btn btn-sm btn-dark" title="Cập nhật"><i class="fas fa-sync-alt"></i></button>
+                                        </form>
+                                    </td>
+                                    <td class="text-center fw-extrabold text-danger">{{ "{:,.0f}".format(item_total) }} đ</td>
+                                    <td class="text-center">
+                                        <button class="btn btn-sm btn-outline-danger delete-cart-btn" data-masp="{{ item.masp }}" data-size="{{ item.size or '40' }}" title="Xóa">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
 
-        <div class="cart-summary" style="margin-top: 25px; display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
-            <div>
-                <a href="{{ url_for('sanphamus') }}" style="text-decoration: none; color: #333; font-weight: bold;">
-                    <i class="fas fa-arrow-left"></i> Tiếp tục chọn sản phẩm
-                </a>
+                <div class="mt-3">
+                    <a href="{{ url_for('sanphamus') }}" class="btn btn-outline-dark rounded-pill fw-bold">
+                        <i class="fas fa-arrow-left me-2"></i>Tiếp tục chọn thêm sản phẩm
+                    </a>
+                </div>
             </div>
-            <div style="text-align: right;">
-                <h3 style="margin-bottom: 10px;">Tổng thanh toán: <span style="color: #ff5722; font-size: 24px;">{{ "{:,.0f}".format(total_cart.value) }} đ</span></h3>
-                <a href="{{ url_for('checkout') }}" class="btn-checkout" style="background: #ff5722; color: white; text-decoration: none; padding: 12px 25px; border-radius: 6px; font-weight: bold; display: inline-block;">
-                    TIẾN HÀNH ĐẶT HÀNG <i class="fas fa-arrow-right"></i>
-                </a>
+
+            <!-- Tóm tắt Đơn hàng Flexbox -->
+            <div class="col-lg-4">
+                <div class="card border-0 rounded-4 shadow-sm p-4 d-flex flex-column gap-3 bg-white">
+                    <h4 class="fw-bold border-bottom pb-2 m-0">TÓM TẮT ĐƠN HÀNG</h4>
+                    
+                    <div class="d-flex justify-content-between align-items-center fs-5 fw-bold">
+                        <span>Tổng cộng:</span>
+                        <span class="text-danger fs-4">{{ "{:,.0f}".format(total_cart.value) }} đ</span>
+                    </div>
+
+                    <p class="text-muted fs-7 mb-0"><i class="fas fa-truck text-warning me-1"></i>Đã bao gồm thuế và phí vận chuyển tiêu chuẩn toàn quốc.</p>
+
+                    <a href="{{ url_for('checkout') }}" class="btn btn-warning btn-lg fw-bold w-100 rounded-pill py-3 text-dark shadow mt-2">
+                        TIẾN HÀNH ĐẶT HÀNG <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
             </div>
         </div>
 
         {% else %}
-        <div style="text-align: center; padding: 50px 0;">
-            <i class="fas fa-shopping-cart" style="font-size: 60px; color: #ccc; margin-bottom: 20px;"></i>
-            <h3>Giỏ hàng của bạn đang trống!</h3>
-            <p style="color: #666; margin-bottom: 20px;">Hãy khám phá hàng ngàn mẫu giày cực hot tại cửa hàng.</p>
-            <a href="{{ url_for('sanphamus') }}" style="background: #ff5722; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold;">MUA SẮM NGAY</a>
+        <div class="card border-0 rounded-4 shadow-sm p-5 text-center my-5 d-flex flex-column align-items-center gap-3">
+            <i class="fas fa-shopping-cart text-secondary opacity-50 display-1"></i>
+            <h3 class="fw-bold">Giỏ hàng của bạn đang trống!</h3>
+            <p class="text-muted">Hãy khám phá các mẫu giày cực hot tại cửa hàng Shoe Store ngay bây giờ.</p>
+            <a href="{{ url_for('sanphamus') }}" class="btn btn-warning btn-lg rounded-pill fw-bold px-4 text-dark shadow">MUA SẮM NGAY</a>
         </div>
         {% endif %}
     </div>
 
     <!-- Footer -->
-    <footer>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Bản quyền thuộc về SHOE STORE</p>
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container text-center text-secondary fs-7">
+            &copy; 2026 Bản quyền thuộc về SHOE STORE
         </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <!-- Bootstrap 5 JS Bundle & jQuery -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    
     <script>
-        $(document).on('click', '.delete-cart-btn', function() {
-            const masp = $(this).data('masp');
-            const size = $(this).data('size');
-            
-            if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng?')) {
-                $.ajax({
-                    url: '/delete_cart_item',
-                    method: 'POST',
-                    data: { masp: masp, size: size },
-                    success: function(res) {
-                        if (res.status === 'success') {
-                            location.reload();
+        $(document).ready(function() {
+            $(document).on('click', '.delete-cart-btn', function() {
+                const masp = $(this).data('masp');
+                const size = $(this).data('size');
+                
+                if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng?')) {
+                    $.ajax({
+                        url: '/delete_cart_item',
+                        method: 'POST',
+                        data: { masp: masp, size: size },
+                        success: function(res) {
+                            if (res.status === 'success') {
+                                location.reload();
+                            }
                         }
-                    }
-                });
-            }
+                    });
+                }
+            });
         });
     </script>
 </body>

@@ -5,57 +5,69 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sản Phẩm Giày - Shoe Store</title>
+    <title>Danh Sách Sản Phẩm - Shoe Store</title>
     <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='img/logo_giay.png') }}" />
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
     <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
 </head>
 
 <body>
-    <!-- Header -->
-    <header class="header navbar-area">
-        <div class="topbar">
-            <div class="user-greeting">
-                <i class="fas fa-store"></i> <span>Chào mừng bạn đến với Shoe Store!</span>
+    <!-- Topbar (Flexbox) -->
+    <div class="topbar-area bg-dark text-light py-2">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="user-greeting d-flex align-items-center gap-2">
+                <i class="fas fa-store text-warning"></i>
+                <span class="fw-semibold">Chào mừng bạn đến với Shoe Store!</span>
             </div>
-            <ul class="user-login">
+            <ul class="user-login d-flex align-items-center gap-3 m-0 p-0 list-unstyled">
                 {% if session.get('loggedin') %}
-                    <span><i class="fas fa-user-circle"></i> {{ session['username'] }}</span>
+                    <li class="d-flex align-items-center gap-1 text-warning fw-bold">
+                        <i class="fas fa-user-circle"></i> {{ session['username'] }}
+                    </li>
                     <li>
-                        <a href="/dangxuat" id="logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                        <a href="/dangxuat" class="btn btn-sm btn-outline-light"><i class="fas fa-sign-out-alt me-1"></i> Đăng xuất</a>
                     </li>
                 {% else %}
                     <li>
-                        <a href="{{ url_for('dangnhap') }}"><i class="fas fa-sign-in-alt"></i> Đăng nhập</a>
+                        <a href="{{ url_for('dangnhap') }}" class="btn btn-sm btn-outline-warning"><i class="fas fa-sign-in-alt me-1"></i> Đăng nhập</a>
                     </li>
                     <li>
-                        <a href="{{ url_for('dangky') }}"><i class="fas fa-user-plus"></i> Đăng ký</a>
+                        <a href="{{ url_for('dangky') }}" class="btn btn-sm btn-warning text-dark fw-bold"><i class="fas fa-user-plus me-1"></i> Đăng ký</a>
                     </li>
                 {% endif %}
             </ul>
         </div>
+    </div>
 
-        <div class="main-nav">
-            <a href="{{ url_for('trangchu') }}" class="logo">
+    <!-- Header Navigation -->
+    <header class="sticky-top bg-white border-bottom shadow-sm">
+        <div class="container d-flex align-items-center justify-content-between py-2 flex-wrap gap-2">
+            <a href="{{ url_for('trangchu') }}" class="navbar-brand">
                 <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store Logo" onerror="this.src='/static/img/default_shoe.png'" style="max-height: 50px;" />
             </a>
-            <form class="search-bar" action="/trangchu" method="post">
-                <input type="text" name="search" id="search" placeholder="Tìm tên giày..." />
-                <button type="submit"><i class="fas fa-search"></i></button>
+
+            <form class="search-bar-flex d-flex align-items-center flex-grow-1 mx-md-4" style="max-width: 480px;" action="/trangchu" method="post">
+                <div class="input-group">
+                    <input type="text" name="search" class="form-control border-end-0 rounded-start-pill ps-3" placeholder="Tìm kiếm mẫu giày..." />
+                    <button type="submit" class="btn btn-warning rounded-end-pill px-3"><i class="fas fa-search"></i></button>
+                </div>
             </form>
             
-            <nav class="navbar">
-                <ul>
-                    <li><a href="{{ url_for('trangchu') }}">Trang chủ</a></li>
-                    <li><a href="{{ url_for('sanphamus') }}" class="active">Sản phẩm</a></li>
-                    <li><a href="{{ url_for('lienhe') }}">Liên hệ</a></li>
-                    <li>
-                        <a href="{{ url_for('cart') }}" title="Giỏ hàng">
+            <nav class="nav-links">
+                <ul class="nav d-flex align-items-center gap-3 m-0">
+                    <li class="nav-item"><a href="{{ url_for('trangchu') }}" class="nav-link fw-bold text-dark">Trang chủ</a></li>
+                    <li class="nav-item"><a href="{{ url_for('sanphamus') }}" class="nav-link fw-bold text-dark active-nav">Sản phẩm</a></li>
+                    <li class="nav-item"><a href="{{ url_for('lienhe') }}" class="nav-link fw-bold text-dark">Liên hệ</a></li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('cart') }}" class="btn btn-outline-dark" title="Giỏ hàng">
                             <i class="fas fa-shopping-cart"></i>
                         </a>
                     </li>
-                    <li>
-                        <a href="{{ url_for('lsdonhang') }}" title="Đơn hàng của tôi">
+                    <li class="nav-item">
+                        <a href="{{ url_for('lsdonhang') }}" class="btn btn-outline-secondary" title="Đơn hàng">
                             <i class="fas fa-box"></i>
                         </a>
                     </li>
@@ -64,134 +76,192 @@
         </div>
     </header>
 
-    <!---------- Main content ---------->
-    <div class="main-content">
-        <div class="filters">
-            <!-- Thương hiệu -->
-            <div class="brand-filter">
-                <h4>THƯƠNG HIỆU</h4>
-                <ul>
-                    {% for brand in brands %}
-                        <li>
-                            <input type="checkbox" name="brand" value="{{ brand.MaTH }}"> {{ brand.TenTH }}
-                        </li>
-                    {% endfor %}
-                </ul>
-            </div>
-        
-            <!-- Danh mục -->
-            <div class="origin-filter">
-                <h4>DANH MỤC</h4>
-                <ul>
-                    {% for category in categories %}
-                        <li>
-                            <input type="checkbox" name="category" value="{{ category.MaLoai }}"> {{ category.TenLoai }}
-                        </li>
-                    {% endfor %}
-                </ul>
-            </div>
-        
-            <!-- Lọc theo giá -->
-            <div class="price-filter">
-                <h4>KHOẢNG GIÁ</h4>
-                <label>
-                    <input type="radio" name="priceRange" value="0-1500000"> Dưới 1,500,000 đ
-                </label>
-                <label>
-                    <input type="radio" name="priceRange" value="1500000-3000000"> 1,500,000 đ - 3,000,000 đ
-                </label>
-                <label>
-                    <input type="radio" name="priceRange" value="3000000-5000000"> 3,000,000 đ - 5,000,000 đ
-                </label>
-                <label>
-                    <input type="radio" name="priceRange" value="5000000+"> Trên 5,000,000 đ
-                </label>
-            </div>
-        </div>
-
-        <div class="product-grid">
-            {% for item in products %}    
-                <div class="product-card">
-                    <a href="{{ url_for('chitiet_sanpham', masp=item.MaSP) }}" class="product-img-wrapper">
-                        <img src="{{ url_for('static', filename='img/' + (item.AnhSP or 'default_shoe.png')) }}" alt="{{ item.TenSP }}" onerror="this.src='/static/img/default_shoe.png'">
-                    </a>
-                    <h3 class="product-title">
-                        <a href="{{ url_for('chitiet_sanpham', masp=item.MaSP) }}">{{ item.TenSP }}</a>
-                    </h3>
-                    <p class="price">{{ "{:,.0f}".format(item.Gia) }} đ</p>
-                    
-                    <div class="size-selection">
-                        <label for="size-us-{{ item.MaSP }}">Size:</label>
-                        <select id="size-us-{{ item.MaSP }}" class="product-size-select">
-                            {% set size_list = (item.Size or '38, 39, 40, 41, 42, 43').split(',') %}
-                            {% for sz in size_list %}
-                                <option value="{{ sz.strip() }}">{{ sz.strip() }}</option>
+    <!-- Main Content (Flexbox Row Layout) -->
+    <div class="container my-5">
+        <div class="row g-4">
+            <!-- Left Sidebar Filter (Flexbox Panel) -->
+            <div class="col-lg-3">
+                <div class="filter-panel-flex bg-light p-4 rounded-4 border shadow-sm d-flex flex-column gap-4">
+                    <!-- Brand Filter -->
+                    <div class="filter-group d-flex flex-column gap-2">
+                        <h5 class="fw-bold border-start border-4 border-warning ps-2 m-0">THƯƠNG HIỆU</h5>
+                        <div class="d-flex flex-column gap-2 mt-2">
+                            {% for brand in brands %}
+                            <div class="form-check">
+                                <input class="form-check-input filter-checkbox" type="checkbox" name="brand" value="{{ brand.MaTH }}" id="brand-{{ brand.MaTH }}">
+                                <label class="form-check-label fw-semibold text-secondary" for="brand-{{ brand.MaTH }}">
+                                    {{ brand.TenTH }}
+                                </label>
+                            </div>
                             {% endfor %}
-                        </select>
+                        </div>
                     </div>
 
-                    <button type="button" class="btn add-to-cart" 
-                            data-masp="{{ item.MaSP }}" 
-                            data-tensp="{{ item.TenSP }}" 
-                            data-gia="{{ item.Gia|int }}" 
-                            data-anhsp="{{ item.AnhSP or 'default_shoe.png' }}">
-                        <i class="fas fa-cart-plus"></i> THÊM GIỎ HÀNG
-                    </button>
+                    <hr class="m-0 opacity-25">
+
+                    <!-- Category Filter -->
+                    <div class="filter-group d-flex flex-column gap-2">
+                        <h5 class="fw-bold border-start border-4 border-warning ps-2 m-0">DANH MỤC</h5>
+                        <div class="d-flex flex-column gap-2 mt-2">
+                            {% for category in categories %}
+                            <div class="form-check">
+                                <input class="form-check-input filter-checkbox" type="checkbox" name="category" value="{{ category.MaLoai }}" id="cat-{{ category.MaLoai }}">
+                                <label class="form-check-label fw-semibold text-secondary" for="cat-{{ category.MaLoai }}">
+                                    {{ category.TenLoai }}
+                                </label>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <hr class="m-0 opacity-25">
+
+                    <!-- Price Filter -->
+                    <div class="filter-group d-flex flex-column gap-2">
+                        <h5 class="fw-bold border-start border-4 border-warning ps-2 m-0">KHOẢNG GIÁ</h5>
+                        <div class="d-flex flex-column gap-2 mt-2">
+                            <div class="form-check">
+                                <input class="form-check-input filter-radio" type="radio" name="priceRange" value="0-1500000" id="price-1">
+                                <label class="form-check-label text-secondary fw-semibold" for="price-1">Dưới 1.5 Triệu</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input filter-radio" type="radio" name="priceRange" value="1500000-3000000" id="price-2">
+                                <label class="form-check-label text-secondary fw-semibold" for="price-2">1.5 - 3 Triệu</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input filter-radio" type="radio" name="priceRange" value="3000000-5000000" id="price-3">
+                                <label class="form-check-label text-secondary fw-semibold" for="price-3">3 - 5 Triệu</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input filter-radio" type="radio" name="priceRange" value="5000000+" id="price-4">
+                                <label class="form-check-label text-secondary fw-semibold" for="price-4">Trên 5 Triệu</label>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            {% endfor %}
-        </div>        
-    </div>
-      
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-section">
-                <h4>SHOE STORE</h4>
-                <p>Chuyên cung cấp các sản phẩm giày thể thao, giày chạy bộ, sneaker chính hãng.</p>
             </div>
-            <div class="footer-section">
-                <h4>HỖ TRỢ</h4>
-                <p>Hotline: 190006750</p>
-                <p>Email: support@shoestore.vn</p>
+
+            <!-- Right Product Grid (Flexbox Cards) -->
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-4 p-3 bg-light rounded-4 border">
+                    <span class="fw-bold text-dark fs-6"><i class="fas fa-list me-2 text-warning"></i>TẤT CẢ SẢN PHẨM GIÀY</span>
+                    <span class="text-muted fs-7">Hiển thị toàn bộ mẫu hot nhất</span>
+                </div>
+
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4" id="productsFlexGrid">
+                    {% for item in products %}
+                    <div class="col d-flex product-item-box" data-brand="{{ item.MaTH }}" data-category="{{ item.MaLoai }}" data-price="{{ item.Gia }}">
+                        <div class="card product-card-flex w-100 border-0 rounded-4 shadow-sm d-flex flex-column justify-content-between p-3 position-relative">
+                            <a href="{{ url_for('chitiet_sanpham', masp=item.MaSP) }}" class="text-center d-block mb-3 overflow-hidden rounded-3 bg-light p-3">
+                                <img src="{{ url_for('static', filename='img/' + (item.AnhSP or 'default_shoe.png')) }}" alt="{{ item.TenSP }}" onerror="this.src='/static/img/default_shoe.png'" class="img-fluid product-img" style="max-height: 160px; object-fit: contain;">
+                            </a>
+                            
+                            <div class="d-flex flex-column flex-grow-1">
+                                <h6 class="fw-bold text-dark text-truncate-2 mb-2">
+                                    <a href="{{ url_for('chitiet_sanpham', masp=item.MaSP) }}" class="text-dark text-decoration-none">{{ item.TenSP }}</a>
+                                </h6>
+                                <p class="fw-extrabold text-danger fs-5 mb-3">{{ "{:,.0f}".format(item.Gia) }} đ</p>
+                                
+                                <div class="d-flex align-items-center justify-content-between bg-light p-2 rounded-3 mb-3">
+                                    <span class="fs-7 fw-semibold text-secondary">Chọn Size:</span>
+                                    <select id="size-list-{{ item.MaSP }}" class="form-select form-select-sm border-0 fw-bold bg-white text-center" style="width: auto;">
+                                        {% set size_list = (item.Size or '38, 39, 40, 41, 42, 43').split(',') %}
+                                        {% for sz in size_list %}
+                                            <option value="{{ sz.strip() }}">{{ sz.strip() }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn btn-dark w-100 fw-bold rounded-3 add-to-cart-btn" 
+                                    data-masp="{{ item.MaSP }}" 
+                                    data-tensp="{{ item.TenSP }}" 
+                                    data-gia="{{ item.Gia|int }}" 
+                                    data-anhsp="{{ item.AnhSP or 'default_shoe.png' }}">
+                                <i class="fas fa-cart-plus me-1"></i> THÊM GIỎ HÀNG
+                            </button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Bản quyền thuộc về SHOE STORE</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="text-center text-secondary fs-7">
+                &copy; 2026 Bản quyền thuộc về SHOE STORE
+            </div>
         </div>
     </footer>
+
+    <!-- Bootstrap 5 JS Bundle & jQuery -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // Filter logic using jQuery
+            $('.filter-checkbox, .filter-radio').on('change', function() {
+                filterProducts();
+            });
+
+            function filterProducts() {
+                const selectedBrands = $('input[name="brand"]:checked').map(function() { return $(this).val(); }).get();
+                const selectedCategories = $('input[name="category"]:checked').map(function() { return $(this).val(); }).get();
+                const selectedPrice = $('input[name="priceRange"]:checked').val();
+
+                $('.product-item-box').each(function() {
+                    const brand = $(this).data('brand').toString();
+                    const category = $(this).data('category').toString();
+                    const price = parseFloat($(this).data('price'));
+
+                    const brandMatch = selectedBrands.length === 0 || selectedBrands.includes(brand);
+                    const categoryMatch = selectedCategories.length === 0 || selectedCategories.includes(category);
+                    
+                    let priceMatch = true;
+                    if (selectedPrice) {
+                        if (selectedPrice === '5000000+') {
+                            priceMatch = price >= 5000000;
+                        } else {
+                            const [min, max] = selectedPrice.split('-').map(Number);
+                            priceMatch = price >= min && price <= max;
+                        }
+                    }
+
+                    if (brandMatch && categoryMatch && priceMatch) {
+                        $(this).fadeIn(200);
+                    } else {
+                        $(this).fadeOut(200);
+                    }
+                });
+            }
+
+            // Ajax Add to Cart
+            $(document).on('click', '.add-to-cart-btn', function () {
+                const masp = $(this).data('masp');
+                const tensp = $(this).data('tensp');
+                const gia = $(this).data('gia');
+                const anhsp = $(this).data('anhsp');
+                const size = $('#size-list-' + masp).val() || '40';
+
+                $.ajax({
+                    url: "{{ url_for('add_to_cart') }}",
+                    method: "POST",
+                    data: { masp: masp, tensp: tensp, gia: gia, anhsp: anhsp, size: size },
+                    success: function (response) {
+                        if (response.status === 'login_required') {
+                            alert(response.message);
+                            window.location.href = response.redirect;
+                        } else if (response.status === 'success') {
+                            alert('Sản phẩm ' + tensp + ' (Size ' + size + ') đã được thêm vào giỏ hàng!');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-<script>
-    $(document).on('click', '.add-to-cart', function () {
-        const masp = $(this).data('masp');
-        const tensp = $(this).data('tensp');
-        const gia = $(this).data('gia');
-        const anhsp = $(this).data('anhsp');
-        const size = $('#size-us-' + masp).val() || '40';
-
-        $.ajax({
-            url: "{{ url_for('add_to_cart') }}",
-            method: "POST",
-            data: {
-                masp: masp,
-                tensp: tensp,
-                gia: gia,
-                anhsp: anhsp,
-                size: size
-            },
-            success: function (response) {
-                if (response.status === 'login_required') {
-                    alert(response.message);
-                    window.location.href = response.redirect;
-                } else if (response.status === 'success') {
-                    alert('Sản phẩm ' + tensp + ' (Size ' + size + ') đã được thêm vào giỏ hàng!');
-                }
-            },
-            error: function () {
-                alert('Có lỗi xảy ra, vui lòng thử lại.');
-            }
-        });
-    });
-</script>

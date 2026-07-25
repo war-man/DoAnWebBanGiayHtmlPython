@@ -7,57 +7,69 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shoe Store - Cửa hàng Giày Thể Thao</title>
     <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='img/logo_giay.png') }}" />
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <!-- Custom Style -->
     <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
 </head>
 
 <body>
-    <!-- Header -->
-    <header class="header navbar-area">
-        <div class="topbar">
-            <div class="user-greeting">
-                <i class="fas fa-store"></i> <span>Chào mừng bạn đến với Shoe Store!</span>
+    <!-- Topbar (Flexbox) -->
+    <div class="topbar-area bg-dark text-light py-2">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="user-greeting d-flex align-items-center gap-2">
+                <i class="fas fa-store text-warning"></i>
+                <span class="fw-semibold">Chào mừng bạn đến với Shoe Store!</span>
             </div>
-            <ul class="user-login">
+            <ul class="user-login d-flex align-items-center gap-3 m-0 p-0 list-unstyled">
                 {% if session.get('loggedin') %}
-                    <span><i class="fas fa-user-circle"></i> {{ session['username'] }}</span>
+                    <li class="d-flex align-items-center gap-1 text-warning fw-bold">
+                        <i class="fas fa-user-circle"></i> {{ session['username'] }}
+                    </li>
                     <li>
-                        <a href="/dangxuat" id="logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                        <a href="/dangxuat" class="btn btn-sm btn-outline-light"><i class="fas fa-sign-out-alt me-1"></i> Đăng xuất</a>
                     </li>
                 {% else %}
                     <li>
-                        <a href="{{ url_for('dangnhap') }}"><i class="fas fa-sign-in-alt"></i> Đăng nhập</a>
+                        <a href="{{ url_for('dangnhap') }}" class="btn btn-sm btn-outline-warning"><i class="fas fa-sign-in-alt me-1"></i> Đăng nhập</a>
                     </li>
                     <li>
-                        <a href="{{ url_for('dangky') }}"><i class="fas fa-user-plus"></i> Đăng ký</a>
+                        <a href="{{ url_for('dangky') }}" class="btn btn-sm btn-warning text-dark fw-bold"><i class="fas fa-user-plus me-1"></i> Đăng ký</a>
                     </li>
                 {% endif %}
             </ul>
         </div>
-        
+    </div>
 
-        <div class="main-nav">
-            <a href="{{ url_for('trangchu') }}" class="logo">
+    <!-- Header Navigation (Flexbox + Bootstrap Navbar) -->
+    <header class="sticky-top bg-white border-bottom shadow-sm">
+        <div class="container d-flex align-items-center justify-content-between py-2 flex-wrap gap-2">
+            <a href="{{ url_for('trangchu') }}" class="navbar-brand d-flex align-items-center">
                 <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store Logo" onerror="this.src='/static/img/default_shoe.png'" style="max-height: 50px;" />
             </a>
-            <form class="search-bar" action="/trangchu" method="post">
-                <input type="text" name="search" id="search" placeholder="Tìm tên giày..." value="{{ search_keyword }}" />
-                <button type="submit"><i class="fas fa-search"></i></button>
+
+            <!-- Search Bar (Flexbox) -->
+            <form class="search-bar-flex d-flex align-items-center flex-grow-1 mx-md-4" style="max-width: 480px;" action="/trangchu" method="post">
+                <div class="input-group">
+                    <input type="text" name="search" class="form-control border-end-0 rounded-start-pill ps-3" placeholder="Tìm kiếm mẫu giày..." value="{{ search_keyword }}" />
+                    <button type="submit" class="btn btn-warning rounded-end-pill px-3"><i class="fas fa-search"></i></button>
+                </div>
             </form>
             
-            <nav class="navbar">
-                <ul>
-                    <li><a href="{{ url_for('trangchu') }}" class="active">Trang chủ</a></li>
-                    <li><a href="{{ url_for('sanphamus') }}">Sản phẩm</a></li>
-                    <li><a href="{{ url_for('lienhe') }}">Liên hệ</a></li>
-                    <li>
-                        <a href="{{ url_for('cart') }}" title="Giỏ hàng">
+            <nav class="nav-links d-flex align-items-center">
+                <ul class="nav d-flex align-items-center gap-3 m-0">
+                    <li class="nav-item"><a href="{{ url_for('trangchu') }}" class="nav-link fw-bold text-dark active-nav">Trang chủ</a></li>
+                    <li class="nav-item"><a href="{{ url_for('sanphamus') }}" class="nav-link fw-bold text-dark">Sản phẩm</a></li>
+                    <li class="nav-item"><a href="{{ url_for('lienhe') }}" class="nav-link fw-bold text-dark">Liên hệ</a></li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('cart') }}" class="btn btn-outline-dark position-relative" title="Giỏ hàng">
                             <i class="fas fa-shopping-cart"></i>
                         </a>
                     </li>
-                    <li>
-                        <a href="{{ url_for('lsdonhang') }}" title="Đơn hàng của tôi">
+                    <li class="nav-item">
+                        <a href="{{ url_for('lsdonhang') }}" class="btn btn-outline-secondary" title="Đơn hàng của tôi">
                             <i class="fas fa-box"></i>
                         </a>
                     </li>
@@ -66,219 +78,210 @@
         </div>
     </header>
 
-    <!-- Banner -->
-    <div class="anhbanner">
-        <div class="banners">
-            <div class="box-left">
-                <h2>
-                    <span>BỘ SƯU TẬP</span><br>
-                    <span>GIÀY THỂ THAO 2026</span>
-                </h2>
-                <p>
-                    Chuyên cung cấp các mẫu giày Sneaker, Giày Running, Giày Thể Thao chính hãng từ Nike, Adidas, Jordan, Puma, Converse, Vans...
+    <!-- Banner (Flexbox Hero section) -->
+    <div class="container my-4">
+        <div class="hero-banner-flex d-flex align-items-center justify-content-between p-4 p-md-5 rounded-4 text-white shadow-lg" style="background: linear-gradient(135deg, #111111 0%, #292929 100%);">
+            <div class="hero-content d-flex flex-column justify-content-center align-items-start gap-3 col-md-7">
+                <span class="badge bg-warning text-dark px-3 py-2 fs-6 fw-bold">BỘ SƯU TẬP 2026</span>
+                <h1 class="display-5 fw-extrabold text-uppercase text-warning m-0">GIÀY THỂ THAO CHÍNH HÃNG</h1>
+                <p class="fs-6 text-light opacity-75">
+                    Khám phá các dòng giày Sneaker, Running đỉnh cao từ Nike, Adidas, Jordan, Puma, Converse, Vans... Đảm bảo 100% chất lượng.
                 </p>
-                <a href="{{ url_for('sanphamus') }}" class="btn-banner">Khám phá ngay</a>
+                <a href="{{ url_for('sanphamus') }}" class="btn btn-warning btn-lg rounded-pill px-4 fw-bold shadow"><i class="fas fa-shoe-prints me-2"></i>MUA NGAY</a>
+            </div>
+            <div class="hero-img-box d-none d-md-flex align-items-center justify-content-center col-md-4">
+                <img src="{{ url_for('static', filename='img/default_shoe.png') }}" alt="Giày Nổi Bật" class="img-fluid floating-img" style="max-height: 250px; filter: drop-shadow(0 15px 25px rgba(255, 193, 7, 0.3));" />
             </div>
         </div>
     </div>
 
-    <!-- Danh mục nổi bật -->
-    <div class="danhmuch2">
-        <h2>DANH MỤC NỔI BẬT</h2>
-    </div>
-    <div class="danhmuc">
-        {% for item in danh_muc %}
-        <div class="danhmuc-con">
-            <a href="{{ url_for('trangchu', danhmuc_id=item.MaLoai) }}" style="text-decoration:none;">
-                <img src="{{ url_for('static', filename='img/' + (item.AnhLoai or 'default_shoe.png')) }}" alt="{{ item.TenLoai }}" onerror="this.src='/static/img/default_shoe.png'">
-                <h6>{{ item.TenLoai }}</h6>
+    <!-- Danh mục nổi bật (Flexbox Cards) -->
+    <div class="container my-5">
+        <h3 class="fw-bold border-start border-4 border-warning ps-3 mb-4">DANH MỤC NỔI BẬT</h3>
+        <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-md-start">
+            {% for item in danh_muc %}
+            <a href="{{ url_for('trangchu', danhmuc_id=item.MaLoai) }}" class="cat-card-flex text-decoration-none d-flex flex-column align-items-center p-3 rounded-4 bg-light border shadow-sm transition-all" style="width: 140px;">
+                <img src="{{ url_for('static', filename='img/' + (item.AnhLoai or 'default_shoe.png')) }}" alt="{{ item.TenLoai }}" onerror="this.src='/static/img/default_shoe.png'" class="img-fluid rounded-circle mb-2" style="width: 70px; height: 70px; object-fit: cover;">
+                <span class="fw-bold text-dark text-center fs-7">{{ item.TenLoai }}</span>
             </a>
+            {% endfor %}
         </div>
-        {% endfor %}
     </div>
-    
 
-    <!-- Sản phẩm -->
-    <div class="danhmuch2">
-        <h2>SẢN PHẨM MỚI NHẤT</h2>
-    </div>
-    <form id="sortForm" method="POST" action="/trangchu">
-        <div class="sort-options">
-            <span>Sắp xếp theo:</span>
-            <label>
-                <input type="radio" name="sortOrder" value="az" {% if sort_order == 'az' %}checked{% endif %}>
-                <span>Từ A → Z</span>
-            </label>
-            <label>
-                <input type="radio" name="sortOrder" value="za" {% if sort_order == 'za' %}checked{% endif %}>
-                <span>Từ Z → A</span>
-            </label>
-            <label>
-                <input type="radio" name="sortOrder" value="price-asc" {% if sort_order == 'price-asc' %}checked{% endif %}>
-                <span>Giá tăng dần</span>
-            </label>
-            <label>
-                <input type="radio" name="sortOrder" value="price-desc" {% if sort_order == 'price-desc' %}checked{% endif %}>
-                <span>Giá giảm dần</span>
-            </label>
-        </div>
-    </form>
-    
-    <div class="product-grid">
-        {% for item in san_pham %}
-        <div class="product-card">
-            <!-- Link dẫn đến chi tiết sản phẩm -->
-            <a href="{{ url_for('chitiet_sanpham', masp=item.MaSP) }}" class="product-img-wrapper">
-                <img src="{{ url_for('static', filename='img/' + (item.AnhSP or 'default_shoe.png')) }}" alt="{{ item.TenSP }}" onerror="this.src='/static/img/default_shoe.png'">
-            </a>
-            <h3 class="product-title">
-                <a href="{{ url_for('chitiet_sanpham', masp=item.MaSP) }}">{{ item.TenSP }}</a>
-            </h3>
-            <p class="price">
-                {{ "{:,.0f}".format(item.Gia) }} đ
-            </p>
+    <!-- Sản phẩm (Flexbox Grid) -->
+    <div class="container my-5">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <h3 class="fw-bold border-start border-4 border-warning ps-3 m-0">SẢN PHẨM MỚI NHẤT</h3>
             
-            <!-- Chọn size nhanh -->
-            <div class="size-selection">
-                <label for="size-{{ item.MaSP }}">Size:</label>
-                <select id="size-{{ item.MaSP }}" class="product-size-select">
-                    {% set size_list = (item.Size or '38, 39, 40, 41, 42, 43').split(',') %}
-                    {% for sz in size_list %}
-                        <option value="{{ sz.strip() }}">{{ sz.strip() }}</option>
-                    {% endfor %}
+            <!-- Sắp xếp Form (Flexbox) -->
+            <form id="sortForm" method="POST" action="/trangchu" class="d-flex align-items-center gap-2 bg-light p-2 rounded-3 border">
+                <span class="fw-bold fs-7 text-secondary"><i class="fas fa-sort me-1"></i>Sắp xếp:</span>
+                <select name="sortOrder" class="form-select form-select-sm border-0 bg-transparent fw-bold" onchange="document.getElementById('sortForm').submit();">
+                    <option value="default">Mặc định</option>
+                    <option value="az" {% if sort_order == 'az' %}selected{% endif %}>Từ A → Z</option>
+                    <option value="za" {% if sort_order == 'za' %}selected{% endif %}>Từ Z → A</option>
+                    <option value="price-asc" {% if sort_order == 'price-asc' %}selected{% endif %}>Giá tăng dần</option>
+                    <option value="price-desc" {% if sort_order == 'price-desc' %}selected{% endif %}>Giá giảm dần</option>
                 </select>
-            </div>
-
-            <button type="button" class="btn add-to-cart" 
-                    data-masp="{{ item.MaSP }}" 
-                    data-tensp="{{ item.TenSP }}" 
-                    data-gia="{{ item.Gia|int }}" 
-                    data-anhsp="{{ item.AnhSP or 'default_shoe.png' }}">
-                <i class="fas fa-cart-plus"></i> THÊM GIỎ HÀNG
-            </button>
+            </form>
         </div>
-        {% endfor %}
+
+        <!-- Products Flex Container -->
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+            {% for item in san_pham %}
+            <div class="col d-flex">
+                <div class="card product-card-flex w-100 border-0 rounded-4 shadow-sm d-flex flex-column justify-content-between p-3 position-relative transition-all">
+                    <a href="{{ url_for('chitiet_sanpham', masp=item.MaSP) }}" class="text-center d-block mb-3 overflow-hidden rounded-3 bg-light p-3">
+                        <img src="{{ url_for('static', filename='img/' + (item.AnhSP or 'default_shoe.png')) }}" alt="{{ item.TenSP }}" onerror="this.src='/static/img/default_shoe.png'" class="img-fluid product-img" style="max-height: 160px; object-fit: contain;">
+                    </a>
+                    
+                    <div class="d-flex flex-column flex-grow-1">
+                        <h6 class="fw-bold text-dark text-truncate-2 mb-2">
+                            <a href="{{ url_for('chitiet_sanpham', masp=item.MaSP) }}" class="text-dark text-decoration-none">{{ item.TenSP }}</a>
+                        </h6>
+                        <p class="fw-extrabold text-danger fs-5 mb-3">{{ "{:,.0f}".format(item.Gia) }} đ</p>
+                        
+                        <!-- Size Dropdown (Flexbox) -->
+                        <div class="d-flex align-items-center justify-content-between bg-light p-2 rounded-3 mb-3">
+                            <span class="fs-7 fw-semibold text-secondary">Chọn Size:</span>
+                            <select id="size-{{ item.MaSP }}" class="form-select form-select-sm border-0 fw-bold bg-white text-center" style="width: auto;">
+                                {% set size_list = (item.Size or '38, 39, 40, 41, 42, 43').split(',') %}
+                                {% for sz in size_list %}
+                                    <option value="{{ sz.strip() }}">{{ sz.strip() }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-dark w-100 fw-bold rounded-3 add-to-cart-btn" 
+                            data-masp="{{ item.MaSP }}" 
+                            data-tensp="{{ item.TenSP }}" 
+                            data-gia="{{ item.Gia|int }}" 
+                            data-anhsp="{{ item.AnhSP or 'default_shoe.png' }}">
+                        <i class="fas fa-cart-plus me-1"></i> THÊM GIỎ HÀNG
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
     </div>
 
-    <!----------- Tin tức thời trang giày ------->
-    <section class="bai-viet-moi">
-        <h2>TIN TỨC SNEAKER & THỜI TRANG</h2>
-        <div class="articles">
-            <div class="article">
-                <img src="{{ url_for('static', filename='img/default_shoe.png') }}" alt="Tin tức 1">
-                <h3>TOP 5 MẪU SNEAKER ĐÁNG MUA NHẤT NĂM 2026</h3>
-                <p>Những thiết kế giày thể thao độc đáo kết hợp đệm khí tối tân mang lại trải nghiệm tuyệt vời...</p>
-                <a href="#">Đọc Tiếp</a>
+    <!-- Tin tức nổi bật (Flexbox Cards) -->
+    <div class="container my-5">
+        <h3 class="fw-bold border-start border-4 border-warning ps-3 mb-4">TIN TỨC & XU HƯỚNG SNEAKER</h3>
+        <div class="row g-4">
+            <div class="col-md-4 d-flex">
+                <div class="card border-0 rounded-4 shadow-sm w-100 overflow-hidden d-flex flex-column">
+                    <img src="{{ url_for('static', filename='img/default_shoe.png') }}" class="card-img-top" style="height: 180px; object-fit: cover;" alt="Tin 1">
+                    <div class="card-body d-flex flex-column justify-content-between p-4">
+                        <div>
+                            <h5 class="fw-bold">TOP 5 MẪU SNEAKER ĐÁNG MUA NHẤT 2026</h5>
+                            <p class="text-muted fs-7">Những thiết kế giày thể thao đột phá công nghệ đệm khí siêu êm ái...</p>
+                        </div>
+                        <a href="#" class="btn btn-sm btn-outline-warning fw-bold text-dark mt-3 align-self-start">Đọc tiếp <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
             </div>
-            <div class="article">
-                <img src="{{ url_for('static', filename='img/default_shoe.png') }}" alt="Tin tức 2">
-                <h3>BÍ QUYẾT CHỌN SIZE GIÀY CHÍNH XÁC KHI MUA ONLINE</h3>
-                <p>Hướng dẫn đo bàn chân và chọn size giày vừa vặn tuyệt đối không lo bị chật hay rộng...</p>
-                <a href="#">Đọc Tiếp</a>
+            <div class="col-md-4 d-flex">
+                <div class="card border-0 rounded-4 shadow-sm w-100 overflow-hidden d-flex flex-column">
+                    <img src="{{ url_for('static', filename='img/default_shoe.png') }}" class="card-img-top" style="height: 180px; object-fit: cover;" alt="Tin 2">
+                    <div class="card-body d-flex flex-column justify-content-between p-4">
+                        <div>
+                            <h5 class="fw-bold">BÍ QUYẾT CHỌN SIZE GIÀY CHUẨN KHI MUA ONLINE</h5>
+                            <p class="text-muted fs-7">Hướng dẫn đo kích thước bàn chân chính xác tuyệt đối không lo chật hay rộng...</p>
+                        </div>
+                        <a href="#" class="btn btn-sm btn-outline-warning fw-bold text-dark mt-3 align-self-start">Đọc tiếp <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
             </div>
-            <div class="article">
-                <img src="{{ url_for('static', filename='img/default_shoe.png') }}" alt="Tin tức 3">
-                <h3>CÁCH VỆ SINH GIÀY THỂ THAO ĐÚNG CÁCH TẠI NHÀ</h3>
-                <p>Mẹo giặt giày và bảo quản chất liệu da, vải Canvas luôn sáng bóng và bền màu như mới...</p>
-                <a href="#">Đọc Tiếp</a>
+            <div class="col-md-4 d-flex">
+                <div class="card border-0 rounded-4 shadow-sm w-100 overflow-hidden d-flex flex-column">
+                    <img src="{{ url_for('static', filename='img/default_shoe.png') }}" class="card-img-top" style="height: 180px; object-fit: cover;" alt="Tin 3">
+                    <div class="card-body d-flex flex-column justify-content-between p-4">
+                        <div>
+                            <h5 class="fw-bold">HƯỚNG DẪN BẢO QUẢN GIÀY LUÔN NHƯ MỚI</h5>
+                            <p class="text-muted fs-7">Các bước vệ sinh và bảo quản da thật, vải Canvas tránh ẩm mốc hiệu quả...</p>
+                        </div>
+                        <a href="#" class="btn btn-sm btn-outline-warning fw-bold text-dark mt-3 align-self-start">Đọc tiếp <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
             </div>
         </div>
-    </section>
-    
+    </div>
 
-    <!-- Footer -->
-    <footer>
-        <div class="newsletter">
-            <div class="newsletter-left">
-                <h3>ĐĂNG KÝ ĐỂ NHẬN THÔNG TIN ƯU ĐÃI NỔI BẬT</h3>
-            </div>
-            <div class="newsletter-right">
-                <div class="newsletter-input">
-                    <input type="email" placeholder="Nhập email của bạn...">
-                    <button>ĐĂNG KÝ</button>
+    <!-- Footer (Flexbox) -->
+    <footer class="bg-dark text-light pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-secondary">
+                <div class="col-md-4 d-flex flex-column gap-2">
+                    <h4 class="fw-bold text-warning">SHOE STORE</h4>
+                    <p class="text-secondary fs-7">Chuyên cung cấp các mẫu giày thể thao, sneaker chính hãng chất lượng cao tại Việt Nam.</p>
+                    <div class="d-flex gap-3 text-warning fs-5">
+                        <a href="#" class="text-warning"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-warning"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-warning"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex flex-column gap-2">
+                    <h5 class="fw-bold">CHÍNH SÁCH</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-1 fs-7 text-secondary">
+                        <li><a href="#" class="text-secondary text-decoration-none">Giao hàng & Thanh toán</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Chính sách đổi trả trong 7 ngày</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none">Bảo mật thông tin khách hàng</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 d-flex flex-column gap-2">
+                    <h5 class="fw-bold">THÔNG TIN LIÊN HỆ</h5>
+                    <p class="text-secondary fs-7 mb-1"><i class="fas fa-map-marker-alt text-warning me-2"></i>266 Đội Cấn, Ba Đình, Hà Nội</p>
+                    <p class="text-secondary fs-7 mb-1"><i class="fas fa-phone text-warning me-2"></i>Hotline: 190006750</p>
+                    <p class="text-secondary fs-7"><i class="fas fa-envelope text-warning me-2"></i>Email: support@shoestore.vn</p>
                 </div>
             </div>
-        </div>
-        <div class="footer-content">
-            <div class="footer-section">
-                <h4>SHOE STORE</h4>
-                <p>Chuyên cung cấp các sản phẩm giày thể thao, giày chạy bộ, sneaker chính hãng chất lượng hàng đầu Việt Nam.</p>
-                <p><i class="fas fa-truck"></i> Giao hàng toàn quốc</p>
-                <p><i class="fas fa-undo"></i> Đổi trả dễ dàng trong 7 ngày</p>
+            <div class="text-center pt-3 text-secondary fs-7">
+                &copy; 2026 Bản quyền thuộc về SHOE STORE
             </div>
-            <div class="footer-section">
-                <h4>VỀ CHÚNG TÔI</h4>
-                <ul>
-                    <li><a href="#">Giới thiệu Shoe Store</a></li>
-                    <li><a href="#">Tuyển dụng</a></li>
-                    <li><a href="#">Chính sách bảo mật</a></li>
-                    <li><a href="#">Điều khoản dịch vụ</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>HỖ TRỢ KHÁCH HÀNG</h4>
-                <ul>
-                    <li><a href="#">Hướng dẫn chọn size</a></li>
-                    <li><a href="#">Hướng dẫn mua hàng</a></li>
-                    <li><a href="#">Chính sách đổi trả</a></li>
-                    <li><a href="#">Câu hỏi thường gặp</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>LIÊN HỆ</h4>
-                <p><i class="fas fa-map-marker-alt"></i> 266 Đội Cấn, Ba Đình, Hà Nội</p>
-                <p><i class="fas fa-phone"></i> 190006750</p>
-                <p><i class="fas fa-envelope"></i> support@shoestore.vn</p>
-                <div class="social-icons">
-                    <a href="#"><i class="fab fa-facebook"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-youtube"></i></a>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Bản quyền thuộc về SHOE STORE</p>
         </div>
     </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery 3.6 -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // jQuery Ajax thêm vào giỏ hàng
+            $(document).on('click', '.add-to-cart-btn', function () {
+                const masp = $(this).data('masp');
+                const tensp = $(this).data('tensp');
+                const gia = $(this).data('gia');
+                const anhsp = $(this).data('anhsp');
+                const size = $('#size-' + masp).val() || '40';
+
+                $.ajax({
+                    url: "{{ url_for('add_to_cart') }}",
+                    method: "POST",
+                    data: {
+                        masp: masp,
+                        tensp: tensp,
+                        gia: gia,
+                        anhsp: anhsp,
+                        size: size
+                    },
+                    success: function (response) {
+                        if (response.status === 'login_required') {
+                            alert(response.message);
+                            window.location.href = response.redirect;
+                        } else if (response.status === 'success') {
+                            alert('Sản phẩm ' + tensp + ' (Size ' + size + ') đã được thêm vào giỏ hàng thành công!');
+                        }
+                    },
+                    error: function () {
+                        alert('Có lỗi xảy ra, vui lòng thử lại.');
+                    }
+                });
+            });
+        });
+    </script>
 </body>
-
 </html>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-<script>
-    $(document).on('click', '.add-to-cart', function () {
-        const masp = $(this).data('masp');
-        const tensp = $(this).data('tensp');
-        const gia = $(this).data('gia');
-        const anhsp = $(this).data('anhsp');
-        const size = $('#size-' + masp).val() || '40';
-
-        $.ajax({
-            url: "{{ url_for('add_to_cart') }}",
-            method: "POST",
-            data: {
-                masp: masp,
-                tensp: tensp,
-                gia: gia,
-                anhsp: anhsp,
-                size: size
-            },
-            success: function (response) {
-                if (response.status === 'login_required') {
-                    alert(response.message);
-                    window.location.href = response.redirect;
-                } else if (response.status === 'success') {
-                    alert('Sản phẩm ' + tensp + ' (Size ' + size + ') đã được thêm vào giỏ hàng!');
-                }
-            },
-            error: function () {
-                alert('Có lỗi xảy ra, vui lòng thử lại.');
-            }
-        });
-    });
-
-    document.querySelectorAll('input[name="sortOrder"]').forEach(function(radio) {
-        radio.addEventListener('change', function() {
-            document.getElementById('sortForm').submit();
-        });
-    });
-</script>

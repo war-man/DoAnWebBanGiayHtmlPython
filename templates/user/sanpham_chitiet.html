@@ -4,174 +4,178 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ sanpham['TenSP'] }} - Shoe Store</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
     <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <body>
-    <!-- Header -->
-    <header class="header navbar-area">
-        <div class="topbar">
-            <div class="user-greeting">
-                <i class="fas fa-store"></i> <span>Chào mừng bạn đến với Shoe Store!</span>
+    <!-- Topbar -->
+    <div class="topbar-area bg-dark text-light py-2">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="user-greeting d-flex align-items-center gap-2">
+                <i class="fas fa-store text-warning"></i>
+                <span class="fw-semibold">Chào mừng bạn đến với Shoe Store!</span>
             </div>
-            <ul class="user-login">
+            <ul class="user-login d-flex align-items-center gap-3 m-0 p-0 list-unstyled">
                 {% if session.get('loggedin') %}
-                    <span><i class="fas fa-user-circle"></i> {{ session['username'] }}</span>
-                    <li>
-                        <a href="/dangxuat" id="logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                    <li class="d-flex align-items-center gap-1 text-warning fw-bold">
+                        <i class="fas fa-user-circle"></i> {{ session['username'] }}
                     </li>
+                    <li><a href="/dangxuat" class="btn btn-sm btn-outline-light"><i class="fas fa-sign-out-alt me-1"></i> Đăng xuất</a></li>
                 {% else %}
-                    <li>
-                        <a href="{{ url_for('dangnhap') }}"><i class="fas fa-sign-in-alt"></i> Đăng nhập</a>
-                    </li>
-                    <li>
-                        <a href="{{ url_for('dangky') }}"><i class="fas fa-user-plus"></i> Đăng ký</a>
-                    </li>
+                    <li><a href="{{ url_for('dangnhap') }}" class="btn btn-sm btn-outline-warning"><i class="fas fa-sign-in-alt me-1"></i> Đăng nhập</a></li>
+                    <li><a href="{{ url_for('dangky') }}" class="btn btn-sm btn-warning text-dark fw-bold"><i class="fas fa-user-plus me-1"></i> Đăng ký</a></li>
                 {% endif %}
             </ul>
         </div>
+    </div>
 
-        <div class="main-nav">
-            <a href="{{ url_for('trangchu') }}" class="logo">
+    <!-- Header Navigation -->
+    <header class="sticky-top bg-white border-bottom shadow-sm">
+        <div class="container d-flex align-items-center justify-content-between py-2 flex-wrap gap-2">
+            <a href="{{ url_for('trangchu') }}" class="navbar-brand">
                 <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store Logo" onerror="this.src='/static/img/default_shoe.png'" style="max-height: 50px;" />
             </a>
-            <form class="search-bar" action="/trangchu" method="post">
-                <input type="text" name="search" id="search" placeholder="Tìm kiếm..." />
-                <button type="submit"><i class="fas fa-search"></i></button>
+
+            <form class="search-bar-flex d-flex align-items-center flex-grow-1 mx-md-4" style="max-width: 480px;" action="/trangchu" method="post">
+                <div class="input-group">
+                    <input type="text" name="search" class="form-control border-end-0 rounded-start-pill ps-3" placeholder="Tìm kiếm..." />
+                    <button type="submit" class="btn btn-warning rounded-end-pill px-3"><i class="fas fa-search"></i></button>
+                </div>
             </form>
 
-            <nav class="navbar">
-                <ul>
-                    <li><a href="{{ url_for('trangchu') }}">Trang chủ</a></li>
-                    <li><a href="{{ url_for('sanphamus') }}">Sản phẩm</a></li>
-                    <li><a href="{{ url_for('lienhe') }}">Liên hệ</a></li>
-                    <li>
-                        <a href="{{ url_for('cart') }}" title="Giỏ hàng">
-                            <i class="fas fa-shopping-cart"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ url_for('lsdonhang') }}" title="Đơn hàng">
-                            <i class="fas fa-box"></i>
-                        </a>
+            <nav class="nav-links">
+                <ul class="nav d-flex align-items-center gap-3 m-0">
+                    <li class="nav-item"><a href="{{ url_for('trangchu') }}" class="nav-link fw-bold text-dark">Trang chủ</a></li>
+                    <li class="nav-item"><a href="{{ url_for('sanphamus') }}" class="nav-link fw-bold text-dark">Sản phẩm</a></li>
+                    <li class="nav-item"><a href="{{ url_for('lienhe') }}" class="nav-link fw-bold text-dark">Liên hệ</a></li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('cart') }}" class="btn btn-outline-dark" title="Giỏ hàng"><i class="fas fa-shopping-cart"></i></a>
                     </li>
                 </ul>
             </nav>            
         </div>
     </header>
 
-    <!------------- Chi tiết sản phẩm -------------->  
-    <div class="product-container">
-        <div class="product-image">
-            <img src="/static/img/{{ sanpham['AnhSP'] or 'default_shoe.png' }}" alt="{{ sanpham['TenSP'] }}" onerror="this.src='/static/img/default_shoe.png'">
-        </div>
-        <div class="product-info">
-            <h2>{{ sanpham['TenSP'] }}</h2>
-            <p class="brand-info">Thương hiệu: <strong>{{ sanpham['TenTH'] }}</strong></p>
-            <p class="category-info">Loại sản phẩm: <strong>{{ sanpham['TenLoai'] }}</strong></p>
-            
-            <div class="price-info">
-                <span class="sale-price">{{ "{:,.0f}".format(sanpham['Gia']) }} VNĐ</span>
+    <!------------- Chi tiết sản phẩm (Flexbox Row Layout) -------------->  
+    <div class="container my-5">
+        <div class="row g-5 align-items-center bg-white p-4 p-md-5 rounded-4 border shadow-sm">
+            <!-- Product Image Box (Flexbox) -->
+            <div class="col-md-6 d-flex align-items-center justify-content-center bg-light p-4 rounded-4 border">
+                <img src="/static/img/{{ sanpham['AnhSP'] or 'default_shoe.png' }}" alt="{{ sanpham['TenSP'] }}" onerror="this.src='/static/img/default_shoe.png'" class="img-fluid" style="max-height: 380px; object-fit: contain;">
             </div>
 
-            <!-- Chọn Size nút bấm -->
-            <div class="size-picker-section">
-                <p><strong>Chọn Size Giày:</strong></p>
-                <div class="size-buttons" id="sizeButtonsContainer">
-                    {% set size_list = (sanpham['Size'] or '38, 39, 40, 41, 42, 43').split(',') %}
-                    {% for sz in size_list %}
-                        <button type="button" class="btn-size-item {% if loop.first %}selected{% endif %}" data-size="{{ sz.strip() }}">
-                            {{ sz.strip() }}
-                        </button>
-                    {% endfor %}
+            <!-- Product Info Details (Flexbox) -->
+            <div class="col-md-6 d-flex flex-column gap-3">
+                <h2 class="fw-extrabold text-dark display-6 m-0">{{ sanpham['TenSP'] }}</h2>
+                
+                <div class="d-flex align-items-center gap-3 text-secondary fs-6">
+                    <span>Thương hiệu: <strong class="text-dark">{{ sanpham['TenTH'] }}</strong></span>
+                    <span>|</span>
+                    <span>Loại: <strong class="text-dark">{{ sanpham['TenLoai'] }}</strong></span>
                 </div>
-                <input type="hidden" id="selected-size-val" value="{{ (size_list[0] or '40').strip() }}">
-            </div>
 
-            <div class="description-section" style="margin-top: 15px;">
-                <p><strong>Mô tả sản phẩm:</strong></p>
-                <p>{{ sanpham['MoTa'] }}</p>
-            </div>
+                <div class="price-box bg-light p-3 rounded-3 d-flex align-items-center">
+                    <span class="display-6 fw-extrabold text-danger m-0">{{ "{:,.0f}".format(sanpham['Gia']) }} VNĐ</span>
+                </div>
 
-            <div class="action-buttons" style="margin-top: 20px;">
-                <button type="button" class="btn add-to-cart-detail" 
-                        data-masp="{{ sanpham['MaSP'] }}" 
-                        data-tensp="{{ sanpham['TenSP'] }}" 
-                        data-gia="{{ sanpham['Gia'] }}" 
-                        data-anhsp="{{ sanpham['AnhSP'] or 'default_shoe.png' }}">
-                    <i class="fas fa-cart-plus"></i> THÊM VÀO GIỎ HÀNG
-                </button>
+                <!-- Chọn Size nút bấm (Flexbox Buttons) -->
+                <div class="size-picker-box d-flex flex-column gap-2 mt-2">
+                    <span class="fw-bold text-dark fs-6"><i class="fas fa-ruler-horizontal me-2 text-warning"></i>Chọn Size Giày:</span>
+                    <div class="d-flex flex-wrap gap-2" id="sizeButtonsContainer">
+                        {% set size_list = (sanpham['Size'] or '38, 39, 40, 41, 42, 43').split(',') %}
+                        {% for sz in size_list %}
+                            <button type="button" class="btn btn-outline-dark fw-bold btn-size-select {% if loop.first %}active btn-warning text-dark{% endif %}" data-size="{{ sz.strip() }}" style="width: 55px; height: 45px;">
+                                {{ sz.strip() }}
+                            </button>
+                        {% endfor %}
+                    </div>
+                    <input type="hidden" id="selected-size-val" value="{{ (size_list[0] or '40').strip() }}">
+                </div>
+
+                <!-- Mô tả -->
+                <div class="description-box mt-2">
+                    <h6 class="fw-bold text-dark"><i class="fas fa-info-circle me-2 text-warning"></i>Mô tả sản phẩm:</h6>
+                    <p class="text-secondary leading-relaxed">{{ sanpham['MoTa'] }}</p>
+                </div>
+
+                <!-- Action Button -->
+                <div class="mt-3">
+                    <button type="button" class="btn btn-dark btn-lg w-100 fw-bold rounded-3 py-3 add-to-cart-detail" 
+                            data-masp="{{ sanpham['MaSP'] }}" 
+                            data-tensp="{{ sanpham['TenSP'] }}" 
+                            data-gia="{{ sanpham['Gia'] }}" 
+                            data-anhsp="{{ sanpham['AnhSP'] or 'default_shoe.png' }}">
+                        <i class="fas fa-cart-plus me-2"></i> THÊM VÀO GIỎ HÀNG
+                    </button>
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-------------- Các sản phẩm liên quan ---------------->
-    <div class="related-products">
-        <h3>SẢN PHẨM LIÊN QUAN</h3>
-        <div class="related-product-list">
-            {% for sp in related_products %}
-            <div class="related-product-item">
-                <a href="{{ url_for('chitiet_sanpham', masp=sp.MaSP) }}">
-                    <img src="/static/img/{{ sp.AnhSP or 'default_shoe.png' }}" alt="{{ sp.TenSP }}" onerror="this.src='/static/img/default_shoe.png'">
-                    <p>{{ sp.TenSP }}</p>
-                    <p class="price-text">{{ "{:,.0f}".format(sp.Gia) }} VNĐ</p>
-                </a>
+        <!-- Sản phẩm liên quan (Flexbox Cards) -->
+        <div class="mt-5">
+            <h4 class="fw-bold border-start border-4 border-warning ps-3 mb-4">SẢN PHẨM LIÊN QUAN</h4>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
+                {% for sp in related_products %}
+                <div class="col d-flex">
+                    <div class="card border-0 rounded-4 shadow-sm w-100 p-3 d-flex flex-column justify-content-between text-center">
+                        <a href="{{ url_for('chitiet_sanpham', masp=sp.MaSP) }}" class="bg-light p-3 rounded-3 mb-2 d-block">
+                            <img src="/static/img/{{ sp.AnhSP or 'default_shoe.png' }}" alt="{{ sp.TenSP }}" onerror="this.src='/static/img/default_shoe.png'" class="img-fluid" style="height: 140px; object-fit: contain;">
+                        </a>
+                        <div>
+                            <h6 class="fw-bold text-dark text-truncate mb-1"><a href="{{ url_for('chitiet_sanpham', masp=sp.MaSP) }}" class="text-dark text-decoration-none">{{ sp.TenSP }}</a></h6>
+                            <p class="fw-bold text-danger m-0">{{ "{:,.0f}".format(sp.Gia) }} VNĐ</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
             </div>
-            {% endfor %}
         </div>
     </div>
 
     <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-section">
-                <h4>SHOE STORE</h4>
-                <p>Cửa hàng sản phẩm giày thể thao, sneaker uy tín chất lượng.</p>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Bản quyền thuộc về SHOE STORE</p>
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container text-center text-secondary fs-7">
+            &copy; 2026 Bản quyền thuộc về SHOE STORE
         </div>
     </footer> 
 
+    <!-- Bootstrap 5 JS Bundle & jQuery -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
     <script>
-        // Chọn size nút bấm
-        $(document).on('click', '.btn-size-item', function() {
-            $('.btn-size-item').removeClass('selected');
-            $(this).addClass('selected');
-            $('#selected-size-val').val($(this).data('size'));
-        });
+        $(document).ready(function() {
+            // Pick size button event
+            $(document).on('click', '.btn-size-select', function() {
+                $('.btn-size-select').removeClass('active btn-warning text-dark').addClass('btn-outline-dark');
+                $(this).addClass('active btn-warning text-dark').removeClass('btn-outline-dark');
+                $('#selected-size-val').val($(this).data('size'));
+            });
 
-        // Add to cart
-        $(document).on('click', '.add-to-cart-detail', function () {
-            const masp = $(this).data('masp');
-            const tensp = $(this).data('tensp');
-            const gia = $(this).data('gia');
-            const anhsp = $(this).data('anhsp');
-            const size = $('#selected-size-val').val() || '40';
+            // Add to cart detail
+            $(document).on('click', '.add-to-cart-detail', function () {
+                const masp = $(this).data('masp');
+                const tensp = $(this).data('tensp');
+                const gia = $(this).data('gia');
+                const anhsp = $(this).data('anhsp');
+                const size = $('#selected-size-val').val() || '40';
 
-            $.ajax({
-                url: "{{ url_for('add_to_cart') }}",
-                method: "POST",
-                data: {
-                    masp: masp,
-                    tensp: tensp,
-                    gia: gia,
-                    anhsp: anhsp,
-                    size: size
-                },
-                success: function (response) {
-                    if (response.status === 'login_required') {
-                        alert(response.message);
-                        window.location.href = response.redirect;
-                    } else if (response.status === 'success') {
-                        alert('Đã thêm sản phẩm ' + tensp + ' (Size ' + size + ') vào giỏ hàng!');
+                $.ajax({
+                    url: "{{ url_for('add_to_cart') }}",
+                    method: "POST",
+                    data: { masp: masp, tensp: tensp, gia: gia, anhsp: anhsp, size: size },
+                    success: function (response) {
+                        if (response.status === 'login_required') {
+                            alert(response.message);
+                            window.location.href = response.redirect;
+                        } else if (response.status === 'success') {
+                            alert('Đã thêm sản phẩm ' + tensp + ' (Size ' + size + ') vào giỏ hàng thành công!');
+                        }
                     }
-                },
-                error: function () {
-                    alert('Có lỗi xảy ra, vui lòng thử lại.');
-                }
+                });
             });
         });
     </script>

@@ -1,12 +1,14 @@
 # SHOE STORE - WEBSITE BÁN GIÀY THỂ THAO (FLASK + MYSQL)
 
-Website cửa hàng bán giày thể thao, sneaker chính hãng được phát triển trên nền tảng **Python Flask**, giao diện **HTML5/CSS3/Jinja2** và cơ sở dữ liệu **MySQL**.
+Website cửa hàng bán giày thể thao, sneaker chính hãng được phát triển trên nền tảng **Python Flask**, giao diện **Bootstrap 5**, **jQuery 3.6+**, **CSS Flexbox** và cơ sở dữ liệu **MySQL**.
 
 ---
 
-## 📌 1. Yêu Cầu Hệ Thống
+## 📌 1. Yêu Cầu Hệ Thống & Thư Viện
 - **Python**: 3.8+ (Khuyên dùng Python 3.10 hoặc 3.11)
-- **Cơ sở dữ liệu**: MySQL Server (Có thể dùng **XAMPP**, **WampServer** hoặc MySQL Community Server)
+- **Framework Frontend**: Bootstrap 5.3+ CDN, jQuery 3.6+ CDN, FontAwesome 6+ CDN
+- **Kỹ thuật CSS Layout**: CSS Flexbox (`display: flex`)
+- **Cơ sở dữ liệu**: MySQL Server (MySQL 8.0, XAMPP, WampServer)
 - **Git**: Khởi tạo và quản lý mã nguồn
 
 ---

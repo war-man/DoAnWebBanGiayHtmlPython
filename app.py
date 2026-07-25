@@ -18,7 +18,7 @@ app = Flask(__name__)
 # Cấu hình kết nối CSDL MySQL
 app.config['MYSQL_HOST'] = 'localhost'  # Thay bằng host của bạn (vd: '127.0.0.1')
 app.config['MYSQL_USER'] = 'root'       # Tên user MySQL của bạn
-app.config['MYSQL_PASSWORD'] = ''  # Mật khẩu MySQL
+app.config['MYSQL_PASSWORD'] = 'Password@123'  # Mật khẩu MySQL
 app.config['MYSQL_DB'] = 'quanlybanhang'         # Tên database
 app.config['MYSQL_CURSORCLASS'] = 'DictCursor'
 
