@@ -93,10 +93,11 @@
                         <div>
                             <label for="statusSelect" class="form-label fw-bold">Chọn trạng thái mới:</label>
                             <select class="form-select form-select-lg rounded-3 fw-bold border-2" name="trangthai" id="statusSelect">
-                                <option value="Chờ xử lý" {% if don_hang.TrangThai in ['Chờ xử lý', 'Chờ Xác Nhận', 'DangXuLy', 'Chờ Xử Lý'] %}selected{% endif %}>Chờ xử lý</option>
-                                <option value="Đang giao hàng" {% if don_hang.TrangThai in ['Đang giao hàng', 'Đang Giao', 'DangGiao'] %}selected{% endif %}>Đang giao hàng</option>
-                                <option value="Hoàn thành" {% if don_hang.TrangThai in ['Hoàn thành', 'Đã Giao', 'DaGiao', 'Đã giao'] %}selected{% endif %}>Hoàn thành</option>
-                                <option value="Đã hủy" {% if don_hang.TrangThai in ['Đã hủy', 'Đã Hủy', 'DaHuy'] %}selected{% endif %}>Đã hủy</option>
+                                <option value="ChoXacNhan" {% if don_hang.TrangThai in ['ChoXacNhan', 'Chờ xác nhận', 'Chờ Xử Lý'] %}selected{% endif %}>Chờ xác nhận</option>
+                                <option value="DangXuLy" {% if don_hang.TrangThai in ['DangXuLy', 'Chờ xử lý', 'Đang xử lý', 'Đang Xử Lý'] %}selected{% endif %}>Đang xử lý</option>
+                                <option value="DangGiao" {% if don_hang.TrangThai in ['DangGiao', 'Đang giao hàng', 'Đang Giao'] %}selected{% endif %}>Đang giao hàng</option>
+                                <option value="DaGiao" {% if don_hang.TrangThai in ['DaGiao', 'Hoàn thành', 'Đã Giao', 'Đã giao'] %}selected{% endif %}>Hoàn thành (Đã giao)</option>
+                                <option value="DaHuy" {% if don_hang.TrangThai in ['DaHuy', 'Đã hủy', 'Đã Hủy'] %}selected{% endif %}>Đã hủy</option>
                             </select>
                         </div>
                         

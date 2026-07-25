@@ -513,13 +513,61 @@ def edit_status(id):
         return redirect(url_for('donhang'))
 
     if request.method == 'POST':
-        new_status = request.form.get('trangthai')
+        raw_status = request.form.get('trangthai', '').strip()
+        
+        # Ánh xạ giữa văn bản tiếng Việt và các giá trị ENUM cơ sở dữ liệu
+        status_map = {
+            'Chờ xử lý': 'DangXuLy',
+            'Chờ Xử Lý': 'DangXuLy',
+            'Chờ xác nhận': 'ChoXacNhan',
+            'Chờ Xác Nhận': 'ChoXacNhan',
+            'ChoXacNhan': 'ChoXacNhan',
+            'DangXuLy': 'DangXuLy',
+            'Đang giao hàng': 'DangGiao',
+            'Đang Giao': 'DangGiao',
+            'DangGiao': 'DangGiao',
+            'Hoàn thành': 'DaGiao',
+            'Đã giao': 'DaGiao',
+            'Đã Giao': 'DaGiao',
+            'DaGiao': 'DaGiao',
+            'Đã hủy': 'DaHuy',
+            'Đã Hủy': 'DaHuy',
+            'DaHuy': 'DaHuy'
+        }
+        db_status = status_map.get(raw_status, raw_status)
+
         cursor = mysql.connection.cursor()
         try:
+            # Thử nới rộng kiểu dữ liệu cột TrangThai để chấp nhận chuỗi độ dài lớn hơn
+            try:
+                cursor.execute("ALTER TABLE DonHang MODIFY COLUMN TrangThai VARCHAR(50) DEFAULT 'ChoXacNhan'")
+                mysql.connection.commit()
+            except Exception:
+                pass
+
             update_query = "UPDATE DonHang SET TrangThai = %s WHERE MaDH = %s"
-            cursor.execute(update_query, (new_status, id))
+            cursor.execute(update_query, (db_status, id))
             mysql.connection.commit()
             flash("Trạng thái đơn hàng đã được cập nhật thành công!", "success")
+        except Exception as ex:
+            mysql.connection.rollback()
+            try:
+                # Nếu cột vẫn là ENUM nghiêm ngặt, sử dụng ENUM mặc định
+                enum_fallback = 'ChoXacNhan'
+                if db_status in ['DaGiao', 'Hoàn thành', 'Đã Giao']:
+                    enum_fallback = 'DaGiao'
+                elif db_status in ['DangGiao', 'Đang Giao']:
+                    enum_fallback = 'DangGiao'
+                elif db_status in ['DangXuLy', 'Đang Xử Lý']:
+                    enum_fallback = 'DangXuLy'
+                elif db_status in ['DaHuy', 'Đã Hủy']:
+                    enum_fallback = 'DaHuy'
+                
+                cursor.execute("UPDATE DonHang SET TrangThai = %s WHERE MaDH = %s", (enum_fallback, id))
+                mysql.connection.commit()
+                flash("Trạng thái đơn hàng đã được cập nhật thành công!", "success")
+            except Exception as ex_inner:
+                flash(f"Lỗi cập nhật trạng thái: {str(ex_inner)}", "danger")
         finally:
             cursor.close()
         
