@@ -96,7 +96,7 @@
                     </div>
                     <div>
                         <span class="text-secondary fs-7 fw-semibold">Tổng Doanh Thu</span>
-                        <h4 class="fw-extrabold text-danger m-0">{{ "{:,.0f}".format(tong_doanh_thu or 0) }} đ</h4>
+                        <h4 class="fw-extrabold text-danger m-0">{{ "{:,.0f}".format(tong_doanh_thu or total_revenue or 0) }} đ</h4>
                     </div>
                 </div>
             </div>
@@ -108,7 +108,7 @@
                     </div>
                     <div>
                         <span class="text-secondary fs-7 fw-semibold">Tổng Đơn Hàng</span>
-                        <h4 class="fw-bold text-dark m-0">{{ tong_don_hang or 0 }}</h4>
+                        <h4 class="fw-bold text-dark m-0">{{ tong_don_hang or total_orders or 0 }}</h4>
                     </div>
                 </div>
             </div>
@@ -120,7 +120,7 @@
                     </div>
                     <div>
                         <span class="text-secondary fs-7 fw-semibold">Tổng Sản Phẩm</span>
-                        <h4 class="fw-bold text-dark m-0">{{ tong_san_pham or 0 }}</h4>
+                        <h4 class="fw-bold text-dark m-0">{{ tong_san_pham or total_products or 0 }}</h4>
                     </div>
                 </div>
             </div>
@@ -132,7 +132,7 @@
                     </div>
                     <div>
                         <span class="text-secondary fs-7 fw-semibold">Khách Hàng</span>
-                        <h4 class="fw-bold text-dark m-0">{{ tong_tai_khoan or 0 }}</h4>
+                        <h4 class="fw-bold text-dark m-0">{{ tong_tai_khoan or total_users or 0 }}</h4>
                     </div>
                 </div>
             </div>

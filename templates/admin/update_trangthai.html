@@ -1,98 +1,120 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sửa Trạng thái Đơn Hàng</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css">
+    <title>Cập Nhật Trạng Thái Đơn Hàng - Shoe Store Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
 </head>
 <body>
-
-<div class="container mt-5">
-    <h3>Sửa trạng thái</h3>
-    <form method="POST">
-        <div class="mb-3">
-            <label for="statusSelect" class="form-label">Chọn trạng thái:</label>
-            <select class="form-select" name="trangthai" id="statusSelect">
-                <option value="Chờ xử lý" {% if don_hang.TrangThai == 'Chờ xử lý' %}selected{% endif %}>Chờ xử lý</option>
-                <option value="Đang giao hàng" {% if don_hang.TrangThai == 'Đang giao hàng' %}selected{% endif %}>Đang giao hàng</option>
-                <option value="Hoàn thành" {% if don_hang.TrangThai == 'Hoàn thành' %}selected{% endif %}>Hoàn thành</option>
-                <option value="Đã hủy" {% if don_hang.TrangThai == 'Đã hủy' %}selected{% endif %}>Đã hủy</option>
-            </select>
+    <!-- Thanh menu quản trị Admin -->
+    <div class="slidebar">
+        <div>
+            <div class="logo">
+                <div class="logo-title">
+                    <i class="fas fa-shoe-prints text-warning"></i> SHOE ADMIN
+                </div>
+            </div>
+            <ul class="menu">
+                <li>
+                    <a href="{{ url_for('thongke') }}">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Thống Kê</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('taikhoan') }}">
+                        <i class="fas fa-user-cog"></i>  
+                        <span>Tài Khoản</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('danhmuc') }}">
+                        <i class="fas fa-th-list"></i> 
+                        <span>Danh Mục</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('thuonghieu') }}">
+                        <i class="fas fa-cogs"></i> 
+                        <span>Thương Hiệu</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('sanpham') }}">
+                        <i class="fas fa-cube"></i> 
+                        <span>Sản Phẩm Giày</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('donhang') }}" class="active">
+                        <i class="fas fa-box"></i> 
+                        <span>Đơn Hàng</span>
+                    </a>
+                </li>
+            </ul>
         </div>
-        <div class="button-wrapper">
-            <button type="submit" class="btn btn-primary">Cập nhật</button>
-            <a href="{{ url_for('donhang') }}" class="btn btn-secondary">Hủy</a>
-        </div>        
-    </form>
-</div>
 
+        <ul class="menu">
+            <li class="dangnhap mt-auto">
+                <a href="{{ url_for('dangxuat') }}">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Đăng Xuất</span>
+                </a>
+            </li>                
+        </ul>
+    </div>
+
+    <!-- Khối nội dung chính -->
+    <div class="main-content">
+        <!-- Thanh tiêu đề trên cùng -->
+        <div class="header-wrapper">
+            <div class="header-title">
+                <h2><i class="fas fa-edit me-2 text-warning"></i>Cập Nhật Trạng Thái Đơn Hàng #{{ don_hang.MaDH }}</h2>
+            </div>
+            <div class="user-info">
+                <a href="{{ url_for('trangchu') }}" class="btn btn-sm btn-outline-dark fw-bold rounded-pill px-3">
+                    <i class="fas fa-store me-1"></i> Xem Web Khách Hàng
+                </a>
+                {% if session.get('loggedin') %}
+                    <span class="fw-bold text-dark"><i class="fas fa-user-circle text-warning me-1"></i> {{ session['username'] }}</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="row justify-content-center my-4">
+            <div class="col-lg-6">
+                <div class="card border-0 rounded-4 shadow-sm p-4 bg-white">
+                    <h5 class="fw-bold border-bottom pb-3 mb-4 text-dark"><i class="fas fa-sync-alt text-warning me-2"></i>Thay Đổi Trạng Thái Xử Lý</h5>
+                    
+                    <form method="POST" action="{{ url_for('update_trangthai', id=don_hang.MaDH) }}" class="d-flex flex-column gap-3">
+                        <div>
+                            <label for="statusSelect" class="form-label fw-bold">Chọn trạng thái mới:</label>
+                            <select class="form-select form-select-lg rounded-3 fw-bold border-2" name="trangthai" id="statusSelect">
+                                <option value="Chờ xử lý" {% if don_hang.TrangThai in ['Chờ xử lý', 'Chờ Xác Nhận', 'DangXuLy', 'Chờ Xử Lý'] %}selected{% endif %}>Chờ xử lý</option>
+                                <option value="Đang giao hàng" {% if don_hang.TrangThai in ['Đang giao hàng', 'Đang Giao', 'DangGiao'] %}selected{% endif %}>Đang giao hàng</option>
+                                <option value="Hoàn thành" {% if don_hang.TrangThai in ['Hoàn thành', 'Đã Giao', 'DaGiao', 'Đã giao'] %}selected{% endif %}>Hoàn thành</option>
+                                <option value="Đã hủy" {% if don_hang.TrangThai in ['Đã hủy', 'Đã Hủy', 'DaHuy'] %}selected{% endif %}>Đã hủy</option>
+                            </select>
+                        </div>
+                        
+                        <div class="d-flex justify-content-end gap-2 mt-3">
+                            <a href="{{ url_for('donhang') }}" class="btn btn-outline-secondary fw-bold rounded-pill px-4">
+                                <i class="fas fa-arrow-left me-1"></i> Quay Lại
+                            </a>
+                            <button type="submit" class="btn btn-warning text-dark fw-bold rounded-pill px-4 shadow">
+                                <i class="fas fa-check me-1"></i> Lưu Cập Nhật
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-<style>
-    body {
-        background-color: #f4f7fc;
-        font-family: 'Arial', sans-serif;
-    }
-    .container {
-        background-color: #ffffff;
-        border-radius: 8px;
-        padding: 40px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-        max-width: 600px;
-        margin-top: 50px;
-    }
-    h3 {
-        font-weight: bold;
-        margin-bottom: 30px;
-        text-align: center;
-        color: #333;
-    }
-    .form-label {
-        font-weight: bold;
-    }
-    .form-select {
-        border-radius: 8px;
-        border: 1px solid #ccc;
-        padding: 12px;
-        font-size: 16px;
-        transition: border-color 0.3s, box-shadow 0.3s;
-    }
-    .form-select:focus {
-        border-color: #007bff;
-        box-shadow: 0 0 8px rgba(0, 123, 255, 0.25);
-    }
-    .btn {
-        width: 100%;
-        padding: 12px;
-        border-radius: 8px;
-        font-size: 16px;
-        transition: background-color 0.3s;
-    }
-    .btn-primary {
-        background-color: #007bff;
-        border: none;
-    }
-    .btn-primary:hover {
-        background-color: #0056b3;
-    }
-    .btn-secondary {
-        background-color: #6c757d;
-        border: none;
-    }
-    .btn-secondary:hover {
-        background-color: #5a6268;
-    }
-    .button-wrapper {
-        display: flex;
-        justify-content: flex-end;
-        gap: 10px; 
-        margin-top: 20px; 
-    }
-
-    .button-wrapper .btn {
-        width: auto; 
-        padding: 10px 20px; 
-        
-    }
-</style>

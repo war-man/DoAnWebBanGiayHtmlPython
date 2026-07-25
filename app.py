@@ -583,38 +583,32 @@ def delete_donhang(id):
 #============================== Thong ke ======================================#
 @app.route('/thongke')
 def thongke():
-    # Tạo con trỏ để thực hiện các truy vấn SQL
     cursor = mysql.connection.cursor()
 
-    # Truy vấn tổng số đơn hàng trong tháng hiện tại
-    cursor.execute("""
-        SELECT COUNT(*) AS total_orders 
-        FROM DonHang 
-        WHERE MONTH(NgayDatHang) = MONTH(CURRENT_DATE()) 
-          AND YEAR(NgayDatHang) = YEAR(CURRENT_DATE())
-    """)
-    total_orders = cursor.fetchone()['total_orders']
+    # Truy vấn tổng số đơn hàng
+    cursor.execute("SELECT COUNT(*) AS total_orders FROM DonHang")
+    res_orders = cursor.fetchone()
+    total_orders = res_orders['total_orders'] if res_orders else 0
 
     # Truy vấn số đơn hàng đang chờ xử lý
-    cursor.execute("""
-        SELECT COUNT(*) AS waiting_orders 
-        FROM DonHang 
-        WHERE TrangThai = 'Chờ xử lý'
-    """)
-    waiting_orders = cursor.fetchone()['waiting_orders']
+    cursor.execute("SELECT COUNT(*) AS waiting_orders FROM DonHang WHERE TrangThai LIKE '%Chờ%'")
+    res_waiting = cursor.fetchone()
+    waiting_orders = res_waiting['waiting_orders'] if res_waiting else 0
 
-    # Truy vấn tổng doanh thu trong tháng hiện tại
-    cursor.execute("""
-        SELECT IFNULL(SUM(TongTien), 0) AS total_revenue 
-        FROM DonHang 
-        WHERE MONTH(NgayDatHang) = MONTH(CURRENT_DATE()) 
-          AND YEAR(NgayDatHang) = YEAR(CURRENT_DATE())
-    """)
-    total_revenue = cursor.fetchone()['total_revenue']
+    # Truy vấn tổng doanh thu
+    cursor.execute("SELECT IFNULL(SUM(TongTien), 0) AS total_revenue FROM DonHang")
+    res_revenue = cursor.fetchone()
+    total_revenue = res_revenue['total_revenue'] if res_revenue else 0
+
+    # Truy vấn tổng số sản phẩm
+    cursor.execute("SELECT COUNT(*) AS total_products FROM SanPham")
+    res_products = cursor.fetchone()
+    total_products = res_products['total_products'] if res_products else 0
 
     # Truy vấn tổng số người dùng trong hệ thống
     cursor.execute("SELECT COUNT(*) AS total_users FROM TaiKhoan")
-    total_users = cursor.fetchone()['total_users']
+    res_users = cursor.fetchone()
+    total_users = res_users['total_users'] if res_users else 0
 
     # Truy vấn doanh thu theo tháng trong năm hiện tại (dành cho biểu đồ cột)
     cursor.execute("""
@@ -635,21 +629,23 @@ def thongke():
     """)
     sales_data = {item['month']: item['total_quantity'] for item in cursor.fetchall()}
 
-    # Đóng kết nối cơ sở dữ liệu
     cursor.close()
 
-    # Chuẩn bị dữ liệu cho biểu đồ
-    months = [str(i) for i in range(1, 13)]  # Danh sách các tháng từ 1 đến 12
-    revenue = [revenue_data.get(i, 0) for i in range(1, 13)]  # Doanh thu theo tháng
-    quantities = [sales_data.get(i, 0) for i in range(1, 13)]  # Số lượng bán được theo tháng
+    months = [str(i) for i in range(1, 13)]
+    revenue = [revenue_data.get(i, 0) for i in range(1, 13)]
+    quantities = [sales_data.get(i, 0) for i in range(1, 13)]
 
-    # Trả về template với các thông tin thống kê đã được tính toán
     return render_template(
         'admin/thongke.html', 
+        tong_doanh_thu=total_revenue,
+        tong_don_hang=total_orders,
+        tong_san_pham=total_products,
+        tong_tai_khoan=total_users,
         total_orders=total_orders, 
         waiting_orders=waiting_orders, 
         total_revenue=total_revenue, 
-        total_users=total_users, 
+        total_products=total_products,
+        total_users=total_users,
         months=months, 
         revenue=revenue, 
         quantities=quantities

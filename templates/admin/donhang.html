@@ -112,24 +112,18 @@
                             <td class="fw-extrabold text-danger">{{ "{:,.0f}".format(item.TongTien) }} đ</td>
                             <td class="fs-7 text-muted">{{ item.NgayDatHang }}</td>
                             <td class="text-center">
-                                {% if item.TrangThai == 'DaGiao' %}
-                                    <span class="badge bg-success px-3 py-2">Đã Giao</span>
-                                {% elif item.TrangThai == 'DangGiao' %}
-                                    <span class="badge bg-primary px-3 py-2">Đang Giao</span>
-                                {% elif item.TrangThai == 'DangXuLy' %}
-                                    <span class="badge bg-warning text-dark px-3 py-2">Đang Xử Lý</span>
-                                {% elif item.TrangThai == 'DaHuy' %}
-                                    <span class="badge bg-danger px-3 py-2">Đã Hủy</span>
-                                {% else %}
-                                    <span class="badge bg-secondary px-3 py-2">Chờ Xác Nhận</span>
-                                {% endif %}
+                                <form action="{{ url_for('update_trangthai', id=item.MaDH) }}" method="POST" class="d-inline-block">
+                                    <select name="trangthai" class="form-select form-select-sm fw-bold border-0 rounded-pill px-3 py-1 text-white shadow-sm {% if item.TrangThai in ['Hoàn thành', 'Đã Giao', 'DaGiao', 'Đã giao'] %}bg-success{% elif item.TrangThai in ['Đang giao hàng', 'Đang Giao', 'DangGiao'] %}bg-primary{% elif item.TrangThai in ['Đã hủy', 'Đã Hủy', 'DaHuy'] %}bg-danger{% else %}bg-warning text-dark{% endif %}" onchange="this.form.submit()" title="Thay đổi trạng thái">
+                                        <option value="Chờ xử lý" {% if item.TrangThai in ['Chờ xử lý', 'Chờ Xác Nhận', 'DangXuLy', 'Chờ Xử Lý', 'Chờ xác nhận'] %}selected{% endif %} class="bg-white text-dark">Chờ xử lý</option>
+                                        <option value="Đang giao hàng" {% if item.TrangThai in ['Đang giao hàng', 'Đang Giao', 'DangGiao'] %}selected{% endif %} class="bg-white text-dark">Đang giao hàng</option>
+                                        <option value="Hoàn thành" {% if item.TrangThai in ['Hoàn thành', 'Đã Giao', 'DaGiao', 'Đã giao'] %}selected{% endif %} class="bg-white text-dark">Hoàn thành</option>
+                                        <option value="Đã hủy" {% if item.TrangThai in ['Đã hủy', 'Đã Hủy', 'DaHuy'] %}selected{% endif %} class="bg-white text-dark">Đã hủy</option>
+                                    </select>
+                                </form>
                             </td>
                             <td class="text-center">
-                                <a href="{{ url_for('order_detail', id=item.MaDH) }}" class="btn btn-sm btn-outline-primary me-1 fw-bold">
+                                <a href="{{ url_for('order_detail', id=item.MaDH) }}" class="btn btn-sm btn-outline-warning text-dark fw-bold rounded-pill px-3">
                                     <i class="fas fa-eye me-1"></i> Chi tiết
-                                </a>
-                                <a href="{{ url_for('update_trangthai', id=item.MaDH) }}" class="btn btn-sm btn-outline-warning text-dark fw-bold">
-                                    <i class="fas fa-edit me-1"></i> Cập nhật
                                 </a>
                             </td>
                         </tr>
