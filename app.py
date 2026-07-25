@@ -133,7 +133,7 @@ def thuonghieu():
             # Success message after adding the brand
             flash('Thêm thương hiệu thành công!', 'success')
             cursor.close()
-        except Error as e:
+        except Exception as e:
             # Handle error if the insert fails
             flash('Không thể thêm thương hiệu. Đã có lỗi xảy ra.', 'danger')
             cursor.close()
@@ -142,33 +142,37 @@ def thuonghieu():
 
     return render_template('admin/thuonghieu.html', thuong_hieu=thuong_hieu, search_query=search_query)
 
-#Route cho trang sửa thương hiệu 
-@app.route('/thuonghieu/sua/<int:math>', methods=['POST'])
-def sua_thuonghieu(math):
-    if 'TenTH' in request.form:
-        ten_th = request.form['TenTH']
-        cursor = mysql.connection.cursor()
-        cursor.execute("UPDATE ThuongHieu SET TenTH = %s WHERE MaTH = %s", (ten_th, math))
-        mysql.connection.commit()
-
-        # Check if any rows were updated
-        if cursor.rowcount > 0:
-            flash('Cập nhật thương hiệu thành công!', 'success')  # Success message
-        else:
-            flash('Không có thay đổi nào hoặc không tìm thấy thương hiệu.', 'danger')  # Failure message
-
-        cursor.close()
-    return redirect(url_for('thuonghieu'))
-
-#Route cho trang xóa thương hiệu 
-@app.route('/thuonghieu/xoa/<int:id>', methods=['POST'])
-def xoa_thuonghieu(id):
+# Route cho trang sửa thương hiệu
+@app.route('/edit_thuonghieu/<int:id>', methods=['GET', 'POST'])
+@app.route('/thuonghieu/sua/<int:id>', methods=['GET', 'POST'])
+def edit_thuonghieu(id):
     cursor = mysql.connection.cursor()
-    query = "DELETE FROM ThuongHieu WHERE MaTH = %s"
-    cursor.execute(query, (id,))
+    if request.method == 'POST':
+        ten_th = request.form.get('TenTH')
+        cursor.execute("UPDATE ThuongHieu SET TenTH = %s WHERE MaTH = %s", (ten_th, id))
+        mysql.connection.commit()
+        cursor.close()
+        flash('Cập nhật thương hiệu thành công!', 'success')
+        return redirect(url_for('thuonghieu'))
+    
+    cursor.execute("SELECT * FROM ThuongHieu WHERE MaTH = %s", (id,))
+    thuong_hieu = cursor.fetchone()
+    cursor.close()
+    if not thuong_hieu:
+        flash('Không tìm thấy thương hiệu!', 'danger')
+        return redirect(url_for('thuonghieu'))
+    return render_template('admin/edit_thuonghieu.html', thuong_hieu=thuong_hieu)
+
+# Route cho trang xóa thương hiệu
+@app.route('/delete_thuonghieu/<int:id>', methods=['GET', 'POST'])
+@app.route('/thuonghieu/xoa/<int:id>', methods=['GET', 'POST'])
+def delete_thuonghieu(id):
+    cursor = mysql.connection.cursor()
+    cursor.execute("DELETE FROM ThuongHieu WHERE MaTH = %s", (id,))
     mysql.connection.commit()
     cursor.close()
-    return redirect(url_for('thuonghieu')) 
+    flash('Xóa thương hiệu thành công!', 'success')
+    return redirect(url_for('thuonghieu'))
 
 #Route cho trang load sản phẩm 
 @app.route('/sanpham', methods=['GET', 'POST'])

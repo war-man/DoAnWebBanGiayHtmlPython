@@ -1,123 +1,41 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chi Tiết Đơn Hàng</title>
-    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    <div class="container mt-5">
-        <h2 class="text-center">Chi Tiết Đơn Hàng</h2>
-        <div id="details">
-            <h5>Sản phẩm trong đơn hàng:</h5>
-            <div class="details">
+<div class="d-flex flex-column gap-3">
+    <div class="table-responsive">
+        <table class="table align-middle m-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Mẫu Giày</th>
+                    <th class="text-center">Size</th>
+                    <th class="text-center">Số Lượng</th>
+                    <th class="text-center">Đơn Giá</th>
+                    <th class="text-end">Thành Tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% set total_order = namespace(value=0) %}
                 {% for item in order_details %}
-                <div class="order-item">
-                    <p><strong>Tên sản phẩm:</strong> {{ item['TenSP'] }}</p>
-                    <p><strong>Ảnh sản phẩm:</strong>
-                        <img src="{{ url_for('static', filename='img/' + item.AnhSP) }}" alt="{{ item.TenSP }}" class="product-image">
-                    </p>
-                    <p><strong>Số lượng:</strong> {{ item['SoLuong'] }}</p>
-                    <p><strong>Đơn giá:</strong> ₫{{ item['DonGia'] | int }}</p>
-                    <p><strong>Thành tiền:</strong> ₫{{ item['ThanhTien'] | int }}</p>
-                </div>
+                {% set item_total = item.ThanhTien if item.ThanhTien is defined else (item.DonGia * item.SoLuong) %}
+                {% set total_order.value = total_order.value + item_total %}
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="{{ url_for('static', filename='img/' + (item.AnhSP or 'default_shoe.png')) }}" alt="{{ item.TenSP }}" onerror="this.src='/static/img/default_shoe.png'" class="rounded-3 border" style="width: 55px; height: 55px; object-fit: cover;">
+                            <span class="fw-bold text-dark fs-7">{{ item.TenSP }}</span>
+                        </div>
+                    </td>
+                    <td class="text-center">
+                        <span class="badge bg-warning text-dark fw-bold px-3 py-2 fs-7">{{ item.Size or '40' }}</span>
+                    </td>
+                    <td class="text-center fw-bold">{{ item.SoLuong }}</td>
+                    <td class="text-center text-secondary fw-semibold">{{ "{:,.0f}".format(item.DonGia) }} đ</td>
+                    <td class="text-end fw-extrabold text-danger">{{ "{:,.0f}".format(item_total) }} đ</td>
+                </tr>
                 {% endfor %}
-            </div>            
-        </div>
-        <div class="text-center mt-3">
-            <a href="/orders" class="btn btn-secondary">Trở về</a>
-        </div>
+            </tbody>
+        </table>
     </div>
-</body>
-</html>
 
-<style>
-    body {
-        background-color: #f8f9fa;
-        font-family: Arial, sans-serif;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        margin: 0;
-    }
-
-    .container {
-        background-color: #ffffff;
-        padding: 30px;
-        border-radius: 10px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-        width: 400px;
-    }
-
-    h2 {
-        font-size: 2.5rem;
-        color: #007bff;
-        margin-bottom: 30px;
-    }
-
-    #details h5 {
-        font-size: 1.25rem;
-        margin-bottom: 20px;
-        color: #333;
-    }
-
-    .order-item {
-        margin-bottom: 25px;
-        padding: 15px;
-        border: 1px solid #ddd;
-        border-radius: 8px;
-        background-color: #fafafa;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    }
-
-    .order-item p {
-        font-size: 1.1rem;
-        color: #333;
-        margin-bottom: 10px;
-    }
-
-    .order-item strong {
-        font-weight: bold;
-        color: #007bff;
-    }
-
-    .btn-secondary {
-        background-color: #6c757d;
-        border: none;
-        font-size: 1rem;
-        padding: 10px 20px;
-        border-radius: 5px;
-        transition: background-color 0.3s ease;
-    }
-
-    .btn-secondary:hover {
-        background-color: #5a6268;
-        color: white;
-    }
-
-    .text-center a {
-        font-size: 1rem;
-        padding: 10px 20px;
-        border-radius: 5px;
-        transition: background-color 0.3s ease;
-    }
-
-    .text-center a:hover {
-        background-color: #007bff;
-        color: #fff;
-    }
-
-    .product-image {
-        width: 80px;
-        height: auto;
-        border-radius: 8px;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-        transition: transform 0.3s ease;
-    }
-
-    .product-image:hover {
-        transform: scale(1.1);
-    }
-</style>
+    <div class="d-flex justify-content-between align-items-center border-top pt-3 fs-5 fw-bold">
+        <span>TỔNG CỘNG ĐƠN HÀNG:</span>
+        <span class="text-danger fs-4">{{ "{:,.0f}".format(total_order.value) }} VNĐ</span>
+    </div>
+</div>
