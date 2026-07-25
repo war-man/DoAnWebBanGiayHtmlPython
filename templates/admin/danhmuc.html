@@ -1,180 +1,163 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <title>Quản Lý Danh Mục - Shoe Store Admin</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <!-- Latest compiled and minified CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Latest compiled JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
-    
-    <title>Admin</title>
-    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
 </head>
 
 <body>
+    <!-- Admin Sidebar -->
     <div class="slidebar">
-        <div class="logo">
+        <div>
+            <div class="logo">
+                <div class="logo-title">
+                    <i class="fas fa-shoe-prints text-warning"></i> SHOE ADMIN
+                </div>
+            </div>
             <ul class="menu">
                 <li>
-                    <a href="{{ url_for('thongke') }}" class="active">
+                    <a href="{{ url_for('thongke') }}">
                         <i class="fas fa-tachometer-alt"></i>
-                        <span>Trang chủ</span>
+                        <span>Thống Kê</span>
                     </a>
                 </li>
                 <li>
                     <a href="{{ url_for('taikhoan') }}">
                         <i class="fas fa-user-cog"></i>  
-                        <span>Tài khoản</span>
+                        <span>Tài Khoản</span>
                     </a>
                 </li>
                 <li>
-                    <a href="{{ url_for('danhmuc') }}">
+                    <a href="{{ url_for('danhmuc') }}" class="active">
                         <i class="fas fa-th-list"></i> 
-                        <span>Danh mục</span>
+                        <span>Danh Mục</span>
                     </a>
                 </li>
                 <li>
                     <a href="{{ url_for('thuonghieu') }}">
                         <i class="fas fa-cogs"></i> 
-                        <span>Thương hiệu</span>
+                        <span>Thương Hiệu</span>
                     </a>
                 </li>
                 <li>
                     <a href="{{ url_for('sanpham') }}">
                         <i class="fas fa-cube"></i> 
-                        <span>Sản phẩm</span>
+                        <span>Sản Phẩm Giày</span>
                     </a>
                 </li>
                 <li>
                     <a href="{{ url_for('donhang') }}">
                         <i class="fas fa-box"></i> 
-                        <span>Đơn hàng</span>
+                        <span>Đơn Hàng</span>
                     </a>
                 </li>
-                <li class="dangnhap">
-                    <a href="{{ url_for('dangxuat') }}">
-                        <i class="fas fa-sign-out-alt"></i>
-                        <span>Đăng xuất</span>
-                    </a>
-                </li> 
             </ul>
         </div>
+
+        <ul class="menu">
+            <li class="dangnhap mt-auto">
+                <a href="{{ url_for('dangxuat') }}">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Đăng Xuất</span>
+                </a>
+            </li>                
+        </ul>
     </div>
     
-    <!------------- --------------------- Main content ---------------------------->
+    <!-- Main Content -->
     <div class="main-content">
+        <!-- Top Header -->
         <div class="header-wrapper">
             <div class="header-title">
-                <h2>Danh Mục</h2>
+                <h2><i class="fas fa-th-list me-2 text-warning"></i>Quản Lý Danh Mục Giày</h2>
             </div>
             <div class="user-info">
-                <form method="POST" class="search-box">
-                    <i class="fas fa-search"></i>
-                    <input type="text" name="search" placeholder="Tìm kiếm" value="{{ request.form.get('search', '') }}">
-                </form>
+                <a href="{{ url_for('trangchu') }}" class="btn btn-sm btn-outline-dark fw-bold rounded-pill px-3">
+                    <i class="fas fa-store me-1"></i> Xem Web Khách Hàng
+                </a>
                 {% if session.get('loggedin') %}
-                    <span>{{ session['username'] }}</span>
-                {% else %}
-                    <span>Chưa đăng nhập</span>
+                    <span class="fw-bold text-dark"><i class="fas fa-user-circle text-warning me-1"></i> {{ session['username'] }}</span>
                 {% endif %}
             </div>
         </div>
-         <!------------- Thông báo -------->
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                <div id="flash-messages">
-                    {% for category, message in messages %}
-                        <div class="flash-message {{ category }}">
-                            {{ message }}
+
+        <!-- Action Button & Add Modal -->
+        <div class="mb-3">
+            <button type="button" class="btn btn-primary fw-bold rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+                <i class="fas fa-plus-circle me-1"></i> Thêm Danh Mục Mới
+            </button>
+        </div>
+
+        <!-- Add Category Modal -->
+        <div class="modal fade" id="addCategoryModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold">Thêm Mới Danh Mục Giày</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <form action="{{ url_for('danhmuc') }}" method="POST" enctype="multipart/form-data">
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Tên danh mục *</label>
+                                <input type="text" name="TenLoai" class="form-control" required placeholder="Ví dụ: Giày Running">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Ảnh đại diện danh mục</label>
+                                <input type="file" name="AnhLoai" class="form-control">
+                            </div>
                         </div>
-                    {% endfor %}
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                            <button type="submit" class="btn btn-primary">Thêm danh mục</button>
+                        </div>
+                    </form>
                 </div>
-            {% endif %}
-        {% endwith %}
-        <!---------------------------------------- Bang danh sach san pham ------------------------>
-        <div class="table-wrapper">
-            <h3 class="main-title"></h3>
-            <div class="table-container">
-                <table class="employee-table">
-                    <thead>
+            </div>
+        </div>
+
+        <!-- Category Table -->
+        <div class="card border-0 rounded-4 shadow-sm p-4 bg-white">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle m-0">
+                    <thead class="table-dark">
                         <tr>
-                            <th>Mã danh mục</th>
-                            <th>Tên danh mục</th>
-                            <th>Ảnh</th>      
-                            <th>Sửa</th>
-                            <th>Xóa</th>
+                            <th>Mã Loại</th>
+                            <th>Ảnh</th>
+                            <th>Tên Danh Mục</th>
+                            <th class="text-center">Thao Tác</th>
                         </tr>
                     </thead>
                     <tbody>
                         {% for item in danh_muc %}
-                            <tr>
-                                <td>{{ item.MaLoai }}</td>
-                                <td>{{ item.TenLoai }}</td>
-                                <td><img src="{{ url_for('static', filename='img/' + item.AnhLoai) }}" alt="{{ item.TenLoai }}" width="50"></td>
-                                <td>
-                                    <a href="{{ url_for('edit_danhmuc', id=item.MaLoai) }}" class="button edit" data-bs-toggle="tooltip" data-bs-placement="top" title="Chỉnh sửa danh mục">
-                                        <i class="fas fa-edit"></i>
-                                    </a>
-                                </td>                                                              
-                                <td>
-                                    <a href="#" class="button delete" data-bs-toggle="modal" data-bs-target="#deleteModal{{ item.MaLoai }}">
-                                        <i class="fas fa-trash"></i>
-                                    </a>
-                                </td>                             
-                            </tr>
+                        <tr>
+                            <td class="fw-bold">#{{ item.MaLoai }}</td>
+                            <td>
+                                <img src="{{ url_for('static', filename='img/' + (item.AnhLoai or 'default_shoe.png')) }}" alt="{{ item.TenLoai }}" onerror="this.src='/static/img/default_shoe.png'" class="rounded-3 border" style="width: 50px; height: 50px; object-fit: cover;">
+                            </td>
+                            <td class="fw-bold text-dark fs-6">{{ item.TenLoai }}</td>
+                            <td class="text-center">
+                                <a href="{{ url_for('edit_danhmuc', id=item.MaLoai) }}" class="btn btn-sm btn-outline-warning text-dark me-1 fw-bold">
+                                    <i class="fas fa-edit me-1"></i> Sửa
+                                </a>
+                                <a href="{{ url_for('delete_danhmuc', id=item.MaLoai) }}" class="btn btn-sm btn-outline-danger fw-bold" onclick="return confirm('Bạn có chắc chắn muốn xóa danh mục này?');">
+                                    <i class="fas fa-trash me-1"></i> Xóa
+                                </a>
+                            </td>
+                        </tr>
                         {% endfor %}
                     </tbody>
                 </table>
             </div>
         </div>
-        <!-- Modal xác nhận xóa -->
-        {% for item in danh_muc %}
-            <div class="modal fade" id="deleteModal{{ item.MaLoai }}" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="deleteModalLabel">Xác nhận</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <div class="modal-body">
-                            Bạn có muốn xóa danh mục này không?
-                        </div>
-                        <div class="modal-footer">
-                            <!-- Form Xóa -->
-                            <form method="POST" action="{{ url_for('delete_danhmuc', id=item.MaLoai) }}">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                                <button type="submit" class="btn btn-danger">Xóa</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        {% endfor %}
-        <!------------------------------->
     </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-<!-- JavaScript to Auto-Hide Flash Messages -->
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        // Get all flash messages
-        const messages = document.querySelectorAll('.flash-message');
-        
-        // Display each message and auto-hide after 2 seconds
-        messages.forEach(function (message) {
-            message.style.display = 'block';
-            setTimeout(function () {
-                message.style.display = 'none';
-            }, 2000); // 2 seconds
-        });
-    });
-</script>
