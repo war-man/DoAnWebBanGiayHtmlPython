@@ -1,102 +1,164 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <title>Chỉnh Sửa Sản Phẩm Giày</title>
+    <title>Chỉnh Sửa Sản Phẩm Giày - Shoe Store Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
 </head>
+
 <body>
-    <div class="container mt-5" style="max-width: 650px;">
-        <h2 class="mb-4 text-center">Sửa Sản Phẩm Giày</h2>
-
-        <form method="POST" enctype="multipart/form-data">
-            <!-- Tên sản phẩm -->
-            <div class="mb-3">
-                <label for="TenSP" class="form-label">Tên sản phẩm:</label>
-                <input type="text" name="TenSP" id="TenSP" class="form-control" value="{{ san_pham.TenSP }}" required>
-            </div>
-
-            <div class="row">
-                <!-- Danh mục -->
-                <div class="col-md-6 mb-3">
-                    <label for="MaLoai" class="form-label">Loại sản phẩm:</label>
-                    <select name="MaLoai" id="MaLoai" class="form-select" required>
-                        {% for loai in loai_san_pham %}
-                        <option value="{{ loai.MaLoai }}" {% if loai.MaLoai == san_pham.MaLoai %}selected{% endif %}>
-                            {{ loai.TenLoai }}
-                        </option>
-                        {% endfor %}
-                    </select>
-                </div>
-
-                <!-- Thương hiệu -->
-                <div class="col-md-6 mb-3">
-                    <label for="MaTH" class="form-label">Thương hiệu:</label>
-                    <select name="MaTH" id="MaTH" class="form-select" required>
-                        {% for th in thuong_hieu %}
-                        <option value="{{ th.MaTH }}" {% if th.MaTH == san_pham.MaTH %}selected{% endif %}>
-                            {{ th.TenTH }}
-                        </option>
-                        {% endfor %}
-                    </select>
+    <!-- Admin Sidebar -->
+    <div class="slidebar">
+        <div>
+            <div class="logo">
+                <div class="logo-title">
+                    <i class="fas fa-shoe-prints text-warning"></i> SHOE ADMIN
                 </div>
             </div>
+            <ul class="menu">
+                <li>
+                    <a href="{{ url_for('thongke') }}">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Thống Kê</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('taikhoan') }}">
+                        <i class="fas fa-user-cog"></i>  
+                        <span>Tài Khoản</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('danhmuc') }}">
+                        <i class="fas fa-th-list"></i> 
+                        <span>Danh Mục</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('thuonghieu') }}">
+                        <i class="fas fa-cogs"></i> 
+                        <span>Thương Hiệu</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('sanpham') }}" class="active">
+                        <i class="fas fa-cube"></i> 
+                        <span>Sản Phẩm Giày</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('donhang') }}">
+                        <i class="fas fa-box"></i> 
+                        <span>Đơn Hàng</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
 
-            <div class="row">
-                <!-- Giá -->
-                <div class="col-md-4 mb-3">
-                    <label for="Gia" class="form-label">Giá (VNĐ):</label>
-                    <input type="number" name="Gia" id="Gia" class="form-control" value="{{ san_pham.Gia }}" required>
-                </div>
-
-                <!-- Số lượng -->
-                <div class="col-md-4 mb-3">
-                    <label for="SoLuong" class="form-label">Số lượng:</label>
-                    <input type="number" name="SoLuong" id="SoLuong" class="form-control" value="{{ san_pham.SoLuong }}" required>
-                </div>
-
-                <!-- Size -->
-                <div class="col-md-4 mb-3">
-                    <label for="Size" class="form-label">Các Size khả dụng:</label>
-                    <input type="text" name="Size" id="Size" class="form-control" value="{{ san_pham.Size or '38, 39, 40, 41, 42, 43' }}" required>
-                </div>
-            </div>
-
-            <!-- Mô tả -->
-            <div class="mb-3">
-                <label for="MoTa" class="form-label">Mô tả:</label>
-                <textarea name="MoTa" id="MoTa" class="form-control" rows="3" required>{{ san_pham.MoTa }}</textarea>
-            </div>
-
-            <!-- Ảnh sản phẩm -->
-            <div class="mb-3">
-                <label for="AnhSP" class="form-label">Ảnh sản phẩm (Chọn nếu muốn đổi ảnh):</label>
-                <input type="file" name="AnhSP" id="AnhSP" class="form-control" onchange="previewImage(event)">
-                <div class="mt-2">
-                    <img id="imagePreview" src="{{ url_for('static', filename='img/' + (san_pham.AnhSP or 'default_shoe.png')) }}" alt="Ảnh sản phẩm" onerror="this.src='/static/img/default_shoe.png'" style="width: 100px; height: 100px; object-fit: cover; border-radius: 5px;">
-                </div>
-            </div>
-
-            <!-- Thao tác -->
-            <div class="d-flex justify-content-end gap-2 mt-4">
-                <a href="{{ url_for('sanpham') }}" class="btn btn-secondary">Hủy</a>
-                <button type="submit" class="btn btn-primary">Lưu Thay Đổi</button>
-            </div>
-        </form>
+        <ul class="menu">
+            <li class="dangnhap mt-auto">
+                <a href="{{ url_for('dangxuat') }}">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Đăng Xuất</span>
+                </a>
+            </li>                
+        </ul>
     </div>
 
-    <script>
-        function previewImage(event) {
-            const reader = new FileReader();
-            reader.onload = function () {
-                const output = document.getElementById('imagePreview');
-                output.src = reader.result;
-            };
-            if (event.target.files[0]) {
-                reader.readAsDataURL(event.target.files[0]);
-            }
-        }
-    </script>
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Header Wrapper -->
+        <div class="header-wrapper">
+            <div class="header-title">
+                <h2><i class="fas fa-edit me-2 text-warning"></i>Chỉnh Sửa Sản Phẩm Giày #{{ san_pham.MaSP }}</h2>
+            </div>
+            <div class="user-info">
+                <a href="{{ url_for('trangchu') }}" class="btn btn-sm btn-outline-dark fw-bold rounded-pill px-3">
+                    <i class="fas fa-store me-1"></i> Xem Web Khách Hàng
+                </a>
+                {% if session.get('loggedin') %}
+                    <span class="fw-bold text-dark"><i class="fas fa-user-circle text-warning me-1"></i> {{ session['username'] }}</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Form Edit Shoe Card -->
+        <div class="card border-0 rounded-4 shadow-sm p-4 bg-white" style="max-width: 800px;">
+            <form method="POST" enctype="multipart/form-data" class="d-flex flex-column gap-3">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Tên sản phẩm *</label>
+                        <input type="text" name="TenSP" class="form-control rounded-3 py-2 fw-bold" value="{{ san_pham.TenSP }}" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Giá bán (VNĐ) *</label>
+                        <input type="number" name="Gia" class="form-control rounded-3 py-2 fw-bold text-danger" value="{{ san_pham.Gia }}" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Thương hiệu *</label>
+                        <select name="MaTH" class="form-select rounded-3 py-2 fw-bold" required>
+                            {% for th in thuong_hieu %}
+                            <option value="{{ th.MaTH }}" {% if th.MaTH == san_pham.MaTH %}selected{% endif %}>
+                                {{ th.TenTH }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Danh mục loại *</label>
+                        <select name="MaLoai" class="form-select rounded-3 py-2 fw-bold" required>
+                            {% for loai in loai_san_pham %}
+                            <option value="{{ loai.MaLoai }}" {% if loai.MaLoai == san_pham.MaLoai %}selected{% endif %}>
+                                {{ loai.TenLoai }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Số lượng kho *</label>
+                        <input type="number" name="SoLuong" class="form-control rounded-3 py-2" value="{{ san_pham.SoLuong }}" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Size khả dụng *</label>
+                        <input type="text" name="Size" class="form-control rounded-3 py-2" value="{{ san_pham.Size or '38, 39, 40, 41, 42, 43' }}" required>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label fw-bold">Ảnh hiện tại:</label>
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="{{ url_for('static', filename='img/' + (san_pham.AnhSP or 'default_shoe.png')) }}" alt="{{ san_pham.TenSP }}" onerror="this.src='/static/img/default_shoe.png'" class="rounded-3 border" style="width: 80px; height: 80px; object-fit: cover;">
+                            <input type="file" name="AnhSP" class="form-control rounded-3">
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label fw-bold">Mô tả sản phẩm</label>
+                        <textarea name="MoTa" class="form-control rounded-3" rows="4">{{ san_pham.MoTa }}</textarea>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mt-3">
+                    <button type="submit" class="btn btn-warning fw-bold px-4 rounded-pill text-dark shadow">
+                        <i class="fas fa-save me-1"></i> LƯU THAY ĐỔI
+                    </button>
+                    <a href="{{ url_for('sanpham') }}" class="btn btn-outline-secondary fw-bold px-4 rounded-pill">
+                        HỦY BỎ
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
