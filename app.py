@@ -196,61 +196,61 @@ def delete_thuonghieu(id):
     flash('Xóa thương hiệu thành công!', 'success')
     return redirect(url_for('thuonghieu'))
 
-#Route cho trang load sản phẩm 
+# Route cho trang load sản phẩm 
 @app.route('/sanpham', methods=['GET', 'POST'])
 def sanpham():
     cursor = mysql.connection.cursor()
 
     # Xử lý khi form thêm sản phẩm được gửi đi
     if request.method == 'POST':
-        # Nhận dữ liệu từ form
-        ten_sp = request.form['TenSP']
-        gia = request.form['Gia']
-        so_luong = request.form['SoLuong']
-        size = request.form.get('Size', '38, 39, 40, 41, 42, 43')
-        mo_ta = request.form['MoTa']
-        ma_loai = request.form['MaLoai']
-        ma_th = request.form['MaTH']
+        ten_sp = request.form.get('TenSP', '').strip()
+        gia = request.form.get('Gia', 0)
+        so_luong = request.form.get('SoLuong', 0)
+        size = request.form.get('Size', '38, 39, 40, 41, 42, 43').strip()
+        mo_ta = request.form.get('MoTa', '').strip()
+        ma_loai = request.form.get('MaLoai')
+        ma_th = request.form.get('MaTH')
         
         # Xử lý upload hình ảnh
-        anh_sp = request.files['AnhSP'].filename if 'AnhSP' in request.files and request.files['AnhSP'].filename else 'default_shoe.png'
-        if anh_sp and anh_sp != 'default_shoe.png':
-            request.files['AnhSP'].save(os.path.join('static', 'img', anh_sp))
+        anh_sp = 'nike_af1_white.png'
+        if 'AnhSP' in request.files and request.files['AnhSP'].filename != '':
+            file = request.files['AnhSP']
+            filename = secure_filename(file.filename)
+            upload_folder = os.path.join(app.static_folder, 'img')
+            if not os.path.exists(upload_folder):
+                os.makedirs(upload_folder)
+            file.save(os.path.join(upload_folder, filename))
+            anh_sp = filename
 
-        # Thêm sản phẩm mới vào database
         cursor.execute("""
             INSERT INTO SanPham (TenSP, Gia, SoLuong, Size, MoTa, MaLoai, MaTH, AnhSP)
             VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
         """, (ten_sp, gia, so_luong, size, mo_ta, ma_loai, ma_th, anh_sp))
         mysql.connection.commit()
-        flash('Sản phẩm đã được thêm thành công!', 'success')
+        cursor.close()
+        flash('Sản phẩm đã được thêm mới thành công!', 'success')
         return redirect(url_for('sanpham'))
 
     # Lọc sản phẩm dựa trên yêu cầu và tìm kiếm
     filters = []
     params = []
     
-    # Lọc theo thương hiệu
     if request.args.get('thuonghieu'):
         filters.append("SanPham.MaTH = %s")
         params.append(request.args.get('thuonghieu'))
     
-    # Lọc theo loại sản phẩm
     if request.args.get('loaisanpham'):
         filters.append("SanPham.MaLoai = %s")
         params.append(request.args.get('loaisanpham'))
 
-    # Thêm điều kiện tìm kiếm vào query
     if request.args.get('search'):
         filters.append("SanPham.TenSP LIKE %s")
         params.append(f"%{request.args.get('search')}%")
     
-    # Truy vấn sản phẩm
     query = """
         SELECT SanPham.MaSP, SanPham.TenSP, SanPham.Gia, SanPham.SoLuong, SanPham.Size, 
-               SanPham.AnhSP, SanPham.MoTa, 
-               LoaiSanPham.TenLoai, 
-               ThuongHieu.TenTH
+               SanPham.AnhSP, SanPham.MoTa, SanPham.MaLoai, SanPham.MaTH,
+               LoaiSanPham.TenLoai, ThuongHieu.TenTH
         FROM SanPham
         JOIN LoaiSanPham ON SanPham.MaLoai = LoaiSanPham.MaLoai
         JOIN ThuongHieu ON SanPham.MaTH = ThuongHieu.MaTH
@@ -259,10 +259,11 @@ def sanpham():
     if filters:
         query += " WHERE " + " AND ".join(filters)
     
+    query += " ORDER BY SanPham.MaSP DESC"
+    
     cursor.execute(query, params)
     san_pham = cursor.fetchall()
 
-    # Lấy danh mục và thương hiệu
     cursor.execute("SELECT * FROM LoaiSanPham")
     loai_san_pham = cursor.fetchall()
 
@@ -271,16 +272,14 @@ def sanpham():
 
     cursor.close()
 
-    # Render giao diện
     return render_template('admin/sanpham.html', san_pham=san_pham, loai_san_pham=loai_san_pham, thuong_hieu=thuong_hieu)
 
-#Route cho trang sửa sản phẩm 
+# Route cho trang sửa sản phẩm 
 @app.route('/edit_sanpham/<int:id>', methods=['GET', 'POST'])
 def edit_sanpham(id):
     cursor = mysql.connection.cursor()
 
     if request.method == 'POST':
-        # Get data from the form
         ten_sp = request.form.get('TenSP')
         ma_loai = request.form.get('MaLoai')
         ma_th = request.form.get('MaTH')
@@ -288,30 +287,27 @@ def edit_sanpham(id):
         so_luong = request.form.get('SoLuong')
         size = request.form.get('Size', '38, 39, 40, 41, 42, 43')
         mo_ta = request.form.get('MoTa')
-        anh_sp = request.files.get('AnhSP')  # Optional image upload
+        anh_sp = request.files.get('AnhSP')
 
-        # Check if a new image is uploaded
         if anh_sp and anh_sp.filename != '':
-            filename = anh_sp.filename
-            filepath = os.path.join('static', 'img', filename)
+            filename = secure_filename(anh_sp.filename)
+            filepath = os.path.join(app.static_folder, 'img', filename)
             anh_sp.save(filepath)
         else:
-            # Get current image if no new image is uploaded
             cursor.execute("SELECT AnhSP FROM SanPham WHERE MaSP = %s", (id,))
             row = cursor.fetchone()
-            filename = row['AnhSP'] if isinstance(row, dict) and 'AnhSP' in row else (row[0] if row else 'default_shoe.png')
+            filename = row['AnhSP'] if isinstance(row, dict) and row.get('AnhSP') else 'nike_af1_white.png'
 
-        # Update the product
         cursor.execute("""
             UPDATE SanPham 
             SET TenSP = %s, MaLoai = %s, MaTH = %s, Gia = %s, SoLuong = %s, Size = %s, MoTa = %s, AnhSP = %s
             WHERE MaSP = %s
         """, (ten_sp, ma_loai, ma_th, gia, so_luong, size, mo_ta, filename, id))
         mysql.connection.commit()
+        cursor.close()
         flash('Sản phẩm đã được cập nhật thành công!', 'success')
         return redirect(url_for('sanpham'))
 
-    # If GET request, retrieve current product data
     cursor.execute("""
         SELECT SanPham.MaSP, SanPham.TenSP, SanPham.Gia, SanPham.SoLuong, SanPham.Size, 
                SanPham.AnhSP, SanPham.MoTa, SanPham.MaLoai, SanPham.MaTH,
@@ -323,7 +319,6 @@ def edit_sanpham(id):
     """, (id,))
     san_pham = cursor.fetchone()
 
-    # Get list of categories and brands
     cursor.execute("SELECT * FROM LoaiSanPham")
     loai_san_pham = cursor.fetchall()
 
@@ -339,64 +334,66 @@ def edit_sanpham(id):
         thuong_hieu=thuong_hieu
     )
 
-#Route cho form xóa sản phẩm 
-@app.route('/delete_sanpham/<int:id>', methods=['GET'])
+# Route cho form xóa sản phẩm
+@app.route('/delete_sanpham/<int:id>', methods=['GET', 'POST'])
+@app.route('/sanpham/delete/<int:id>', methods=['GET', 'POST'])
 def delete_sanpham(id):
     try:
         cursor = mysql.connection.cursor()
-
-        # Delete the product from the database using the ID
         cursor.execute("DELETE FROM SanPham WHERE MaSP = %s", (id,))
         mysql.connection.commit()
 
-        # Check if any rows were deleted
         if cursor.rowcount > 0:
-            flash('Sản phẩm đã được xóa thành công!', 'success')  # Success message
+            flash('Sản phẩm đã được xóa thành công!', 'success')
         else:
-            flash('Không tìm thấy sản phẩm để xóa.', 'danger')  # Failure message
+            flash('Không tìm thấy sản phẩm để xóa.', 'danger')
 
         cursor.close()
     except Exception as e:
-        flash('Đã có lỗi xảy ra. Vui lòng thử lại.', 'danger')  # Generic error message
+        flash('Không thể xóa sản phẩm này do đang có đơn hàng chứa sản phẩm!', 'danger')
+        print(f"Lỗi xóa sản phẩm: {e}")
 
-    return redirect(url_for('sanpham'))  # Redirect to the product list page
+    return redirect(url_for('sanpham'))
 
 # Route cho trang load tài khoản  
 @app.route('/taikhoan', methods=['GET', 'POST'])
 def taikhoan():
     cursor = mysql.connection.cursor()
-    search = request.form.get('search', '')  # Lấy từ khóa tìm kiếm (nếu có)
+    search = request.form.get('search', '')
     
-    # Xử lý tìm kiếm
     if search:
         cursor.execute(""" 
             SELECT TaiKhoan.MaTaiKhoan, 
                    TaiKhoan.Username, 
                    TaiKhoan.Email, 
+                   TaiKhoan.SDT,
+                   TaiKhoan.MaVaiTro,
                    TaiKhoan.Password, 
                    TaiKhoan.NgayTao, 
                    TaiKhoan.HoTen, 
                    VaiTro.TenVaiTro
             FROM TaiKhoan
             JOIN VaiTro ON TaiKhoan.MaVaiTro = VaiTro.MaVaiTro
-            WHERE TaiKhoan.Username LIKE %s
-        """, ('%' + search + '%',))  # Tìm kiếm gần đúng
+            WHERE TaiKhoan.Username LIKE %s OR TaiKhoan.HoTen LIKE %s OR TaiKhoan.Email LIKE %s
+        """, ('%' + search + '%', '%' + search + '%', '%' + search + '%'))
     else:
         cursor.execute("""
             SELECT TaiKhoan.MaTaiKhoan, 
                    TaiKhoan.Username, 
                    TaiKhoan.Email, 
+                   TaiKhoan.SDT,
+                   TaiKhoan.MaVaiTro,
                    TaiKhoan.Password, 
                    TaiKhoan.NgayTao, 
                    TaiKhoan.HoTen, 
                    VaiTro.TenVaiTro
             FROM TaiKhoan
             JOIN VaiTro ON TaiKhoan.MaVaiTro = VaiTro.MaVaiTro
+            ORDER BY TaiKhoan.MaTaiKhoan DESC
         """)
     
     tai_khoan = cursor.fetchall()
 
-    # Lấy danh sách vai trò
     cursor.execute("SELECT MaVaiTro, TenVaiTro FROM VaiTro")
     vai_tro = cursor.fetchall()
 
@@ -409,7 +406,6 @@ def taikhoan():
 def update_role(id):
     cursor = mysql.connection.cursor()
 
-    # Get user account information
     cursor.execute("""
         SELECT TaiKhoan.MaTaiKhoan, 
                TaiKhoan.MaVaiTro,
@@ -418,9 +414,8 @@ def update_role(id):
         JOIN VaiTro ON TaiKhoan.MaVaiTro = VaiTro.MaVaiTro
         WHERE TaiKhoan.MaTaiKhoan = %s
     """, (id,))
-    tai_khoan = cursor.fetchone()  # Get the specific account
+    tai_khoan = cursor.fetchone()
 
-    # Get all available roles
     cursor.execute("SELECT MaVaiTro, TenVaiTro FROM VaiTro")
     vai_tro = cursor.fetchall()
 
@@ -428,10 +423,8 @@ def update_role(id):
 
     if request.method == 'POST':
         try:
-            # Get the selected role from the form
             ma_vai_tro = request.form['ma_vai_tro']
 
-            # Update the user's role
             cursor = mysql.connection.cursor()
             cursor.execute("""
                 UPDATE TaiKhoan
@@ -441,19 +434,17 @@ def update_role(id):
             mysql.connection.commit()
             cursor.close()
 
-            # Flash success message
             flash('Vai trò được cập nhật thành công!', 'success')
         except Exception as e:
-            # Flash error message
             flash('Không thể cập nhật được vai trò! Vui lòng thử lại sau.', 'danger')
 
-        # Redirect back to the account management page
         return redirect(url_for('taikhoan'))
 
     return render_template('admin/update_role.html', tai_khoan=tai_khoan, vai_tro=vai_tro)
 
 # Route cho trang xóa tài khoản
-@app.route('/taikhoan/delete/<int:id>', methods=['POST'])
+@app.route('/delete_taikhoan/<int:id>', methods=['GET', 'POST'])
+@app.route('/taikhoan/delete/<int:id>', methods=['GET', 'POST'])
 def delete_taikhoan(id):
     try:
         cursor = mysql.connection.cursor()
@@ -461,10 +452,8 @@ def delete_taikhoan(id):
         mysql.connection.commit()
         cursor.close()
 
-        # Flash success message in Vietnamese
         flash('Tài khoản đã được xóa thành công!', 'success')
     except Exception as e:
-        # Flash error message in Vietnamese
         flash('Không thể xóa tài khoản. Vui lòng thử lại sau.', 'danger')
 
     return redirect(url_for('taikhoan'))
@@ -520,24 +509,22 @@ def edit_status(id):
         cursor.close()
 
     if not don_hang:
-        flash("Không tìm thấy đơn hàng.")
+        flash("Không tìm thấy đơn hàng.", "danger")
         return redirect(url_for('donhang'))
 
     if request.method == 'POST':
-        new_status = request.form['trangthai']
+        new_status = request.form.get('trangthai')
         cursor = mysql.connection.cursor()
         try:
-            # Cập nhật trạng thái mới cho đơn hàng
             update_query = "UPDATE DonHang SET TrangThai = %s WHERE MaDH = %s"
             cursor.execute(update_query, (new_status, id))
             mysql.connection.commit()
-            flash("Trạng thái đơn hàng đã được cập nhật.")
+            flash("Trạng thái đơn hàng đã được cập nhật thành công!", "success")
         finally:
             cursor.close()
         
-        return redirect(url_for('donhang'))  # Sau khi cập nhật, quay lại trang danh sách đơn hàng
+        return redirect(url_for('donhang'))
 
-    # Trả về form sửa trạng thái
     return render_template('admin/update_trangthai.html', don_hang=don_hang)
 
 # Route cho trang xem chi tiết đơn hàng
@@ -574,17 +561,18 @@ def order_detail(id=None):
     return render_template('admin/order_detail.html', order=order, order_details=order_details)
 
 # Route cho trang xóa đơn hàng
-@app.route('/donhang/delete/<int:id>', methods=['POST'])
+@app.route('/delete_donhang/<int:id>', methods=['GET', 'POST'])
+@app.route('/donhang/delete/<int:id>', methods=['GET', 'POST'])
 def delete_donhang(id):
     cursor = mysql.connection.cursor()
-
     try:
-        # Xóa đơn hàng từ database
         cursor.execute("DELETE FROM DonHang WHERE MaDH = %s", (id,))
         mysql.connection.commit()
         flash("Đơn hàng đã được xóa thành công!", 'success')
     except Exception as e:
+        mysql.connection.rollback()
         flash("Đã xảy ra lỗi khi xóa đơn hàng.", 'danger')
+        print(f"Lỗi xóa đơn hàng: {e}")
     finally:
         cursor.close()
 
