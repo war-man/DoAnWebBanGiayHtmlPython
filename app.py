@@ -152,11 +152,11 @@ def thuonghieu():
             cursor.execute("INSERT INTO ThuongHieu (TenTH) VALUES (%s)", (ten_th,))
             mysql.connection.commit()
 
-            # Success message after adding the brand
+            # Thông báo khi thêm thương hiệu thành công
             flash('Thêm thương hiệu thành công!', 'success')
             cursor.close()
         except Exception as e:
-            # Handle error if the insert fails
+            # Xử lý ngoại lệ nếu không thêm được thương hiệu
             flash('Không thể thêm thương hiệu. Đã có lỗi xảy ra.', 'danger')
             cursor.close()
 
@@ -679,7 +679,7 @@ def dangnhap():
             session['id'] = account['MaTaiKhoan']
             session['username'] = account['Username']
             session['role'] = account['TenVaiTro']
-            session['email'] = account['Email']  # Store the email in the session
+            session['email'] = account['Email']  # Lưu email người dùng vào phiên làm việc (session)
 
             if account['TenVaiTro'] == 'admin':
                 return redirect(url_for('thongke'))
@@ -829,38 +829,37 @@ def dangxuat():
 def trangchu():
     cursor = mysql.connection.cursor()
     
-    # Initialize variables for products and categories
+    # Khởi tạo các biến danh sách sản phẩm và danh mục
     san_pham = []
     danh_muc = []
     search_keyword = ''
     sort_order = ''
-    selected_danhmuc_id = request.args.get('danhmuc_id')  # Lấy ID danh mục từ query string
+    selected_danhmuc_id = request.args.get('danhmuc_id')  # Lấy ID danh mục từ URL
 
-    # Fetch all categories (danh mục luôn hiển thị)
+    # Lấy tất cả danh mục loại sản phẩm
     cursor.execute("SELECT * FROM LoaiSanPham")
     danh_muc = cursor.fetchall()
 
-    # Base query for products
+    # Truy vấn lấy danh sách sản phẩm
     query_sanpham = "SELECT * FROM SanPham WHERE 1=1"
     params = []
 
-    # Handle search keyword
+    # Xử lý tìm kiếm sản phẩm theo tên
     if request.method == 'POST':
         search_keyword = request.form.get('search', '').strip()
         if search_keyword:
             query_sanpham += " AND TenSP LIKE %s"
             params.append(f"%{search_keyword}%")
     else:
-        # Default search condition
         query_sanpham += " AND TenSP LIKE %s"
         params.append("%")
 
-    # Handle selected category (filter by category if selected)
+    # Xử lý lọc theo danh mục sản phẩm đã chọn
     if selected_danhmuc_id:
         query_sanpham += " AND MaLoai = %s"
         params.append(selected_danhmuc_id)
 
-    # Handle sort order
+    # Xử lý sắp xếp danh sách sản phẩm
     sort_order = request.form.get('sortOrder', '').strip() if request.method == 'POST' else ''
     if sort_order == 'az':
         query_sanpham += " ORDER BY TenSP ASC"
@@ -871,13 +870,13 @@ def trangchu():
     elif sort_order == 'price-desc':
         query_sanpham += " ORDER BY Gia DESC"
 
-    # Fetch products based on the constructed query
+    # Thực thi truy vấn lấy danh sách sản phẩm
     cursor.execute(query_sanpham, tuple(params))
     san_pham = cursor.fetchall()
 
     cursor.close()
 
-    # Render template with all variables
+    # Chuyển hướng và hiển thị giao diện trang chủ
     return render_template(
         'user/trangchu.html',
         san_pham=san_pham,
@@ -1112,24 +1111,24 @@ def checkout():
 
     return render_template('user/checkout.html', cart=cart, user_info=user_info, tong_tien=tong_tien)
 
-#Route xem lại đơn hàng đã đặt
+# Route xem lại đơn hàng đã đặt
 @app.route('/lsdonhang')
 def lsdonhang():
-    # Check if the user is logged in
+    # Kiểm tra xem người dùng đã đăng nhập chưa
     if 'loggedin' not in session:
-        flash("You need to log in to view your orders.", "warning")
-        return redirect(url_for('dangnhap'))  # Redirect to the login page if not logged in
+        flash("Vui lòng đăng nhập để xem lịch sử đơn hàng.", "warning")
+        return redirect(url_for('dangnhap'))
     
-    # Get the logged-in user's email
-    user_email = session.get('email')  # Safely get the email from the session
+    # Lấy email của người dùng đang đăng nhập từ session
+    user_email = session.get('email')
     
     if not user_email:
-        flash("User email not found in session.", "danger")
-        return redirect(url_for('dangnhap'))  # Redirect to login if email is missing
-    # Create a cursor object to execute queries
+        flash("Không tìm thấy thông tin tài khoản trong phiên làm việc.", "danger")
+        return redirect(url_for('dangnhap'))
+
     cursor = mysql.connection.cursor()
     
-    # Neu la admin hien thi tat ca don hang, neu la user hien thi theo Email
+    # Nếu là Admin hiển thị tất cả đơn hàng, nếu là User hiển thị theo Email
     if session.get('role') == 'admin':
         query = """
             SELECT MaDH, HoTen, DiaChi, DATE(NgayDatHang) AS NgayDatHang, PhuongThucThanhToan, TrangThai
