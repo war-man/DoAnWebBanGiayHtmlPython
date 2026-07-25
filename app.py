@@ -165,8 +165,8 @@ def thuonghieu():
     return render_template('admin/thuonghieu.html', thuong_hieu=thuong_hieu, search_query=search_query)
 
 # Route cho trang sửa thương hiệu
-@app.route('/edit_thuonghieu/<int:id>', methods=['GET', 'POST'])
-@app.route('/thuonghieu/sua/<int:id>', methods=['GET', 'POST'])
+@app.route('/edit_thuonghieu/<int:id>', methods=['GET', 'POST'], endpoint='edit_thuonghieu')
+@app.route('/thuonghieu/sua/<int:id>', methods=['GET', 'POST'], endpoint='thuonghieu_sua')
 def edit_thuonghieu(id):
     cursor = mysql.connection.cursor()
     if request.method == 'POST':
@@ -186,8 +186,8 @@ def edit_thuonghieu(id):
     return render_template('admin/edit_thuonghieu.html', thuong_hieu=thuong_hieu)
 
 # Route cho trang xóa thương hiệu
-@app.route('/delete_thuonghieu/<int:id>', methods=['GET', 'POST'])
-@app.route('/thuonghieu/xoa/<int:id>', methods=['GET', 'POST'])
+@app.route('/delete_thuonghieu/<int:id>', methods=['GET', 'POST'], endpoint='delete_thuonghieu')
+@app.route('/thuonghieu/xoa/<int:id>', methods=['GET', 'POST'], endpoint='thuonghieu_xoa')
 def delete_thuonghieu(id):
     cursor = mysql.connection.cursor()
     cursor.execute("DELETE FROM ThuongHieu WHERE MaTH = %s", (id,))
@@ -497,8 +497,8 @@ def donhang():
     return render_template('admin/donhang.html', don_hang=don_hang_list, don_hang_list=don_hang_list)
 
 # Route cho trang cập nhật trạng thái đơn hàng
-@app.route('/update_trangthai/<int:id>', methods=['GET', 'POST'])
-@app.route('/edit_status/<int:id>', methods=['GET', 'POST'])
+@app.route('/update_trangthai/<int:id>', methods=['GET', 'POST'], endpoint='update_trangthai')
+@app.route('/edit_status/<int:id>', methods=['GET', 'POST'], endpoint='edit_status')
 def edit_status(id):
     cursor = mysql.connection.cursor()
     try:
@@ -528,8 +528,8 @@ def edit_status(id):
     return render_template('admin/update_trangthai.html', don_hang=don_hang)
 
 # Route cho trang xem chi tiết đơn hàng
-@app.route('/order_detail/<int:id>')
-@app.route('/order_detail')
+@app.route('/order_detail/<int:id>', endpoint='order_detail')
+@app.route('/order_detail', endpoint='order_detail_query')
 def order_detail(id=None):
     if id is None:
         id = request.args.get('order_id') or request.args.get('id')
