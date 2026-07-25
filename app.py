@@ -469,50 +469,50 @@ def delete_taikhoan(id):
 
     return redirect(url_for('taikhoan'))
 
-#Route cho trang đơn hàng
+# Route cho trang đơn hàng
 @app.route('/donhang')
 def donhang():
-    cursor = mysql.connection.cursor()  # Use the cursor provided by Flask-MySQL
+    cursor = mysql.connection.cursor()
     
-    search = request.args.get('search', '').strip()  # Lấy từ khóa tìm kiếm từ tham số GET trong URL
+    search = request.args.get('search', '').strip()
     filters = []
     params = []
 
-    # Nếu có từ khóa tìm kiếm, thêm các điều kiện vào câu truy vấn
     if search:
         filters.append("""
-            DonHang.MaDH LIKE %s OR
+            (DonHang.MaDH LIKE %s OR
             DonHang.HoTen LIKE %s OR
+            DonHang.SDT LIKE %s OR
             DonHang.DiaChi LIKE %s OR
             DonHang.PhuongThucThanhToan LIKE %s OR
-            DonHang.TrangThai LIKE %s
+            DonHang.TrangThai LIKE %s)
         """)
         search_term = f"%{search}%"
-        params.extend([search_term] * 5)  # Áp dụng từ khóa tìm kiếm vào tất cả các trường
+        params.extend([search_term] * 6)
 
-    # Câu truy vấn cơ bản để lấy đơn hàng
     query = """
-        SELECT MaDH, HoTen, DiaChi, NgayDatHang, PhuongThucThanhToan, TrangThai
+        SELECT MaDH, HoTen, SDT, DiaChi, TongTien, NgayDatHang, PhuongThucThanhToan, TrangThai
         FROM DonHang
     """
     if filters:
         query += " WHERE " + " AND ".join(filters)
 
+    query += " ORDER BY NgayDatHang DESC"
+
     try:
         cursor.execute(query, tuple(params))  
         don_hang_list = cursor.fetchall() 
     finally:
-        cursor.close()  # Close the cursor to free up resources
+        cursor.close()
 
-    # Render giao diện với danh sách đơn hàng
-    return render_template('admin/donhang.html', don_hang_list=don_hang_list)
+    return render_template('admin/donhang.html', don_hang=don_hang_list, don_hang_list=don_hang_list)
 
-# Route cho trang trạng thái
+# Route cho trang cập nhật trạng thái đơn hàng
+@app.route('/update_trangthai/<int:id>', methods=['GET', 'POST'])
 @app.route('/edit_status/<int:id>', methods=['GET', 'POST'])
 def edit_status(id):
     cursor = mysql.connection.cursor()
     try:
-        # Truy vấn thông tin đơn hàng theo MaDH
         query = "SELECT MaDH, TrangThai FROM DonHang WHERE MaDH = %s"
         cursor.execute(query, (id,))
         don_hang = cursor.fetchone()
@@ -542,12 +542,14 @@ def edit_status(id):
 
 # Route cho trang xem chi tiết đơn hàng
 @app.route('/order_detail/<int:id>')
-def order_detail(id):
+@app.route('/order_detail')
+def order_detail(id=None):
+    if id is None:
+        id = request.args.get('order_id') or request.args.get('id')
     cursor = mysql.connection.cursor()
     try:
-        # Truy vấn thông tin đơn hàng từ bảng DonHang
         query_order = """
-            SELECT MaDH, HoTen, DiaChi, NgayDatHang, PhuongThucThanhToan, TrangThai, TongTien
+            SELECT MaDH, HoTen, SDT, DiaChi, NgayDatHang, PhuongThucThanhToan, TrangThai, TongTien
             FROM DonHang
             WHERE MaDH = %s
         """
@@ -555,23 +557,21 @@ def order_detail(id):
         order = cursor.fetchone()
 
         if not order:
-            flash("Không tìm thấy đơn hàng.")
-            return redirect(url_for('donhang'))  # Quay lại danh sách đơn hàng
+            flash("Không tìm thấy đơn hàng.", "warning")
+            return redirect(url_for('donhang'))
 
-        # Truy vấn chi tiết sản phẩm trong đơn hàng từ bảng ChiTietDonHang và SanPham
         query_details = """
-            SELECT c.MaSP, s.TenSP, c.SoLuong, c.DonGia, s.AnhSP
+            SELECT c.MaSP, s.TenSP, c.SoLuong, c.DonGia, c.Size, s.AnhSP
             FROM ChiTietDonHang c
-            JOIN SanPham s ON c.MaSP = s.MASP
+            JOIN SanPham s ON c.MaSP = s.MaSP
             WHERE c.MaDH = %s
         """
         cursor.execute(query_details, (id,))
         order_details = cursor.fetchall()
-
     finally:
         cursor.close()
 
-    return render_template('admin/order_detail.html', order=order, order_detail=order_details)
+    return render_template('admin/order_detail.html', order=order, order_details=order_details)
 
 # Route cho trang xóa đơn hàng
 @app.route('/donhang/delete/<int:id>', methods=['POST'])
