@@ -41,7 +41,7 @@ def danhmuc():
             ten_loai = request.form.get('TenLoai').strip()
             anh_loai_file = request.files.get('AnhLoai')
             
-            anh_loai_filename = 'cat_thethao.png'  # Ảnh mặc định nếu người dùng không chọn hình
+            anh_loai_filename = 'default_shoe.png'  # Ảnh mặc định chuẩn nếu người dùng không chọn hình
             if anh_loai_file and anh_loai_file.filename != '':
                 filename = secure_filename(anh_loai_file.filename)
                 upload_folder = os.path.join(app.static_folder, 'img')
@@ -99,7 +99,7 @@ def edit_danhmuc(id):
         else:
             cursor.execute("SELECT AnhLoai FROM LoaiSanPham WHERE MaLoai = %s", (id,))
             old_image = cursor.fetchone()
-            filename = old_image['AnhLoai'] if old_image and old_image.get('AnhLoai') else 'cat_thethao.png'
+            filename = old_image['AnhLoai'] if old_image and old_image.get('AnhLoai') else 'default_shoe.png'
 
         cursor.execute("""
             UPDATE LoaiSanPham
@@ -212,7 +212,7 @@ def sanpham():
         ma_th = request.form.get('MaTH')
         
         # Xử lý upload hình ảnh
-        anh_sp = 'nike_af1_white.png'
+        anh_sp = 'default_shoe.png'
         if 'AnhSP' in request.files and request.files['AnhSP'].filename != '':
             file = request.files['AnhSP']
             filename = secure_filename(file.filename)
@@ -296,7 +296,7 @@ def edit_sanpham(id):
         else:
             cursor.execute("SELECT AnhSP FROM SanPham WHERE MaSP = %s", (id,))
             row = cursor.fetchone()
-            filename = row['AnhSP'] if isinstance(row, dict) and row.get('AnhSP') else 'nike_af1_white.png'
+            filename = row['AnhSP'] if isinstance(row, dict) and row.get('AnhSP') else 'default_shoe.png'
 
         cursor.execute("""
             UPDATE SanPham 
