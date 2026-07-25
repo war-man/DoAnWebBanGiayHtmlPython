@@ -879,31 +879,28 @@ def trangchu():
 # Route cho trang sản phẩm nguoi dung 
 @app.route('/sanphamus', methods=['GET', 'POST'])
 def sanphamus():
-    # Get the MySQL connection and cursor
     conn = mysql.connection
     cursor = conn.cursor()
 
-    # Query to get all products along with the associated category and brand
+    # Truy vấn đầy đủ MaSP, TenSP, Gia, SoLuong, Size, AnhSP, MoTa, MaLoai, MaTH
     cursor.execute("""
-        SELECT SanPham.MaSP, SanPham.TenSP, SanPham.Gia, SanPham.AnhSP, SanPham.MoTa, 
-               LoaiSanPham.TenLoai, ThuongHieu.TenTH
+        SELECT SanPham.MaSP, SanPham.TenSP, SanPham.Gia, SanPham.SoLuong, SanPham.Size, SanPham.AnhSP, SanPham.MoTa, 
+               SanPham.MaLoai, SanPham.MaTH, LoaiSanPham.TenLoai, ThuongHieu.TenTH
         FROM SanPham
         LEFT JOIN LoaiSanPham ON SanPham.MaLoai = LoaiSanPham.MaLoai
         LEFT JOIN ThuongHieu ON SanPham.MaTH = ThuongHieu.MaTH
+        ORDER BY SanPham.MaSP DESC
     """)
     products = cursor.fetchall()
 
-    # Query to get all brands and categories for the filters
     cursor.execute("SELECT * FROM ThuongHieu")
     brands = cursor.fetchall()
 
     cursor.execute("SELECT * FROM LoaiSanPham")
     categories = cursor.fetchall()
 
-    # Close the cursor and connection
     cursor.close()
 
-    # Render the template and pass the products, brands, and categories to it
     return render_template('user/sanphamus.html', products=products, brands=brands, categories=categories)
 
 # Route cho trang chi tiết sản phẩm 
