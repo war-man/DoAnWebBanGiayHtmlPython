@@ -30,61 +30,77 @@ app.secret_key = os.urandom(24)  # Tạo secret_key ngẫu nhiên
 def home():
     return redirect(url_for('trangchu'))  # Chuyển hướng trực tiếp đến trang chủ người dùng
 
-# Route cho trang danh mục
+# Route cho trang danh mục (Hiển thị, Tìm kiếm, Thêm mới danh mục)
 @app.route('/danhmuc', methods=['GET', 'POST'])
 def danhmuc():
     cursor = mysql.connection.cursor()
 
     if request.method == 'POST':
-        # Lấy từ khóa từ input tìm kiếm
+        # Thêm mới danh mục nếu có TenLoai trong form
+        if 'TenLoai' in request.form and request.form.get('TenLoai').strip():
+            ten_loai = request.form.get('TenLoai').strip()
+            anh_loai_file = request.files.get('AnhLoai')
+            
+            anh_loai_filename = 'cat_thethao.png'  # Ảnh mặc định nếu người dùng không chọn hình
+            if anh_loai_file and anh_loai_file.filename != '':
+                filename = secure_filename(anh_loai_file.filename)
+                upload_folder = os.path.join(app.static_folder, 'img')
+                if not os.path.exists(upload_folder):
+                    os.makedirs(upload_folder)
+                anh_loai_file.save(os.path.join(upload_folder, filename))
+                anh_loai_filename = filename
+
+            cursor.execute(
+                "INSERT INTO LoaiSanPham (TenLoai, AnhLoai) VALUES (%s, %s)",
+                (ten_loai, anh_loai_filename)
+            )
+            mysql.connection.commit()
+            flash('Thêm danh mục mới thành công!', 'success')
+            cursor.close()
+            return redirect(url_for('danhmuc'))
+
+        # Lấy từ khóa tìm kiếm
         search_keyword = request.form.get('search', '').strip()
-        query = "SELECT * FROM LoaiSanPham WHERE TenLoai LIKE %s"
-        cursor.execute(query, (f"%{search_keyword}%",))
+        if search_keyword:
+            cursor.execute("SELECT * FROM LoaiSanPham WHERE TenLoai LIKE %s ORDER BY MaLoai DESC", (f"%{search_keyword}%",))
+        else:
+            cursor.execute("SELECT * FROM LoaiSanPham ORDER BY MaLoai DESC")
     else:
-        # Lấy tất cả danh mục nếu không có tìm kiếm
-        cursor.execute("SELECT * FROM LoaiSanPham")
+        cursor.execute("SELECT * FROM LoaiSanPham ORDER BY MaLoai DESC")
 
     danh_muc = cursor.fetchall()
     cursor.close()
     return render_template('admin/danhmuc.html', danh_muc=danh_muc)
 
-#Route cho sửa danh mục
+# Route cho sửa danh mục
 @app.route('/edit_danhmuc/<int:id>', methods=['GET', 'POST'])
 def edit_danhmuc(id):
-    # Connect to the database
     cursor = mysql.connection.cursor()
 
-    # If the request is GET, fetch the category details
     if request.method == 'GET':
         cursor.execute("SELECT * FROM LoaiSanPham WHERE MaLoai = %s", (id,))
         danh_muc = cursor.fetchone()
         cursor.close()
 
-        # If category not found, redirect or return an error message
         if not danh_muc:
             flash('Danh mục không tồn tại!', 'danger')
-            return redirect(url_for('danhmuc'))  # Redirect to the categories page
+            return redirect(url_for('danhmuc'))
 
         return render_template('admin/edit_danhmuc.html', danh_muc=danh_muc)
 
-    # If the request is POST, update the category
     elif request.method == 'POST':
-        ten_loai = request.form.get('TenLoai')
+        ten_loai = request.form.get('TenLoai', '').strip()
         anh_loai = request.files.get('AnhLoai')
 
-        # Handle the file upload if a new image is uploaded
-        if anh_loai:
-            # Save the image
-            filename = anh_loai.filename
-            filepath = os.path.join('static', 'img', filename)
+        if anh_loai and anh_loai.filename != '':
+            filename = secure_filename(anh_loai.filename)
+            filepath = os.path.join(app.static_folder, 'img', filename)
             anh_loai.save(filepath)
         else:
-            # If no image is uploaded, keep the old one
             cursor.execute("SELECT AnhLoai FROM LoaiSanPham WHERE MaLoai = %s", (id,))
             old_image = cursor.fetchone()
-            filename = old_image['AnhLoai'] if old_image else None
+            filename = old_image['AnhLoai'] if old_image and old_image.get('AnhLoai') else 'cat_thethao.png'
 
-        # Update the category in the database
         cursor.execute("""
             UPDATE LoaiSanPham
             SET TenLoai = %s, AnhLoai = %s
@@ -93,18 +109,24 @@ def edit_danhmuc(id):
 
         mysql.connection.commit()
         cursor.close()
+        flash('Cập nhật danh mục thành công!', 'success')
+        return redirect(url_for('danhmuc'))
 
-        flash('Danh mục đã được sửa thành công!', 'success')
-        return redirect(url_for('danhmuc'))  # Redirect to the categories page
-
-# Route chcho xóa danh mục
-@app.route('/delete_danhmuc/<int:id>', methods=['POST'])
+# Route xóa danh mục
+@app.route('/delete_danhmuc/<int:id>', methods=['GET', 'POST'])
 def delete_danhmuc(id):
     cursor = mysql.connection.cursor()
-    query = "DELETE FROM LoaiSanPham WHERE MaLoai = %s"
-    cursor.execute(query, (id,))
-    mysql.connection.commit()
-    cursor.close()
+    try:
+        query = "DELETE FROM LoaiSanPham WHERE MaLoai = %s"
+        cursor.execute(query, (id,))
+        mysql.connection.commit()
+        flash('Đã xóa danh mục thành công!', 'success')
+    except Exception as e:
+        mysql.connection.rollback()
+        flash('Không thể xóa danh mục này do đang có sản phẩm thuộc danh mục!', 'danger')
+        print(f"Lỗi xóa danh mục: {e}")
+    finally:
+        cursor.close()
     return redirect(url_for('danhmuc'))
 
 #Route cho trang load thương hiệu 
