@@ -15,18 +15,19 @@
 </head>
 
 <body class="bg-light">
-    <!-- Topbar -->
-    <div class="topbar-area bg-dark text-light py-2">
-        <div class="container d-flex justify-content-between align-items-center">
-            <div class="user-greeting d-flex align-items-center gap-2">
+    <!-- Topbar (Flexbox & Responsive) -->
+    <div class="topbar-area bg-dark text-light py-2 border-bottom border-secondary">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="user-greeting d-flex align-items-center gap-2 fs-7">
                 <i class="fas fa-store text-warning"></i>
                 <span class="fw-semibold">Chào mừng bạn đến với Shoe Store!</span>
             </div>
-            <ul class="user-login d-flex align-items-center gap-3 m-0 p-0 list-unstyled">
+            
+            <ul class="user-login d-flex align-items-center gap-2 m-0 p-0 list-unstyled flex-wrap fs-7">
                 {% if session.get('loggedin') %}
                     {% if session.get('role') == 'admin' %}
                     <li>
-                        <a href="{{ url_for('thongke') }}" class="btn btn-sm btn-danger fw-bold text-white me-2">
+                        <a href="{{ url_for('thongke') }}" class="btn btn-sm btn-danger fw-bold text-white shadow-sm me-2">
                             <i class="fas fa-user-shield me-1"></i> Trang Quản Trị Admin
                         </a>
                     </li>
@@ -35,27 +36,47 @@
                         <i class="fas fa-user-circle"></i> {{ session['username'] }}
                     </li>
                     <li><a href="/dangxuat" class="btn btn-sm btn-outline-light"><i class="fas fa-sign-out-alt me-1"></i> Đăng xuất</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('dangnhap') }}" class="btn btn-sm btn-outline-warning"><i class="fas fa-sign-in-alt me-1"></i> Đăng nhập</a></li>
+                    <li><a href="{{ url_for('dangky') }}" class="btn btn-sm btn-warning text-dark fw-bold"><i class="fas fa-user-plus me-1"></i> Đăng ký</a></li>
                 {% endif %}
             </ul>
         </div>
     </div>
 
-    <!-- Header Navigation -->
-    <header class="sticky-top bg-white border-bottom shadow-sm">
-        <div class="container d-flex align-items-center justify-content-between py-2 flex-wrap gap-2">
-            <a href="{{ url_for('trangchu') }}" class="navbar-brand">
-                <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store Logo" onerror="this.src='/static/img/default_shoe.png'" style="max-height: 50px;" />
+    <!-- Header Navigation (Bootstrap 5 Responsive Navbar) -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top">
+        <div class="container">
+            <a href="{{ url_for('trangchu') }}" class="navbar-brand d-flex align-items-center me-3">
+                <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store Logo" onerror="this.src='/static/img/default_shoe.png'" style="max-height: 48px;" />
             </a>
 
-            <nav class="nav-links">
-                <ul class="nav d-flex align-items-center gap-3 m-0">
+            <!-- Mobile Toggler -->
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMainContent" aria-controls="navbarMainContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Collapsible Content -->
+            <div class="collapse navbar-collapse mt-2 mt-lg-0" id="navbarMainContent">
+                <form class="search-bar-flex d-flex align-items-center my-2 my-lg-0 me-lg-auto w-100" style="max-width: 480px;" action="/trangchu" method="post">
+                    <div class="input-group w-100">
+                        <input type="text" name="search" class="form-control border-end-0 rounded-start-pill ps-3" placeholder="Tìm kiếm..." />
+                        <button type="submit" class="btn btn-warning rounded-end-pill px-3"><i class="fas fa-search"></i></button>
+                    </div>
+                </form>
+                
+                <ul class="navbar-nav d-flex align-items-lg-center gap-2 gap-lg-3 ms-lg-auto mb-2 mb-lg-0">
                     <li class="nav-item"><a href="{{ url_for('trangchu') }}" class="nav-link fw-bold text-dark">Trang chủ</a></li>
                     <li class="nav-item"><a href="{{ url_for('sanphamus') }}" class="nav-link fw-bold text-dark">Sản phẩm</a></li>
-                    <li class="nav-item"><a href="{{ url_for('cart') }}" class="nav-link fw-bold text-warning active">Giỏ hàng</a></li>
+                    <li class="nav-item"><a href="{{ url_for('lienhe') }}" class="nav-link fw-bold text-dark">Liên hệ</a></li>
+                    <li class="nav-item d-flex gap-2 mt-2 mt-lg-0">
+                        <a href="{{ url_for('cart') }}" class="btn btn-outline-warning text-dark active flex-fill text-center" title="Giỏ hàng"><i class="fas fa-shopping-cart me-1"></i> <span class="d-lg-none">Giỏ hàng</span></a>
+                        <a href="{{ url_for('lsdonhang') }}" class="btn btn-outline-secondary flex-fill text-center" title="Đơn hàng"><i class="fas fa-box me-1"></i> <span class="d-lg-none">Đơn hàng</span></a>
+                    </li>
                 </ul>
-            </nav>
+            </div>
         </div>
-    </header>
+    </nav>
 
     <!-- Giỏ hàng (Flexbox Layout) -->
     <div class="container my-5" style="min-height: 500px;">
@@ -63,9 +84,9 @@
         
         {% if cart %}
         <div class="row g-4">
-            <!-- Bảng sản phẩm Giỏ hàng (Flexbox Responsive Table) -->
+            <!-- Bảng sản phẩm Giỏ hàng -->
             <div class="col-lg-8">
-                <div class="card border-0 rounded-4 shadow-sm p-3">
+                <div class="card border-0 rounded-4 shadow-sm p-3 bg-white">
                     <div class="table-responsive">
                         <table class="table align-middle m-0">
                             <thead class="table-dark">
@@ -142,7 +163,7 @@
         </div>
 
         {% else %}
-        <div class="card border-0 rounded-4 shadow-sm p-5 text-center my-5 d-flex flex-column align-items-center gap-3">
+        <div class="card border-0 rounded-4 shadow-sm p-5 text-center my-5 d-flex flex-column align-items-center gap-3 bg-white">
             <i class="fas fa-shopping-cart text-secondary opacity-50 display-1"></i>
             <h3 class="fw-bold">Giỏ hàng của bạn đang trống!</h3>
             <p class="text-muted">Hãy khám phá các mẫu giày cực hot tại cửa hàng Shoe Store ngay bây giờ.</p>
