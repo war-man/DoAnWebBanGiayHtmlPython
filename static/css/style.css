@@ -18,58 +18,18 @@ body {
     margin: 0;
 }
 
-/* Cập nhật thuộc tính header để đứng im */
-.header {
-    width: 100%;
-    background: #fff;
-    position: fixed; /* Giữ header đứng im khi cuộn trang */
-    top: 0; /* Đặt header ở trên cùng */
-    left: 0; /* Đặt header bắt đầu từ bên trái */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    z-index: 1000;
+/* Topbar & Header Custom Responsive Styling */
+.topbar-area {
+    background: #111111 !important;
+    font-size: 13.5px;
 }
 
-.topbar {
-    background: linear-gradient(90deg, #111111 0%, #222222 100%);
+.topbar-area .user-greeting {
     color: #ffffff;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 30px;
-    font-size: 13px;
 }
 
-.topbar .user-greeting {
-    color: #ff5722;
-    font-weight: 600;
-}
-
-.topbar .user-login {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.topbar .user-login li {
-    margin-left: 0;
-}
-
-.topbar .user-login a {
-    color: #ffffff;
+.topbar-area .user-login a {
     text-decoration: none;
-    transition: color 0.3s ease;
-    font-weight: 600;
-}
-
-.topbar .user-login a:hover {
-    color: #ff5722;
-}
-
-.topbar .user-login a i {
-    margin-right: 5px;
 }
 /*======================================
     02. Main Navigation CSS
