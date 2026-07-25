@@ -12,7 +12,7 @@
     <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
 </head>
 <body class="bg-light">
-    <!-- Topbar (Flexbox & Responsive) -->
+    <!-- Thanh thông tin đầu trang -->
     <div class="topbar-area bg-dark text-light py-2 border-bottom border-secondary">
         <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div class="user-greeting d-flex align-items-center gap-2 fs-7">
@@ -41,19 +41,19 @@
         </div>
     </div>
 
-    <!-- Header Navigation (Bootstrap 5 Responsive Navbar) -->
+    <!-- Thanh điều hướng chính -->
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top">
         <div class="container">
             <a href="{{ url_for('trangchu') }}" class="navbar-brand d-flex align-items-center me-3">
                 <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store Logo" onerror="this.src='/static/img/default_shoe.png'" style="max-height: 48px;" />
             </a>
 
-            <!-- Mobile Toggler -->
+            <!-- Nút mở menu di động -->
             <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMainContent" aria-controls="navbarMainContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <!-- Collapsible Content -->
+            <!-- Nội dung menu điều hướng -->
             <div class="collapse navbar-collapse mt-2 mt-lg-0" id="navbarMainContent">
                 <form class="search-bar-flex d-flex align-items-center my-2 my-lg-0 me-lg-auto w-100" style="max-width: 480px;" action="/trangchu" method="post">
                     <div class="input-group w-100">
@@ -75,9 +75,9 @@
         </div>
     </nav>
 
-    <!-- Main Container Flexbox (Sidebar Filter + Product Grid) -->
+    <!-- Khối sản phẩm và bộ lọc -->
     <div class="container my-4 my-md-5">
-        <!-- Breadcrumb & Filter Mobile Button -->
+        <!-- Thanh điều hướng đường dẫn -->
         <div class="d-flex justify-content-between align-items-center mb-3">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb m-0">
@@ -86,14 +86,14 @@
                 </ol>
             </nav>
 
-            <!-- Mobile Filter Toggle Button -->
+            <!-- Nút bộ lọc di động -->
             <button class="btn btn-warning d-lg-none fw-bold fs-7" type="button" data-bs-toggle="collapse" data-bs-target="#mobileFilterCollapse">
                 <i class="fas fa-filter me-1"></i> Bộ lọc sản phẩm
             </button>
         </div>
 
         <div class="row g-4">
-            <!-- Left Sidebar Filter (Flexbox Panel) -->
+            <!-- Khối bộ lọc bên trái -->
             <div class="col-lg-3 collapse d-lg-block" id="mobileFilterCollapse">
                 <div class="filter-panel-flex bg-white p-4 rounded-4 border shadow-sm d-flex flex-column gap-4">
                     <div class="d-flex justify-content-between align-items-center">
@@ -105,7 +105,7 @@
 
                     <hr class="m-0 opacity-25">
 
-                    <!-- Brand Filter -->
+                    <!-- Lọc theo thương hiệu -->
                     <div class="filter-group d-flex flex-column gap-2">
                         <h6 class="fw-bold border-start border-4 border-warning ps-2 m-0 fs-6">THƯƠNG HIỆU</h6>
                         <div class="d-flex flex-column gap-2 mt-2">
@@ -122,7 +122,7 @@
 
                     <hr class="m-0 opacity-25">
 
-                    <!-- Category Filter -->
+                    <!-- Lọc theo danh mục -->
                     <div class="filter-group d-flex flex-column gap-2">
                         <h6 class="fw-bold border-start border-4 border-warning ps-2 m-0 fs-6">DANH MỤC GIÀY</h6>
                         <div class="d-flex flex-column gap-2 mt-2">
@@ -139,7 +139,7 @@
 
                     <hr class="m-0 opacity-25">
 
-                    <!-- Price Filter -->
+                    <!-- Lọc theo khoảng giá -->
                     <div class="filter-group d-flex flex-column gap-2">
                         <h6 class="fw-bold border-start border-4 border-warning ps-2 m-0 fs-6">KHOẢNG GIÁ</h6>
                         <div class="d-flex flex-column gap-2 mt-2">
@@ -164,14 +164,14 @@
                 </div>
             </div>
 
-            <!-- Right Product Grid (Flexbox 2 Columns on Mobile `col-6`) -->
+            <!-- Lưới sản phẩm bên phải -->
             <div class="col-lg-9">
                 <div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-white rounded-4 border shadow-sm">
                     <span class="fw-bold text-dark fs-6"><i class="fas fa-shoe-prints me-2 text-warning"></i>TẤT CẢ SẢN PHẨM GIÀY</span>
                     <span class="text-muted fs-7" id="productCountBadge">Hiển thị {{ products|length }} sản phẩm</span>
                 </div>
 
-                <!-- Empty State Message -->
+                <!-- Khối thông báo khi không có sản phẩm -->
                 <div id="noProductAlert" class="card border-0 rounded-4 shadow-sm p-5 text-center bg-white my-3 d-none">
                     <i class="fas fa-box-open text-muted opacity-50 display-1 mb-3"></i>
                     <h5 class="fw-bold">Không tìm thấy sản phẩm phù hợp!</h5>
@@ -222,7 +222,7 @@
         </div>
     </div>
 
-    <!-- Footer -->
+    <!-- Chân trang -->
     <footer class="bg-dark text-light pt-4 pt-md-5 pb-3 mt-5">
         <div class="container">
             <div class="row g-4 pb-4 border-bottom border-secondary">
@@ -249,7 +249,7 @@
         </div>
     </footer>
 
-    <!-- Bootstrap 5 JS Bundle & jQuery -->
+    <!-- Thư viện JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
     

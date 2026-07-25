@@ -12,7 +12,7 @@
     <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
 </head>
 <body class="bg-light">
-    <!-- Topbar (Flexbox & Responsive) -->
+    <!-- Thanh thông tin đầu trang -->
     <div class="topbar-area bg-dark text-light py-2 border-bottom border-secondary">
         <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div class="user-greeting d-flex align-items-center gap-2 fs-7">
@@ -41,19 +41,19 @@
         </div>
     </div>
 
-    <!-- Header Navigation (Bootstrap 5 Responsive Navbar) -->
+    <!-- Thanh điều hướng chính -->
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top">
         <div class="container">
             <a href="{{ url_for('trangchu') }}" class="navbar-brand d-flex align-items-center me-3">
                 <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store Logo" onerror="this.src='/static/img/default_shoe.png'" style="max-height: 48px;" />
             </a>
 
-            <!-- Mobile Toggler -->
+            <!-- Nút mở menu di động -->
             <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMainContent" aria-controls="navbarMainContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <!-- Collapsible Content -->
+            <!-- Nội dung menu điều hướng -->
             <div class="collapse navbar-collapse mt-2 mt-lg-0" id="navbarMainContent">
                 <form class="search-bar-flex d-flex align-items-center my-2 my-lg-0 me-lg-auto w-100" style="max-width: 480px;" action="/trangchu" method="post">
                     <div class="input-group w-100">
@@ -75,7 +75,7 @@
         </div>
     </nav>
 
-    <!-- Main Content Product Detail Flexbox -->
+    <!-- Khối nội dung chi tiết sản phẩm -->
     <div class="container my-5">
         <nav aria-label="breadcrumb" class="mb-4">
             <ol class="breadcrumb">
@@ -86,7 +86,7 @@
         </nav>
 
         <div class="row g-5 align-items-start">
-            <!-- Product Image -->
+            <!-- Khối hình ảnh sản phẩm -->
             <div class="col-lg-6 text-center">
                 <div class="bg-white p-4 p-md-5 rounded-4 shadow-sm border">
                     <img src="{{ url_for('static', filename='img/' + (sanpham['AnhSP'] or 'nike_af1_white.png')) }}" 
@@ -96,7 +96,7 @@
                 </div>
             </div>
 
-            <!-- Product Details & Size Selection -->
+            <!-- Thông tin chi tiết sản phẩm và chọn size -->
             <div class="col-lg-6 d-flex flex-column gap-3">
                 <div>
                     <div class="d-flex align-items-center gap-2 mb-2">
@@ -113,7 +113,7 @@
 
                 <hr class="my-1 opacity-25">
 
-                <!-- Size Selection Flexbox -->
+                <!-- Khối chọn size giày -->
                 <div class="d-flex flex-column gap-2">
                     <label class="fw-bold text-dark fs-6">KÍCH THƯỚC GIÀY (SIZE CHUẨN):</label>
                     <div class="d-flex flex-wrap gap-2" id="sizeButtonGroup">
@@ -130,7 +130,7 @@
 
                 <hr class="my-1 opacity-25">
 
-                <!-- Action Button -->
+                <!-- Khối nút thêm giỏ hàng -->
                 <div class="d-flex flex-column gap-2 mt-2">
                     <button type="button" class="btn btn-warning btn-lg fw-extrabold rounded-pill py-3 text-dark shadow transition-all add-to-cart-detail-btn"
                             data-masp="{{ sanpham['MaSP'] }}"
@@ -142,7 +142,7 @@
                     <p class="text-muted fs-7 text-center m-0"><i class="fas fa-truck text-warning me-1"></i>Giao hàng nhanh toàn quốc - Đổi trả trong 7 ngày</p>
                 </div>
 
-                <!-- Product Description Card -->
+                <!-- Thẻ mô tả sản phẩm -->
                 <div class="card border-0 rounded-4 shadow-sm p-4 bg-white mt-3">
                     <h5 class="fw-bold border-bottom pb-2 mb-3">Mô tả sản phẩm</h5>
                     <p class="text-secondary lh-lg m-0 fs-7">
@@ -152,7 +152,7 @@
             </div>
         </div>
 
-        <!-- Related Products Section -->
+        <!-- Khối sản phẩm tương tự -->
         {% if related_products %}
         <div class="mt-5 pt-4 border-top">
             <h4 class="fw-bold border-start border-4 border-warning ps-3 mb-4">SẢN PHẨM TƯƠNG TỰ</h4>
@@ -177,14 +177,14 @@
         {% endif %}
     </div>
 
-    <!-- Footer -->
+    <!-- Chân trang -->
     <footer class="bg-dark text-light py-4 mt-5">
         <div class="container text-center text-secondary fs-7">
             &copy; 2026 Bản quyền thuộc về SHOE STORE
         </div>
     </footer>
 
-    <!-- Bootstrap 5 JS Bundle & jQuery -->
+    <!-- Thư viện JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 

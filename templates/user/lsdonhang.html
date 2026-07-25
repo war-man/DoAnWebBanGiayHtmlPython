@@ -9,13 +9,13 @@
     <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='img/logo_giay.png') }}" />
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- FontAwesome Icons -->
+    <!-- Các biểu tượng FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
     <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
 </head>
 
 <body class="bg-light">
-    <!-- Topbar (Flexbox & Responsive) -->
+    <!-- Thanh thông tin đầu trang -->
     <div class="topbar-area bg-dark text-light py-2 border-bottom border-secondary">
         <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div class="user-greeting d-flex align-items-center gap-2 fs-7">
@@ -44,19 +44,19 @@
         </div>
     </div>
 
-    <!-- Header Navigation -->
+    <!-- Thanh điều hướng chính -->
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top">
         <div class="container">
             <a href="{{ url_for('trangchu') }}" class="navbar-brand d-flex align-items-center me-3">
                 <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store Logo" onerror="this.src='/static/img/default_shoe.png'" style="max-height: 48px;" />
             </a>
 
-            <!-- Mobile Toggler -->
+            <!-- Nút mở menu di động -->
             <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMainContent" aria-controls="navbarMainContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <!-- Collapsible Content -->
+            <!-- Nội dung menu điều hướng -->
             <div class="collapse navbar-collapse mt-2 mt-lg-0" id="navbarMainContent">
                 <form class="search-bar-flex d-flex align-items-center my-2 my-lg-0 me-lg-auto w-100" style="max-width: 480px;" action="/trangchu" method="post">
                     <div class="input-group w-100">
@@ -78,7 +78,7 @@
         </div>
     </nav>
 
-    <!-- Main Content (Order History Table) -->
+    <!-- Bảng lịch sử đơn hàng -->
     <div class="container my-5" style="min-height: 500px;">
         <h2 class="fw-extrabold border-start border-4 border-warning ps-3 mb-4">LỊCH SỬ ĐƠN HÀNG CỦA BẠN</h2>
 
@@ -139,7 +139,7 @@
         {% endif %}
     </div>
 
-    <!-- Order Detail Modal (Bootstrap 5 Modal) -->
+    <!-- Modal chi tiết đơn hàng -->
     <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content rounded-4 border-0 shadow">

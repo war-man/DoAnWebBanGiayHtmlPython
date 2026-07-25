@@ -12,7 +12,7 @@
     <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
 </head>
 <body class="bg-light">
-    <!-- Topbar (Flexbox & Responsive) -->
+    <!-- Thanh thông tin đầu trang -->
     <div class="topbar-area bg-dark text-light py-2 border-bottom border-secondary">
         <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div class="user-greeting d-flex align-items-center gap-2 fs-7">
@@ -41,19 +41,19 @@
         </div>
     </div>
 
-    <!-- Header Navigation -->
+    <!-- Thanh điều hướng chính -->
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top">
         <div class="container">
             <a href="{{ url_for('trangchu') }}" class="navbar-brand d-flex align-items-center me-3">
                 <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store Logo" onerror="this.src='/static/img/default_shoe.png'" style="max-height: 48px;" />
             </a>
 
-            <!-- Mobile Toggler -->
+            <!-- Nút mở menu di động -->
             <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMainContent" aria-controls="navbarMainContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <!-- Collapsible Content -->
+            <!-- Nội dung menu điều hướng -->
             <div class="collapse navbar-collapse mt-2 mt-lg-0" id="navbarMainContent">
                 <form class="search-bar-flex d-flex align-items-center my-2 my-lg-0 me-lg-auto w-100" style="max-width: 480px;" action="/trangchu" method="post">
                     <div class="input-group w-100">
@@ -75,7 +75,7 @@
         </div>
     </nav>
 
-    <!-- Page Title Banner -->
+    <!-- Khối tiêu đề trang -->
     <div class="bg-dark text-white py-4 mb-4">
         <div class="container text-center">
             <h2 class="fw-extrabold text-warning m-0"><i class="fas fa-headset me-2"></i>THÔNG TIN LIÊN HỆ & HỖ TRỢ</h2>
@@ -83,10 +83,10 @@
         </div>
     </div>
 
-    <!-- Main Contact Section (Flexbox Row Layout) -->
+    <!-- Khối nội dung liên hệ -->
     <div class="container my-5" style="min-height: 500px;">
         <div class="row g-4">
-            <!-- Left Info Card -->
+            <!-- Thẻ thông tin địa chỉ -->
             <div class="col-lg-5">
                 <div class="card border-0 rounded-4 shadow-sm p-4 bg-white d-flex flex-column gap-3 h-100">
                     <h4 class="fw-bold border-bottom pb-2 text-dark m-0"><i class="fas fa-store text-warning me-2"></i>CỬA HÀNG SHOE STORE</h4>
