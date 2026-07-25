@@ -559,7 +559,7 @@ def order_detail(id=None, order_id=None):
     finally:
         cursor.close()
 
-    return render_template('admin/order_detail.html', order=order, order_details=order_details)
+    return render_template('admin/order_detail.html', order=order, order_details=order_details, order_detail=order_details)
 
 # Route cho trang xóa đơn hàng
 @app.route('/delete_donhang/<int:id>', methods=['GET', 'POST'])
