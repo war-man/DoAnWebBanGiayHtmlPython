@@ -529,10 +529,11 @@ def edit_status(id):
 
 # Route cho trang xem chi tiết đơn hàng
 @app.route('/order_detail/<int:id>', endpoint='order_detail')
+@app.route('/order_detail/<int:order_id>', endpoint='order_detail_by_order_id')
 @app.route('/order_detail', endpoint='order_detail_query')
-def order_detail(id=None):
+def order_detail(id=None, order_id=None):
     if id is None:
-        id = request.args.get('order_id') or request.args.get('id')
+        id = order_id or request.args.get('order_id') or request.args.get('id') or request.args.get('ma_dh')
     cursor = mysql.connection.cursor()
     try:
         query_order = """

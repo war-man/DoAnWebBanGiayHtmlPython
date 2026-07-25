@@ -125,7 +125,7 @@
                                 {% endif %}
                             </td>
                             <td class="text-center">
-                                <a href="{{ url_for('order_detail', order_id=item.MaDH) }}" class="btn btn-sm btn-outline-primary me-1 fw-bold">
+                                <a href="{{ url_for('order_detail', id=item.MaDH) }}" class="btn btn-sm btn-outline-primary me-1 fw-bold">
                                     <i class="fas fa-eye me-1"></i> Chi tiết
                                 </a>
                                 <a href="{{ url_for('update_trangthai', id=item.MaDH) }}" class="btn btn-sm btn-outline-warning text-dark fw-bold">
