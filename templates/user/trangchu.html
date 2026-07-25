@@ -102,7 +102,7 @@
                 <a href="{{ url_for('sanphamus') }}" class="btn btn-warning btn-md btn-md-lg rounded-pill px-4 fw-bold shadow mt-2"><i class="fas fa-shoe-prints me-2"></i>MUA NGAY</a>
             </div>
             <div class="hero-img-box d-none d-md-flex align-items-center justify-content-center col-md-4">
-                <img src="{{ url_for('static', filename='img/default_shoe.png') }}" alt="Giày Nổi Bật" class="img-fluid floating-img" style="max-height: 220px; filter: drop-shadow(0 15px 25px rgba(255, 193, 7, 0.3));" />
+                <img src="{{ url_for('static', filename='img/banner_hero_shoe.png') }}" alt="Giày Nổi Bật" onerror="this.src='/static/img/default_shoe.png'" class="img-fluid floating-img" style="max-height: 220px; filter: drop-shadow(0 15px 25px rgba(255, 193, 7, 0.3));" />
             </div>
         </div>
     </div>
@@ -113,7 +113,7 @@
         <div class="d-flex flex-wrap gap-2 gap-md-3 justify-content-center justify-content-md-start">
             {% for item in danh_muc %}
             <a href="{{ url_for('trangchu', danhmuc_id=item.MaLoai) }}" class="cat-card-flex text-decoration-none d-flex flex-column align-items-center p-2 p-md-3 rounded-4 bg-light border shadow-sm transition-all" style="width: 110px; min-width: 100px;">
-                <img src="{{ url_for('static', filename='img/' + (item.AnhLoai or 'default_shoe.png')) }}" alt="{{ item.TenLoai }}" onerror="this.src='/static/img/default_shoe.png'" class="img-fluid rounded-circle mb-2" style="width: 55px; height: 55px; object-fit: cover;">
+                <img src="{{ url_for('static', filename='img/' + (item.AnhLoai or 'cat_thethao.png')) }}" alt="{{ item.TenLoai }}" onerror="this.src='/static/img/default_shoe.png'" class="img-fluid rounded-circle mb-2" style="width: 55px; height: 55px; object-fit: cover;">
                 <span class="fw-bold text-dark text-center fs-7 text-truncate w-100">{{ item.TenLoai }}</span>
             </a>
             {% endfor %}
@@ -144,7 +144,7 @@
             <div class="col d-flex">
                 <div class="card product-card-flex w-100 border-0 rounded-4 shadow-sm d-flex flex-column justify-content-between p-2 p-md-3 position-relative transition-all">
                     <a href="{{ url_for('chitiet_sanpham', masp=item.MaSP) }}" class="text-center d-block mb-2 overflow-hidden rounded-3 bg-light p-2 p-md-3">
-                        <img src="{{ url_for('static', filename='img/' + (item.AnhSP or 'default_shoe.png')) }}" alt="{{ item.TenSP }}" onerror="this.src='/static/img/default_shoe.png'" class="img-fluid product-img" style="max-height: 140px; object-fit: contain;">
+                        <img src="{{ url_for('static', filename='img/' + (item.AnhSP or 'nike_af1_white.png')) }}" alt="{{ item.TenSP }}" onerror="this.src='/static/img/default_shoe.png'" class="img-fluid product-img" style="max-height: 140px; object-fit: contain;">
                     </a>
                     
                     <div class="d-flex flex-column flex-grow-1">
@@ -169,7 +169,7 @@
                             data-masp="{{ item.MaSP }}" 
                             data-tensp="{{ item.TenSP }}" 
                             data-gia="{{ item.Gia|int }}" 
-                            data-anhsp="{{ item.AnhSP or 'default_shoe.png' }}">
+                            data-anhsp="{{ item.AnhSP or 'nike_af1_white.png' }}">
                         <i class="fas fa-cart-plus me-1"></i> <span class="d-none d-sm-inline">THÊM GIỎ HÀNG</span><span class="d-sm-none">THÊM</span>
                     </button>
                 </div>
@@ -184,7 +184,7 @@
         <div class="row g-3 g-md-4">
             <div class="col-12 col-md-4 d-flex">
                 <div class="card border-0 rounded-4 shadow-sm w-100 overflow-hidden d-flex flex-column">
-                    <img src="{{ url_for('static', filename='img/default_shoe.png') }}" class="card-img-top" style="height: 160px; object-fit: cover;" alt="Tin 1">
+                    <img src="{{ url_for('static', filename='img/news_top5_sneakers.png') }}" onerror="this.src='/static/img/default_shoe.png'" class="card-img-top" style="height: 160px; object-fit: cover;" alt="Tin 1">
                     <div class="card-body d-flex flex-column justify-content-between p-3 p-md-4">
                         <div>
                             <h6 class="fw-bold">TOP 5 MẪU SNEAKER ĐÁNG MUA NHẤT 2026</h6>
@@ -196,7 +196,7 @@
             </div>
             <div class="col-12 col-md-4 d-flex">
                 <div class="card border-0 rounded-4 shadow-sm w-100 overflow-hidden d-flex flex-column">
-                    <img src="{{ url_for('static', filename='img/default_shoe.png') }}" class="card-img-top" style="height: 160px; object-fit: cover;" alt="Tin 2">
+                    <img src="{{ url_for('static', filename='img/news_size_guide.png') }}" onerror="this.src='/static/img/default_shoe.png'" class="card-img-top" style="height: 160px; object-fit: cover;" alt="Tin 2">
                     <div class="card-body d-flex flex-column justify-content-between p-3 p-md-4">
                         <div>
                             <h6 class="fw-bold">BÍ QUYẾT CHỌN SIZE GIÀY CHUẨN KHI MUA ONLINE</h6>
@@ -208,7 +208,7 @@
             </div>
             <div class="col-12 col-md-4 d-flex">
                 <div class="card border-0 rounded-4 shadow-sm w-100 overflow-hidden d-flex flex-column">
-                    <img src="{{ url_for('static', filename='img/default_shoe.png') }}" class="card-img-top" style="height: 160px; object-fit: cover;" alt="Tin 3">
+                    <img src="{{ url_for('static', filename='img/news_shoe_care.png') }}" onerror="this.src='/static/img/default_shoe.png'" class="card-img-top" style="height: 160px; object-fit: cover;" alt="Tin 3">
                     <div class="card-body d-flex flex-column justify-content-between p-3 p-md-4">
                         <div>
                             <h6 class="fw-bold">HƯỚNG DẪN BẢO QUẢN GIÀY LUÔN NHƯ MỚI</h6>
