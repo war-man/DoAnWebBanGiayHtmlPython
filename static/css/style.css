@@ -11,10 +11,11 @@ body {
     font-family: "Manrope", sans-serif;
     font-weight: 500;
     font-style: normal;
-    color: #888;
+    color: #333;
     overflow-x: hidden;
     font-size: 14px;
-    padding-top: 100px; /* Khoảng cách để nội dung không bị che khuất bởi header */
+    padding-top: 0;
+    margin: 0;
 }
 
 /* Cập nhật thuộc tính header để đứng im */
