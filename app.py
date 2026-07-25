@@ -1118,56 +1118,61 @@ def lsdonhang():
     if not user_email:
         flash("User email not found in session.", "danger")
         return redirect(url_for('dangnhap'))  # Redirect to login if email is missing
-    
     # Create a cursor object to execute queries
     cursor = mysql.connection.cursor()
     
-    # Modify the query to get orders only for the logged-in user's email
-    query = """
-        SELECT MaDH, HoTen, DiaChi, DATE(NgayDatHang) AS NgayDatHang, PhuongThucThanhToan, TrangThai
-        FROM DonHang
-        WHERE Email = %s  # Filter by email
-        ORDER BY NgayDatHang DESC
-    """
-    cursor.execute(query, (user_email,))
-    don_hang_list = cursor.fetchall()  # Fetch all orders for the logged-in user
-    
-    # Close the cursor
+    # Neu la admin hien thi tat ca don hang, neu la user hien thi theo Email
+    if session.get('role') == 'admin':
+        query = """
+            SELECT MaDH, HoTen, DiaChi, DATE(NgayDatHang) AS NgayDatHang, PhuongThucThanhToan, TrangThai
+            FROM DonHang
+            ORDER BY NgayDatHang DESC
+        """
+        cursor.execute(query)
+    else:
+        query = """
+            SELECT MaDH, HoTen, DiaChi, DATE(NgayDatHang) AS NgayDatHang, PhuongThucThanhToan, TrangThai
+            FROM DonHang
+            WHERE Email = %s
+            ORDER BY NgayDatHang DESC
+        """
+        cursor.execute(query, (user_email,))
+
+    don_hang_list = cursor.fetchall()
     cursor.close()
     
-    # Render the template with the user's orders
     return render_template('user/lsdonhang.html', don_hang_list=don_hang_list)
 
-#Route xem lại chi tiết đơn hàng đã đặt
+# Route xem lại chi tiết đơn hàng đã đặt (Hỗ trợ cả Ajax /get_order_details và GET /order-info/<id>)
+@app.route('/get_order_details', methods=['GET'])
 @app.route('/order-info/<int:ma_dh>', methods=['GET'])
-def order_info(ma_dh):
-    # Kết nối với cơ sở dữ liệu
+def order_info(ma_dh=None):
+    if ma_dh is None:
+        ma_dh = request.args.get('order_id') or request.args.get('ma_dh')
+
     cur = mysql.connection.cursor()
 
-    # Lấy thông tin từ bảng `DonHang` dựa trên mã đơn hàng
     cur.execute("SELECT * FROM DonHang WHERE MaDH = %s", [ma_dh])
     order = cur.fetchone()
 
-    # Lấy thông tin chi tiết từ bảng `ChiTietDonHang` và thông tin sản phẩm, bao gồm cả ảnh sản phẩm
     cur.execute("""
         SELECT 
             SanPham.TenSP AS TenSP,
             ChiTietDonHang.SoLuong AS SoLuong,
             ChiTietDonHang.DonGia AS DonGia,
-            ChiTietDonHang.SoLuong * ChiTietDonHang.DonGia AS ThanhTien,
-            SanPham.AnhSP AS AnhSP  -- Thêm cột ảnh sản phẩm
+            ChiTietDonHang.Size AS Size,
+            (ChiTietDonHang.SoLuong * ChiTietDonHang.DonGia) AS ThanhTien,
+            SanPham.AnhSP AS AnhSP
         FROM ChiTietDonHang
         JOIN SanPham ON SanPham.MaSP = ChiTietDonHang.MaSP
         WHERE ChiTietDonHang.MaDH = %s
     """, [ma_dh])
     order_details = cur.fetchall()
 
-    # Đóng kết nối cursor
     cur.close()
 
-    # Truyền dữ liệu và render template HTML
     return render_template(
-        'user/order_modal_content.html',  # Tên file HTML
+        'user/order_modal_content.html',
         order=order,
         order_details=order_details
     )
