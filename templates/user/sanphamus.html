@@ -16,7 +16,7 @@
     <div class="topbar-area bg-dark text-light py-2 border-bottom border-secondary">
         <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div class="user-greeting d-flex align-items-center gap-2 fs-7">
-                <i class="fas fa-store text-warning"></i>
+                <i class="fas fa-store text-primary"></i>
                 <span class="fw-semibold">Chào mừng bạn đến với Shoe Store!</span>
             </div>
             
@@ -29,13 +29,13 @@
                         </a>
                     </li>
                     {% endif %}
-                    <li class="d-flex align-items-center gap-1 text-warning fw-bold">
+                    <li class="d-flex align-items-center gap-1 text-primary fw-bold">
                         <i class="fas fa-user-circle"></i> {{ session['username'] }}
                     </li>
                     <li><a href="/dangxuat" class="btn btn-sm btn-outline-light"><i class="fas fa-sign-out-alt me-1"></i> Đăng xuất</a></li>
                 {% else %}
                     <li><a href="{{ url_for('dangnhap') }}" class="btn btn-sm btn-outline-warning"><i class="fas fa-sign-in-alt me-1"></i> Đăng nhập</a></li>
-                    <li><a href="{{ url_for('dangky') }}" class="btn btn-sm btn-warning text-dark fw-bold"><i class="fas fa-user-plus me-1"></i> Đăng ký</a></li>
+                    <li><a href="{{ url_for('dangky') }}" class="btn btn-sm btn-primary text-white fw-bold"><i class="fas fa-user-plus me-1"></i> Đăng ký</a></li>
                 {% endif %}
             </ul>
         </div>
@@ -58,7 +58,7 @@
                 <form class="search-bar-flex d-flex align-items-center my-2 my-lg-0 me-lg-auto w-100" style="max-width: 480px;" action="/trangchu" method="post">
                     <div class="input-group w-100">
                         <input type="text" name="search" class="form-control border-end-0 rounded-start-pill ps-3" placeholder="Tìm kiếm..." />
-                        <button type="submit" class="btn btn-warning rounded-end-pill px-3"><i class="fas fa-search"></i></button>
+                        <button type="submit" class="btn btn-primary rounded-end-pill px-3"><i class="fas fa-search"></i></button>
                     </div>
                 </form>
                 
@@ -87,7 +87,7 @@
             </nav>
 
             <!-- Nút bộ lọc di động -->
-            <button class="btn btn-warning d-lg-none fw-bold fs-7" type="button" data-bs-toggle="collapse" data-bs-target="#mobileFilterCollapse">
+            <button class="btn btn-primary d-lg-none fw-bold fs-7" type="button" data-bs-toggle="collapse" data-bs-target="#mobileFilterCollapse">
                 <i class="fas fa-filter me-1"></i> Bộ lọc sản phẩm
             </button>
         </div>
@@ -97,7 +97,7 @@
             <div class="col-lg-3 collapse d-lg-block" id="mobileFilterCollapse">
                 <div class="filter-panel-flex bg-white p-4 rounded-4 border shadow-sm d-flex flex-column gap-4">
                     <div class="d-flex justify-content-between align-items-center">
-                        <h5 class="fw-bold m-0"><i class="fas fa-sliders-h text-warning me-2"></i>BỘ LỌC GIÀY</h5>
+                        <h5 class="fw-bold m-0"><i class="fas fa-sliders-h text-primary me-2"></i>BỘ LỌC GIÀY</h5>
                         <button type="button" id="resetFilterBtn" class="btn btn-sm btn-link text-danger p-0 text-decoration-none fw-bold fs-7">
                             <i class="fas fa-redo-alt me-1"></i>Đặt lại
                         </button>
@@ -107,7 +107,7 @@
 
                     <!-- Lọc theo thương hiệu -->
                     <div class="filter-group d-flex flex-column gap-2">
-                        <h6 class="fw-bold border-start border-4 border-warning ps-2 m-0 fs-6">THƯƠNG HIỆU</h6>
+                        <h6 class="fw-bold border-start border-4 border-primary ps-2 m-0 fs-6">THƯƠNG HIỆU</h6>
                         <div class="d-flex flex-column gap-2 mt-2">
                             {% for brand in brands %}
                             <div class="form-check">
@@ -124,7 +124,7 @@
 
                     <!-- Lọc theo danh mục -->
                     <div class="filter-group d-flex flex-column gap-2">
-                        <h6 class="fw-bold border-start border-4 border-warning ps-2 m-0 fs-6">DANH MỤC GIÀY</h6>
+                        <h6 class="fw-bold border-start border-4 border-primary ps-2 m-0 fs-6">DANH MỤC GIÀY</h6>
                         <div class="d-flex flex-column gap-2 mt-2">
                             {% for category in categories %}
                             <div class="form-check">
@@ -141,7 +141,7 @@
 
                     <!-- Lọc theo khoảng giá -->
                     <div class="filter-group d-flex flex-column gap-2">
-                        <h6 class="fw-bold border-start border-4 border-warning ps-2 m-0 fs-6">KHOẢNG GIÁ</h6>
+                        <h6 class="fw-bold border-start border-4 border-primary ps-2 m-0 fs-6">KHOẢNG GIÁ</h6>
                         <div class="d-flex flex-column gap-2 mt-2">
                             <div class="form-check">
                                 <input class="form-check-input filter-radio" type="radio" name="priceRange" value="all" id="price-all" checked>
@@ -167,7 +167,7 @@
             <!-- Lưới sản phẩm bên phải -->
             <div class="col-lg-9">
                 <div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-white rounded-4 border shadow-sm">
-                    <span class="fw-bold text-dark fs-6"><i class="fas fa-shoe-prints me-2 text-warning"></i>TẤT CẢ SẢN PHẨM GIÀY</span>
+                    <span class="fw-bold text-dark fs-6"><i class="fas fa-shoe-prints me-2 text-primary"></i>TẤT CẢ SẢN PHẨM GIÀY</span>
                     <span class="text-muted fs-7" id="productCountBadge">Hiển thị {{ products|length }} sản phẩm</span>
                 </div>
 
@@ -214,7 +214,7 @@
                                             title="Thêm vào giỏ hàng">
                                         <i class="fas fa-cart-plus me-1"></i> <span class="d-none d-xl-inline">Thêm giỏ</span><span class="d-xl-none">Giỏ</span>
                                     </button>
-                                    <button type="button" class="btn btn-warning flex-fill fw-bold rounded-3 fs-7 py-2 buy-now-btn text-dark shadow-sm px-1" 
+                                    <button type="button" class="btn btn-primary flex-fill fw-bold rounded-3 fs-7 py-2 buy-now-btn text-dark shadow-sm px-1" 
                                             data-masp="{{ item.MaSP }}" 
                                             data-tensp="{{ item.TenSP }}" 
                                             data-gia="{{ item.Gia|int }}" 
@@ -237,11 +237,11 @@
         <div class="container">
             <div class="row g-4 pb-4 border-bottom border-secondary">
                 <div class="col-12 col-md-6 d-flex flex-column gap-2">
-                    <h4 class="fw-bold text-warning fs-5">SHOE STORE</h4>
+                    <h4 class="fw-bold text-primary fs-5">SHOE STORE</h4>
                     <p class="text-secondary fs-7 mb-2">Chuyên cung cấp các mẫu giày thể thao, sneaker chính hãng chất lượng cao tại Việt Nam.</p>
                     {% if session.get('role') == 'admin' %}
                     <div>
-                        <a href="{{ url_for('thongke') }}" class="btn btn-sm btn-outline-warning text-warning fw-bold">
+                        <a href="{{ url_for('thongke') }}" class="btn btn-sm btn-outline-warning text-primary fw-bold">
                             <i class="fas fa-user-shield me-1"></i> Trang Quản Trị Admin
                         </a>
                     </div>
@@ -249,8 +249,8 @@
                 </div>
                 <div class="col-12 col-md-6 d-flex flex-column gap-2">
                     <h5 class="fw-bold fs-6">HỖ TRỢ KHÁCH HÀNG</h5>
-                    <p class="text-secondary fs-7 mb-1"><i class="fas fa-phone text-warning me-2"></i>Hotline: 190006750</p>
-                    <p class="text-secondary fs-7"><i class="fas fa-envelope text-warning me-2"></i>Email: support@shoestore.vn</p>
+                    <p class="text-secondary fs-7 mb-1"><i class="fas fa-phone text-primary me-2"></i>Hotline: 190006750</p>
+                    <p class="text-secondary fs-7"><i class="fas fa-envelope text-primary me-2"></i>Email: support@shoestore.vn</p>
                 </div>
             </div>
             <div class="text-center pt-3 text-secondary fs-7">

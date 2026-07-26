@@ -16,7 +16,7 @@
     <div class="topbar-area bg-dark text-light py-2 border-bottom border-secondary">
         <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div class="user-greeting d-flex align-items-center gap-2 fs-7">
-                <i class="fas fa-store text-warning"></i>
+                <i class="fas fa-store text-primary"></i>
                 <span class="fw-semibold">Chào mừng bạn đến với Shoe Store!</span>
             </div>
             
@@ -29,13 +29,13 @@
                         </a>
                     </li>
                     {% endif %}
-                    <li class="d-flex align-items-center gap-1 text-warning fw-bold">
+                    <li class="d-flex align-items-center gap-1 text-primary fw-bold">
                         <i class="fas fa-user-circle"></i> {{ session['username'] }}
                     </li>
                     <li><a href="/dangxuat" class="btn btn-sm btn-outline-light"><i class="fas fa-sign-out-alt me-1"></i> Đăng xuất</a></li>
                 {% else %}
                     <li><a href="{{ url_for('dangnhap') }}" class="btn btn-sm btn-outline-warning"><i class="fas fa-sign-in-alt me-1"></i> Đăng nhập</a></li>
-                    <li><a href="{{ url_for('dangky') }}" class="btn btn-sm btn-warning text-dark fw-bold"><i class="fas fa-user-plus me-1"></i> Đăng ký</a></li>
+                    <li><a href="{{ url_for('dangky') }}" class="btn btn-sm btn-primary text-white fw-bold"><i class="fas fa-user-plus me-1"></i> Đăng ký</a></li>
                 {% endif %}
             </ul>
         </div>
@@ -58,7 +58,7 @@
                 <form class="search-bar-flex d-flex align-items-center my-2 my-lg-0 me-lg-auto w-100" style="max-width: 480px;" action="/trangchu" method="post">
                     <div class="input-group w-100">
                         <input type="text" name="search" class="form-control border-end-0 rounded-start-pill ps-3" placeholder="Tìm kiếm..." />
-                        <button type="submit" class="btn btn-warning rounded-end-pill px-3"><i class="fas fa-search"></i></button>
+                        <button type="submit" class="btn btn-primary rounded-end-pill px-3"><i class="fas fa-search"></i></button>
                     </div>
                 </form>
                 
@@ -77,13 +77,13 @@
 
     <!-- Khối nội dung thanh toán -->
     <div class="container my-5">
-        <h2 class="fw-extrabold border-start border-4 border-warning ps-3 mb-4">XÁC NHẬN THANH TOÁN ĐƠN HÀNG</h2>
+        <h2 class="fw-extrabold border-start border-4 border-primary ps-3 mb-4">XÁC NHẬN THANH TOÁN ĐƠN HÀNG</h2>
         
         <div class="row g-4">
             <!-- Form thông tin giao hàng -->
             <div class="col-lg-7">
                 <div class="card border-0 rounded-4 shadow-sm p-4 bg-white d-flex flex-column gap-3">
-                    <h4 class="fw-bold border-bottom pb-2 m-0 text-dark"><i class="fas fa-user-check text-warning me-2"></i>Thông tin người nhận</h4>
+                    <h4 class="fw-bold border-bottom pb-2 m-0 text-dark"><i class="fas fa-user-check text-primary me-2"></i>Thông tin người nhận</h4>
                     
                     <form id="checkoutForm" class="d-flex flex-column gap-3">
                         <div>
@@ -117,7 +117,7 @@
                             <input type="text" readonly class="form-control rounded-3 bg-light fw-bold text-success py-2" value="Thanh toán khi nhận hàng (COD)">
                         </div>
 
-                        <button type="submit" class="btn btn-warning btn-lg fw-bold rounded-pill py-3 text-dark shadow mt-3">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold rounded-pill py-3 text-dark shadow mt-3">
                             <i class="fas fa-check-circle me-2"></i>HOÀN TẤT ĐẶT HÀNG
                         </button>
                     </form>
@@ -127,7 +127,7 @@
             <!-- Khối tóm tắt đơn hàng -->
             <div class="col-lg-5">
                 <div class="card border-0 rounded-4 shadow-sm p-4 bg-white d-flex flex-column gap-3">
-                    <h4 class="fw-bold border-bottom pb-2 m-0 text-dark"><i class="fas fa-shopping-bag text-warning me-2"></i>Đơn hàng của bạn</h4>
+                    <h4 class="fw-bold border-bottom pb-2 m-0 text-dark"><i class="fas fa-shopping-bag text-primary me-2"></i>Đơn hàng của bạn</h4>
                     
                     <div class="d-flex flex-column gap-3 overflow-auto" style="max-height: 380px;">
                         {% for item in cart %}
@@ -137,7 +137,7 @@
                             <div class="d-flex flex-column flex-grow-1">
                                 <span class="fw-bold text-dark fs-7 text-truncate" style="max-width: 180px;">{{ item.tensp }}</span>
                                 <div class="d-flex align-items-center gap-2 mt-1">
-                                    <span class="badge bg-warning text-dark fw-bold">Size: {{ item.size or '40' }}</span>
+                                    <span class="badge bg-primary text-dark fw-bold">Size: {{ item.size or '40' }}</span>
                                     <span class="text-muted fs-7">SL: {{ item.soluong }}</span>
                                 </div>
                             </div>

@@ -19,7 +19,7 @@
     <div class="topbar-area bg-dark text-light py-2 border-bottom border-secondary">
         <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div class="user-greeting d-flex align-items-center gap-2 fs-7">
-                <i class="fas fa-store text-warning"></i>
+                <i class="fas fa-store text-primary"></i>
                 <span class="fw-semibold">Chào mừng bạn đến với Shoe Store!</span>
             </div>
             
@@ -32,13 +32,13 @@
                         </a>
                     </li>
                     {% endif %}
-                    <li class="d-flex align-items-center gap-1 text-warning fw-bold">
+                    <li class="d-flex align-items-center gap-1 text-primary fw-bold">
                         <i class="fas fa-user-circle"></i> {{ session['username'] }}
                     </li>
                     <li><a href="/dangxuat" class="btn btn-sm btn-outline-light"><i class="fas fa-sign-out-alt me-1"></i> Đăng xuất</a></li>
                 {% else %}
                     <li><a href="{{ url_for('dangnhap') }}" class="btn btn-sm btn-outline-warning"><i class="fas fa-sign-in-alt me-1"></i> Đăng nhập</a></li>
-                    <li><a href="{{ url_for('dangky') }}" class="btn btn-sm btn-warning text-dark fw-bold"><i class="fas fa-user-plus me-1"></i> Đăng ký</a></li>
+                    <li><a href="{{ url_for('dangky') }}" class="btn btn-sm btn-primary text-white fw-bold"><i class="fas fa-user-plus me-1"></i> Đăng ký</a></li>
                 {% endif %}
             </ul>
         </div>
@@ -61,7 +61,7 @@
                 <form class="search-bar-flex d-flex align-items-center my-2 my-lg-0 me-lg-auto w-100" style="max-width: 480px;" action="/trangchu" method="post">
                     <div class="input-group w-100">
                         <input type="text" name="search" class="form-control border-end-0 rounded-start-pill ps-3" placeholder="Tìm kiếm..." />
-                        <button type="submit" class="btn btn-warning rounded-end-pill px-3"><i class="fas fa-search"></i></button>
+                        <button type="submit" class="btn btn-primary rounded-end-pill px-3"><i class="fas fa-search"></i></button>
                     </div>
                 </form>
                 
@@ -80,7 +80,7 @@
 
     <!-- Bảng lịch sử đơn hàng -->
     <div class="container my-5" style="min-height: 500px;">
-        <h2 class="fw-extrabold border-start border-4 border-warning ps-3 mb-4">LỊCH SỬ ĐƠN HÀNG CỦA BẠN</h2>
+        <h2 class="fw-extrabold border-start border-4 border-primary ps-3 mb-4">LỊCH SỬ ĐƠN HÀNG CỦA BẠN</h2>
 
         {% if don_hang_list %}
         <div class="card border-0 rounded-4 shadow-sm p-3 bg-white">
@@ -111,7 +111,7 @@
                                 {% elif dh.TrangThai == 'DangGiao' or dh.TrangThai == 'Đang giao hàng' %}
                                     <span class="badge bg-primary px-3 py-2">Đang Giao</span>
                                 {% elif dh.TrangThai == 'DangXuLy' or dh.TrangThai == 'Chờ xử lý' %}
-                                    <span class="badge bg-warning text-dark px-3 py-2">Đang Xử Lý</span>
+                                    <span class="badge bg-primary text-dark px-3 py-2">Đang Xử Lý</span>
                                 {% elif dh.TrangThai == 'DaHuy' %}
                                     <span class="badge bg-danger px-3 py-2">Đã Hủy</span>
                                 {% else %}
@@ -134,7 +134,7 @@
             <i class="fas fa-box-open text-secondary opacity-50 display-1"></i>
             <h3 class="fw-bold">Bạn chưa có đơn hàng nào!</h3>
             <p class="text-muted">Hãy đặt hàng ngay hôm nay để nhận nhiều ưu đãi hấp dẫn từ Shoe Store.</p>
-            <a href="{{ url_for('sanphamus') }}" class="btn btn-warning btn-lg rounded-pill fw-bold px-4 text-dark shadow">KHÁM PHÁ GIÀY MỚI</a>
+            <a href="{{ url_for('sanphamus') }}" class="btn btn-primary btn-lg rounded-pill fw-bold px-4 text-dark shadow">KHÁM PHÁ GIÀY MỚI</a>
         </div>
         {% endif %}
     </div>
@@ -144,12 +144,12 @@
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content rounded-4 border-0 shadow">
                 <div class="modal-header bg-dark text-white rounded-top-4">
-                    <h5 class="modal-title fw-bold text-warning" id="orderModalLabel"><i class="fas fa-shopping-bag me-2"></i>Chi Tiết Đơn Hàng</h5>
+                    <h5 class="modal-title fw-bold text-primary" id="orderModalLabel"><i class="fas fa-shopping-bag me-2"></i>Chi Tiết Đơn Hàng</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-4" id="orderModalBody">
                     <div class="text-center py-4">
-                        <div class="spinner-border text-warning" role="status">
+                        <div class="spinner-border text-primary" role="status">
                             <span class="visually-hidden">Đang tải...</span>
                         </div>
                     </div>
@@ -176,7 +176,7 @@
         $(document).ready(function () {
             $('.view-details').on('click', function () {
                 const orderId = $(this).data('order-id');
-                $('#orderModalBody').html('<div class="text-center py-4"><div class="spinner-border text-warning" role="status"><span class="visually-hidden">Đang tải...</span></div></div>');
+                $('#orderModalBody').html('<div class="text-center py-4"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Đang tải...</span></div></div>');
                 $('#orderModal').modal('show');
 
                 $.ajax({

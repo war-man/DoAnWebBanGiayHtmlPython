@@ -16,7 +16,7 @@
         <div>
             <div class="logo">
                 <div class="logo-title">
-                    <i class="fas fa-shoe-prints text-warning"></i> SHOE ADMIN
+                    <i class="fas fa-shoe-prints text-primary"></i> SHOE ADMIN
                 </div>
             </div>
             <ul class="menu">
@@ -74,14 +74,14 @@
         <!-- Thanh tiêu đề trên cùng -->
         <div class="header-wrapper">
             <div class="header-title">
-                <h2><i class="fas fa-boxes me-2 text-warning"></i>Quản Lý Đơn Hàng Khách Hàng</h2>
+                <h2><i class="fas fa-boxes me-2 text-primary"></i>Quản Lý Đơn Hàng Khách Hàng</h2>
             </div>
             <div class="user-info">
                 <a href="{{ url_for('trangchu') }}" class="btn btn-sm btn-outline-dark fw-bold rounded-pill px-3">
                     <i class="fas fa-store me-1"></i> Xem Web Khách Hàng
                 </a>
                 {% if session.get('loggedin') %}
-                    <span class="fw-bold text-dark"><i class="fas fa-user-circle text-warning me-1"></i> {{ session['username'] }}</span>
+                    <span class="fw-bold text-dark"><i class="fas fa-user-circle text-primary me-1"></i> {{ session['username'] }}</span>
                 {% endif %}
             </div>
         </div>
@@ -113,7 +113,7 @@
                             <td class="fs-7 text-muted">{{ item.NgayDatHang }}</td>
                             <td class="text-center">
                                 <form action="{{ url_for('update_trangthai', id=item.MaDH) }}" method="POST" class="d-inline-block">
-                                    <select name="trangthai" class="form-select form-select-sm fw-bold border-0 rounded-pill px-3 py-1 text-white shadow-sm {% if item.TrangThai in ['DaGiao', 'Hoàn thành', 'Đã Giao', 'Đã giao'] %}bg-success{% elif item.TrangThai in ['DangGiao', 'Đang giao hàng', 'Đang Giao'] %}bg-primary{% elif item.TrangThai in ['DaHuy', 'Đã hủy', 'Đã Hủy'] %}bg-danger{% elif item.TrangThai in ['DangXuLy', 'Đang xử lý', 'Đang Xử Lý'] %}bg-info text-white{% else %}bg-warning text-dark{% endif %}" onchange="this.form.submit()" title="Thay đổi trạng thái">
+                                    <select name="trangthai" class="form-select form-select-sm fw-bold border-0 rounded-pill px-3 py-1 text-white shadow-sm {% if item.TrangThai in ['DaGiao', 'Hoàn thành', 'Đã Giao', 'Đã giao'] %}bg-success{% elif item.TrangThai in ['DangGiao', 'Đang giao hàng', 'Đang Giao'] %}bg-primary{% elif item.TrangThai in ['DaHuy', 'Đã hủy', 'Đã Hủy'] %}bg-danger{% elif item.TrangThai in ['DangXuLy', 'Đang xử lý', 'Đang Xử Lý'] %}bg-info text-white{% else %}bg-primary text-dark{% endif %}" onchange="this.form.submit()" title="Thay đổi trạng thái">
                                         <option value="ChoXacNhan" {% if item.TrangThai in ['ChoXacNhan', 'Chờ xác nhận', 'Chờ Xử Lý'] %}selected{% endif %} class="bg-white text-dark">Chờ xác nhận</option>
                                         <option value="DangXuLy" {% if item.TrangThai in ['DangXuLy', 'Chờ xử lý', 'Đang xử lý', 'Đang Xử Lý'] %}selected{% endif %} class="bg-white text-dark">Đang xử lý</option>
                                         <option value="DangGiao" {% if item.TrangThai in ['DangGiao', 'Đang giao hàng', 'Đang Giao'] %}selected{% endif %} class="bg-white text-dark">Đang giao hàng</option>

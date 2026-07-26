@@ -20,7 +20,7 @@
     <div class="topbar-area bg-dark text-light py-2 border-bottom border-secondary">
         <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div class="user-greeting d-flex align-items-center gap-2 fs-7">
-                <i class="fas fa-store text-warning"></i>
+                <i class="fas fa-store text-primary"></i>
                 <span class="fw-semibold">Chào mừng bạn đến với Shoe Store!</span>
             </div>
             
@@ -33,7 +33,7 @@
                         </a>
                     </li>
                     {% endif %}
-                    <li class="d-flex align-items-center gap-1 text-warning fw-bold">
+                    <li class="d-flex align-items-center gap-1 text-primary fw-bold">
                         <i class="fas fa-user-circle"></i> {{ session['username'] }}
                     </li>
                     <li>
@@ -44,7 +44,7 @@
                         <a href="{{ url_for('dangnhap') }}" class="btn btn-sm btn-outline-warning"><i class="fas fa-sign-in-alt me-1"></i> Đăng nhập</a>
                     </li>
                     <li>
-                        <a href="{{ url_for('dangky') }}" class="btn btn-sm btn-warning text-dark fw-bold"><i class="fas fa-user-plus me-1"></i> Đăng ký</a>
+                        <a href="{{ url_for('dangky') }}" class="btn btn-sm btn-primary text-white fw-bold"><i class="fas fa-user-plus me-1"></i> Đăng ký</a>
                     </li>
                 {% endif %}
             </ul>
@@ -69,7 +69,7 @@
                 <form class="search-bar-flex d-flex align-items-center my-2 my-lg-0 me-lg-auto w-100" style="max-width: 480px;" action="/trangchu" method="post">
                     <div class="input-group w-100">
                         <input type="text" name="search" class="form-control border-end-0 rounded-start-pill ps-3" placeholder="Tìm kiếm mẫu giày..." value="{{ search_keyword }}" />
-                        <button type="submit" class="btn btn-warning rounded-end-pill px-3"><i class="fas fa-search"></i></button>
+                        <button type="submit" class="btn btn-primary rounded-end-pill px-3"><i class="fas fa-search"></i></button>
                     </div>
                 </form>
                 
@@ -107,7 +107,7 @@
                         <span class="badge bg-primary text-white px-3 py-2 fs-7 fw-bold mb-2">BỘ SƯU TẬP SNEAKER 2026</span>
                         <h2 class="display-6 fw-extrabold text-uppercase text-white mb-2">GIÀY THỂ THAO CHÍNH HÃNG</h2>
                         <p class="fs-7 text-light opacity-90 d-none d-md-block mb-3">Khám phá các dòng giày Nike, Adidas, Jordan đỉnh cao phong cách.</p>
-                        <a href="{{ url_for('sanphamus') }}" class="btn btn-warning rounded-pill px-4 py-2 fw-bold shadow"><i class="fas fa-bolt me-2"></i>MUA NGAY</a>
+                        <a href="{{ url_for('sanphamus') }}" class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow"><i class="fas fa-bolt me-2"></i>MUA NGAY</a>
                     </div>
                 </div>
                 <div class="carousel-item position-relative">
@@ -116,7 +116,7 @@
                         <span class="badge bg-primary text-white px-3 py-2 fs-7 fw-bold mb-2">HOT TREND SNEAKER</span>
                         <h2 class="display-6 fw-extrabold text-uppercase text-white mb-2">ĐIỂM NHẤN PHONG CÁCH</h2>
                         <p class="fs-7 text-light opacity-90 d-none d-md-block mb-3">Sở hữu những đôi giày hot nhất thị trường với giá ưu đãi cực tốt.</p>
-                        <a href="{{ url_for('sanphamus') }}" class="btn btn-warning rounded-pill px-4 py-2 fw-bold shadow"><i class="fas fa-shopping-bag me-2"></i>XEM BỘ SƯU TẬP</a>
+                        <a href="{{ url_for('sanphamus') }}" class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow"><i class="fas fa-shopping-bag me-2"></i>XEM BỘ SƯU TẬP</a>
                     </div>
                 </div>
                 <div class="carousel-item position-relative">
@@ -125,7 +125,7 @@
                         <span class="badge bg-primary text-white px-3 py-2 fs-7 fw-bold mb-2">PHIÊN BẢN GIỚI HẠN</span>
                         <h2 class="display-6 fw-extrabold text-uppercase text-white mb-2">ĐÊM THỜI TRANG ĐƯỜNG PHỐ</h2>
                         <p class="fs-7 text-light opacity-90 d-none d-md-block mb-3">Thiết kế đột phá công nghệ đệm êm ái cho mọi chuyến đi.</p>
-                        <a href="{{ url_for('sanphamus') }}" class="btn btn-warning rounded-pill px-4 py-2 fw-bold shadow"><i class="fas fa-fire me-2"></i>KHÁM PHÁ NGAY</a>
+                        <a href="{{ url_for('sanphamus') }}" class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow"><i class="fas fa-fire me-2"></i>KHÁM PHÁ NGAY</a>
                     </div>
                 </div>
                 <div class="carousel-item position-relative">
@@ -134,7 +134,7 @@
                         <span class="badge bg-primary text-white px-3 py-2 fs-7 fw-bold mb-2">RUNNING & SPORT</span>
                         <h2 class="display-6 fw-extrabold text-uppercase text-white mb-2">BỨC PHÁ MỌI GIỚI HẠN</h2>
                         <p class="fs-7 text-light opacity-90 d-none d-md-block mb-3">Giày chạy bộ chuyên nghiệp chống trơn trượt tối đa.</p>
-                        <a href="{{ url_for('sanphamus') }}" class="btn btn-warning rounded-pill px-4 py-2 fw-bold shadow"><i class="fas fa-running me-2"></i>MUA SẮM NGAY</a>
+                        <a href="{{ url_for('sanphamus') }}" class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow"><i class="fas fa-running me-2"></i>MUA SẮM NGAY</a>
                     </div>
                 </div>
                 <div class="carousel-item position-relative">
@@ -143,7 +143,7 @@
                         <span class="badge bg-primary text-white px-3 py-2 fs-7 fw-bold mb-2">ƯU ĐÃI ĐẶC BIỆT</span>
                         <h2 class="display-6 fw-extrabold text-uppercase text-white mb-2">SHOE STORE VIỆT NAM</h2>
                         <p class="fs-7 text-light opacity-90 d-none d-md-block mb-3">Miễn phí giao hàng toàn quốc - Bảo hành chính hãng 100%.</p>
-                        <a href="{{ url_for('sanphamus') }}" class="btn btn-warning rounded-pill px-4 py-2 fw-bold shadow"><i class="fas fa-star me-2"></i>KHÁM PHÁ BỘ SƯU TẬP</a>
+                        <a href="{{ url_for('sanphamus') }}" class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow"><i class="fas fa-star me-2"></i>KHÁM PHÁ BỘ SƯU TẬP</a>
                     </div>
                 </div>
             </div>
@@ -160,7 +160,7 @@
 
     <!-- Category Highlights -->
     <div class="container my-4 my-md-5">
-        <h4 class="fw-bold border-start border-4 border-warning ps-3 mb-3 fs-5 fs-md-4">DANH MỤC NỔI BẬT</h4>
+        <h4 class="fw-bold border-start border-4 border-primary ps-3 mb-3 fs-5 fs-md-4">DANH MỤC NỔI BẬT</h4>
         <div class="d-flex flex-wrap gap-2 gap-md-3 justify-content-center justify-content-md-start">
             {% for item in danh_muc %}
             <a href="{{ url_for('trangchu', danhmuc_id=item.MaLoai) }}" class="cat-card-flex text-decoration-none d-flex flex-column align-items-center p-2 p-md-3 rounded-4 bg-light border shadow-sm transition-all" style="width: 110px; min-width: 100px;">
@@ -174,7 +174,7 @@
     <!-- Products -->
     <div class="container my-4 my-md-5">
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-            <h4 class="fw-bold border-start border-4 border-warning ps-3 m-0 fs-5 fs-md-4">SẢN PHẨM MỚI NHẤT</h4>
+            <h4 class="fw-bold border-start border-4 border-primary ps-3 m-0 fs-5 fs-md-4">SẢN PHẨM MỚI NHẤT</h4>
             
             <!-- Sort Form -->
             <form id="sortForm" method="POST" action="/trangchu" class="d-flex align-items-center gap-2 bg-light p-2 rounded-3 border">
@@ -224,7 +224,7 @@
                                 title="Thêm vào giỏ hàng">
                             <i class="fas fa-cart-plus me-1"></i> <span class="d-none d-xl-inline">Thêm giỏ</span><span class="d-xl-none">Giỏ</span>
                         </button>
-                        <button type="button" class="btn btn-warning flex-fill fw-bold rounded-3 fs-7 py-2 buy-now-btn text-dark shadow-sm px-1" 
+                        <button type="button" class="btn btn-primary flex-fill fw-bold rounded-3 fs-7 py-2 buy-now-btn text-dark shadow-sm px-1" 
                                 data-masp="{{ item.MaSP }}" 
                                 data-tensp="{{ item.TenSP }}" 
                                 data-gia="{{ item.Gia|int }}" 
@@ -241,7 +241,7 @@
 
     <!-- News -->
     <div class="container my-5">
-        <h4 class="fw-bold border-start border-4 border-warning ps-3 mb-4 fs-5 fs-md-4">TIN TỨC & XU HƯỚNG SNEAKER</h4>
+        <h4 class="fw-bold border-start border-4 border-primary ps-3 mb-4 fs-5 fs-md-4">TIN TỨC & XU HƯỚNG SNEAKER</h4>
         <div class="row g-3 g-md-4">
             <div class="col-12 col-md-4 d-flex">
                 <div class="card border-0 rounded-4 shadow-sm w-100 overflow-hidden d-flex flex-column">
@@ -287,11 +287,11 @@
         <div class="container">
             <div class="row g-4 pb-4 border-bottom border-secondary">
                 <div class="col-12 col-md-4 d-flex flex-column gap-2">
-                    <h4 class="fw-bold text-warning fs-5 fs-md-4">SHOE STORE</h4>
+                    <h4 class="fw-bold text-primary fs-5 fs-md-4">SHOE STORE</h4>
                     <p class="text-secondary fs-7 mb-2">Chuyên cung cấp các mẫu giày thể thao, sneaker chính hãng chất lượng cao tại Việt Nam.</p>
                     {% if session.get('role') == 'admin' %}
                     <div>
-                        <a href="{{ url_for('thongke') }}" class="btn btn-sm btn-outline-warning text-warning fw-bold">
+                        <a href="{{ url_for('thongke') }}" class="btn btn-sm btn-outline-warning text-primary fw-bold">
                             <i class="fas fa-user-shield me-1"></i> Trang Quản Trị Admin
                         </a>
                     </div>
@@ -307,9 +307,9 @@
                 </div>
                 <div class="col-6 col-md-4 d-flex flex-column gap-2">
                     <h5 class="fw-bold fs-6 fs-md-5">LIÊN HỆ</h5>
-                    <p class="text-secondary fs-7 mb-1"><i class="fas fa-map-marker-alt text-warning me-2"></i>266 Đội Cấn, Hà Nội</p>
-                    <p class="text-secondary fs-7 mb-1"><i class="fas fa-phone text-warning me-2"></i>Hotline: 190006750</p>
-                    <p class="text-secondary fs-7"><i class="fas fa-envelope text-warning me-2"></i>support@shoestore.vn</p>
+                    <p class="text-secondary fs-7 mb-1"><i class="fas fa-map-marker-alt text-primary me-2"></i>266 Đội Cấn, Hà Nội</p>
+                    <p class="text-secondary fs-7 mb-1"><i class="fas fa-phone text-primary me-2"></i>Hotline: 190006750</p>
+                    <p class="text-secondary fs-7"><i class="fas fa-envelope text-primary me-2"></i>support@shoestore.vn</p>
                 </div>
             </div>
             <div class="text-center pt-3 text-secondary fs-7">

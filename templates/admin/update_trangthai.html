@@ -14,7 +14,7 @@
         <div>
             <div class="logo">
                 <div class="logo-title">
-                    <i class="fas fa-shoe-prints text-warning"></i> SHOE ADMIN
+                    <i class="fas fa-shoe-prints text-primary"></i> SHOE ADMIN
                 </div>
             </div>
             <ul class="menu">
@@ -72,14 +72,14 @@
         <!-- Thanh tiêu đề trên cùng -->
         <div class="header-wrapper">
             <div class="header-title">
-                <h2><i class="fas fa-edit me-2 text-warning"></i>Cập Nhật Trạng Thái Đơn Hàng #{{ don_hang.MaDH }}</h2>
+                <h2><i class="fas fa-edit me-2 text-primary"></i>Cập Nhật Trạng Thái Đơn Hàng #{{ don_hang.MaDH }}</h2>
             </div>
             <div class="user-info">
                 <a href="{{ url_for('trangchu') }}" class="btn btn-sm btn-outline-dark fw-bold rounded-pill px-3">
                     <i class="fas fa-store me-1"></i> Xem Web Khách Hàng
                 </a>
                 {% if session.get('loggedin') %}
-                    <span class="fw-bold text-dark"><i class="fas fa-user-circle text-warning me-1"></i> {{ session['username'] }}</span>
+                    <span class="fw-bold text-dark"><i class="fas fa-user-circle text-primary me-1"></i> {{ session['username'] }}</span>
                 {% endif %}
             </div>
         </div>
@@ -87,7 +87,7 @@
         <div class="row justify-content-center my-4">
             <div class="col-lg-6">
                 <div class="card border-0 rounded-4 shadow-sm p-4 bg-white">
-                    <h5 class="fw-bold border-bottom pb-3 mb-4 text-dark"><i class="fas fa-sync-alt text-warning me-2"></i>Thay Đổi Trạng Thái Xử Lý</h5>
+                    <h5 class="fw-bold border-bottom pb-3 mb-4 text-dark"><i class="fas fa-sync-alt text-primary me-2"></i>Thay Đổi Trạng Thái Xử Lý</h5>
                     
                     <form method="POST" action="{{ url_for('update_trangthai', id=don_hang.MaDH) }}" class="d-flex flex-column gap-3">
                         <div>
@@ -105,7 +105,7 @@
                             <a href="{{ url_for('donhang') }}" class="btn btn-outline-secondary fw-bold rounded-pill px-4">
                                 <i class="fas fa-arrow-left me-1"></i> Quay Lại
                             </a>
-                            <button type="submit" class="btn btn-warning text-dark fw-bold rounded-pill px-4 shadow">
+                            <button type="submit" class="btn btn-primary text-white fw-bold rounded-pill px-4 shadow">
                                 <i class="fas fa-check me-1"></i> Lưu Cập Nhật
                             </button>
                         </div>

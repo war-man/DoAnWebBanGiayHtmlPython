@@ -16,12 +16,12 @@
     <div class="topbar-area bg-dark text-light py-2 border-bottom border-secondary">
         <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div class="user-greeting d-flex align-items-center gap-2 fs-7">
-                <i class="fas fa-store text-warning"></i>
+                <i class="fas fa-store text-primary"></i>
                 <span class="fw-semibold">Chào mừng bạn đến với Shoe Store!</span>
             </div>
             
             <ul class="user-login d-flex align-items-center gap-2 m-0 p-0 list-unstyled flex-wrap fs-7">
-                <li><a href="{{ url_for('dangnhap') }}" class="btn btn-sm btn-warning text-dark fw-bold"><i class="fas fa-sign-in-alt me-1"></i> Đăng nhập</a></li>
+                <li><a href="{{ url_for('dangnhap') }}" class="btn btn-sm btn-primary text-white fw-bold"><i class="fas fa-sign-in-alt me-1"></i> Đăng nhập</a></li>
                 <li><a href="{{ url_for('dangky') }}" class="btn btn-sm btn-outline-warning"><i class="fas fa-user-plus me-1"></i> Đăng ký</a></li>
             </ul>
         </div>
@@ -83,7 +83,7 @@
                 <div>
                     <div class="d-flex justify-content-between align-items-center mb-1">
                         <label class="form-label fw-bold fs-7 mb-0">Mật khẩu *</label>
-                        <a href="#" class="text-warning text-decoration-none fw-bold fs-7" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">Quên mật khẩu?</a>
+                        <a href="#" class="text-primary text-decoration-none fw-bold fs-7" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">Quên mật khẩu?</a>
                     </div>
                     <div class="input-group">
                         <span class="input-group-text bg-light text-secondary border-end-0 rounded-start-3"><i class="fas fa-lock"></i></span>
@@ -91,13 +91,13 @@
                     </div>
                 </div>
 
-                <button type="submit" class="btn btn-warning btn-lg fw-bold rounded-pill py-3 text-dark shadow mt-2">
+                <button type="submit" class="btn btn-primary btn-lg fw-bold rounded-pill py-3 text-dark shadow mt-2">
                     <i class="fas fa-sign-in-alt me-2"></i> ĐĂNG NHẬP
                 </button>
 
                 <div class="text-center mt-3 fs-7">
                     <span class="text-muted">Chưa có tài khoản? </span>
-                    <a href="{{ url_for('dangky') }}" class="text-warning fw-bold text-decoration-none">Đăng ký ngay</a>
+                    <a href="{{ url_for('dangky') }}" class="text-primary fw-bold text-decoration-none">Đăng ký ngay</a>
                 </div>
             </form>
         </div>
@@ -108,7 +108,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content rounded-4 border-0 shadow">
                 <div class="modal-header bg-dark text-white rounded-top-4">
-                    <h5 class="modal-title fw-bold text-warning"><i class="fas fa-key me-2"></i>Khôi Phục Mật Khẩu</h5>
+                    <h5 class="modal-title fw-bold text-primary"><i class="fas fa-key me-2"></i>Khôi Phục Mật Khẩu</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body p-4">
@@ -117,7 +117,7 @@
                         <label class="form-label fw-bold fs-7">Email nhận OTP</label>
                         <input type="email" id="lossPassEmail" class="form-control rounded-3 py-2" placeholder="email@example.com">
                     </div>
-                    <button type="button" id="btnSendOtp" class="btn btn-warning w-100 fw-bold rounded-pill py-2 text-dark">
+                    <button type="button" id="btnSendOtp" class="btn btn-primary w-100 fw-bold rounded-pill py-2 text-dark">
                         <i class="fas fa-paper-plane me-1"></i> GỬI MÃ OTP
                     </button>
                     <div id="otpNotice" class="mt-3 text-center fs-7"></div>
@@ -146,7 +146,7 @@
                     return;
                 }
                 
-                $('#otpNotice').html('<div class="text-warning fw-bold"><i class="fas fa-spinner fa-spin me-1"></i> Đang gửi mã OTP...</div>');
+                $('#otpNotice').html('<div class="text-primary fw-bold"><i class="fas fa-spinner fa-spin me-1"></i> Đang gửi mã OTP...</div>');
 
                 $.ajax({
                     url: '/CheckLossPassEmail',

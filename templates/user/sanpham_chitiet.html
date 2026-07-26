@@ -16,7 +16,7 @@
     <div class="topbar-area bg-dark text-light py-2 border-bottom border-secondary">
         <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div class="user-greeting d-flex align-items-center gap-2 fs-7">
-                <i class="fas fa-store text-warning"></i>
+                <i class="fas fa-store text-primary"></i>
                 <span class="fw-semibold">Chào mừng bạn đến với Shoe Store!</span>
             </div>
             
@@ -29,13 +29,13 @@
                         </a>
                     </li>
                     {% endif %}
-                    <li class="d-flex align-items-center gap-1 text-warning fw-bold">
+                    <li class="d-flex align-items-center gap-1 text-primary fw-bold">
                         <i class="fas fa-user-circle"></i> {{ session['username'] }}
                     </li>
                     <li><a href="/dangxuat" class="btn btn-sm btn-outline-light"><i class="fas fa-sign-out-alt me-1"></i> Đăng xuất</a></li>
                 {% else %}
                     <li><a href="{{ url_for('dangnhap') }}" class="btn btn-sm btn-outline-warning"><i class="fas fa-sign-in-alt me-1"></i> Đăng nhập</a></li>
-                    <li><a href="{{ url_for('dangky') }}" class="btn btn-sm btn-warning text-dark fw-bold"><i class="fas fa-user-plus me-1"></i> Đăng ký</a></li>
+                    <li><a href="{{ url_for('dangky') }}" class="btn btn-sm btn-primary text-white fw-bold"><i class="fas fa-user-plus me-1"></i> Đăng ký</a></li>
                 {% endif %}
             </ul>
         </div>
@@ -58,7 +58,7 @@
                 <form class="search-bar-flex d-flex align-items-center my-2 my-lg-0 me-lg-auto w-100" style="max-width: 480px;" action="/trangchu" method="post">
                     <div class="input-group w-100">
                         <input type="text" name="search" class="form-control border-end-0 rounded-start-pill ps-3" placeholder="Tìm kiếm..." />
-                        <button type="submit" class="btn btn-warning rounded-end-pill px-3"><i class="fas fa-search"></i></button>
+                        <button type="submit" class="btn btn-primary rounded-end-pill px-3"><i class="fas fa-search"></i></button>
                     </div>
                 </form>
                 
@@ -100,7 +100,7 @@
             <div class="col-lg-6 d-flex flex-column gap-3">
                 <div>
                     <div class="d-flex align-items-center gap-2 mb-2">
-                        <span class="badge bg-warning text-dark fw-bold px-3 py-2 fs-7">{{ sanpham['TenTH'] }}</span>
+                        <span class="badge bg-primary text-dark fw-bold px-3 py-2 fs-7">{{ sanpham['TenTH'] }}</span>
                         <span class="badge bg-secondary px-3 py-2 fs-7">{{ sanpham['TenLoai'] }}</span>
                     </div>
                     <h2 class="fw-extrabold text-dark display-6 m-0">{{ sanpham['TenSP'] }}</h2>
@@ -140,7 +140,7 @@
                                 data-anhsp="{{ sanpham['AnhSP'] or 'nike_af1_white.png' }}">
                             <i class="fas fa-cart-plus me-2"></i> THÊM GIỎ HÀNG
                         </button>
-                        <button type="button" class="btn btn-warning btn-lg flex-fill fw-extrabold rounded-pill py-3 text-dark shadow transition-all buy-now-detail-btn"
+                        <button type="button" class="btn btn-primary btn-lg flex-fill fw-extrabold rounded-pill py-3 text-dark shadow transition-all buy-now-detail-btn"
                                 data-masp="{{ sanpham['MaSP'] }}"
                                 data-tensp="{{ sanpham['TenSP'] }}"
                                 data-gia="{{ sanpham['Gia']|int }}"
@@ -148,7 +148,7 @@
                             <i class="fas fa-bolt me-2"></i> MUA NGAY
                         </button>
                     </div>
-                    <p class="text-muted fs-7 text-center m-0 mt-1"><i class="fas fa-truck text-warning me-1"></i>Giao hàng nhanh toàn quốc - Đổi trả trong 7 ngày</p>
+                    <p class="text-muted fs-7 text-center m-0 mt-1"><i class="fas fa-truck text-primary me-1"></i>Giao hàng nhanh toàn quốc - Đổi trả trong 7 ngày</p>
                 </div>
 
                 <!-- Thẻ mô tả sản phẩm -->
@@ -164,7 +164,7 @@
         <!-- Khối sản phẩm tương tự -->
         {% if related_products %}
         <div class="mt-5 pt-4 border-top">
-            <h4 class="fw-bold border-start border-4 border-warning ps-3 mb-4">SẢN PHẨM TƯƠNG TỰ</h4>
+            <h4 class="fw-bold border-start border-4 border-primary ps-3 mb-4">SẢN PHẨM TƯƠNG TỰ</h4>
             <div class="row row-cols-2 row-cols-md-4 g-3">
                 {% for rel in related_products %}
                 <div class="col d-flex">

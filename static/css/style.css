@@ -112,7 +112,7 @@ body {
 }
 
 .main-nav .navbar ul li a:hover {
-    color: #FFB6C1;
+    color: #2563eb;
 }
 
 .main-nav .navbar ul li a i {
@@ -145,7 +145,7 @@ body {
 }
 
 .main-nav .navbar .dropdown-menu li a:hover {
-    color: #FFB6C1;
+    color: #2563eb;
 }
 
 .main-nav .navbar .dropdown-menu li a i {
@@ -216,7 +216,7 @@ body {
     }
 
 .banners .box-left button:hover {
-    background: #FFB6C1;
+    background: #2563eb;
 }
 
 .banners .box-right {
@@ -274,7 +274,7 @@ body {
     }
 
         .menu-con a:hover {
-            color: #FFB6C1;
+            color: #2563eb;
         }
 
         .menu-con a i {
@@ -282,7 +282,7 @@ body {
         }
 
     .menu-con .active a {
-        color: #FFB6C1;
+        color: #2563eb;
     }
 
 
@@ -632,8 +632,8 @@ body {
             }
 
         .sort-options input[type="radio"]:checked + span::before {
-            background-color: #FFB6C1;
-            border-color: #FFB6C1;
+            background-color: #2563eb;
+            border-color: #2563eb;
         }
 
         .sort-options input[type="radio"]:checked + span::after {
@@ -693,7 +693,7 @@ body {
     }
 
         .content a:hover {
-            color: #FFB6C1;
+            color: #2563eb;
         }
 
     .content i {
@@ -728,7 +728,7 @@ body {
 }
 
     .giohang-table thead {
-        background-color: #FFB6C1;
+        background-color: #2563eb;
     }
 
         .giohang-table thead th {
@@ -771,7 +771,7 @@ body {
         }
 
             .giohang-table tbody td a:hover {
-                color: #FFB6C1;
+                color: #2563eb;
             }
 
         .giohang-table tbody td input[disabled] {
@@ -807,7 +807,7 @@ body {
         left: 10px;
         width: calc(100% - 20px);
         padding: 10px;
-        background-color: #FFB6C1;
+        background-color: #2563eb;
         color: white;
         font-weight: bold;
         border-radius: 4px;
@@ -1293,7 +1293,7 @@ footer {
     display: inline-block;
     margin: 10px 0;
     padding: 5px 10px;
-    background-color: #FFB6C1;
+    background-color: #2563eb;
     color: #fff;
     text-decoration: none;
     border-radius: 3px;
@@ -1301,7 +1301,7 @@ footer {
 }
 
 .article a:hover {
-    background-color: #FFB6C1;
+    background-color: #2563eb;
 }
 /*------------------- Trang tin tức -----------------------*/
 .news-section {
@@ -1309,10 +1309,10 @@ footer {
   }
   
   .news-section h1 {
-    color: #FFB6C1;
+    color: #2563eb;
     text-transform: uppercase;
     margin-bottom: 20px;
-    border-left:5px solid #FFB6C1;
+    border-left:5px solid #2563eb;
     margin-left: 20px;
     padding: 10px;
     margin-top: 30px;
@@ -1347,7 +1347,7 @@ footer {
   
   .news-item h2 {
     font-size: 18px;
-    color: #FFB6C1;
+    color: #2563eb;
     margin: 10px;
   }
   
@@ -1382,7 +1382,7 @@ footer {
   
   .recent-posts li a {
     text-decoration: none;
-    color: #FFB6C1;
+    color: #2563eb;
     font-size: 14px;
   }
   
@@ -1443,7 +1443,7 @@ footer {
 }
 
 .contact-form button {
-    background-color: #FFB6C1;
+    background-color: #2563eb;
     color: #fff;
     cursor: pointer;
     border: none;
@@ -1525,7 +1525,7 @@ textarea {
     display: block;
     width: 30%;
     padding: 12px;
-    background-color: #FFB6C1;
+    background-color: #2563eb;
     color: white;
     border: none;
     border-radius: 5px;
@@ -1828,7 +1828,7 @@ th {
 }
 .btnthanhtoan{
     padding: 10px 30px;
-    background-color: #FFB6C1;
+    background-color: #2563eb;
     color: #fff;
     border: none;
     border-radius: 5px;

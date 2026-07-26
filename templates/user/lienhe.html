@@ -16,7 +16,7 @@
     <div class="topbar-area bg-dark text-light py-2 border-bottom border-secondary">
         <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div class="user-greeting d-flex align-items-center gap-2 fs-7">
-                <i class="fas fa-store text-warning"></i>
+                <i class="fas fa-store text-primary"></i>
                 <span class="fw-semibold">Chào mừng bạn đến với Shoe Store!</span>
             </div>
             
@@ -29,13 +29,13 @@
                         </a>
                     </li>
                     {% endif %}
-                    <li class="d-flex align-items-center gap-1 text-warning fw-bold">
+                    <li class="d-flex align-items-center gap-1 text-primary fw-bold">
                         <i class="fas fa-user-circle"></i> {{ session['username'] }}
                     </li>
                     <li><a href="/dangxuat" class="btn btn-sm btn-outline-light"><i class="fas fa-sign-out-alt me-1"></i> Đăng xuất</a></li>
                 {% else %}
                     <li><a href="{{ url_for('dangnhap') }}" class="btn btn-sm btn-outline-warning"><i class="fas fa-sign-in-alt me-1"></i> Đăng nhập</a></li>
-                    <li><a href="{{ url_for('dangky') }}" class="btn btn-sm btn-warning text-dark fw-bold"><i class="fas fa-user-plus me-1"></i> Đăng ký</a></li>
+                    <li><a href="{{ url_for('dangky') }}" class="btn btn-sm btn-primary text-white fw-bold"><i class="fas fa-user-plus me-1"></i> Đăng ký</a></li>
                 {% endif %}
             </ul>
         </div>
@@ -58,7 +58,7 @@
                 <form class="search-bar-flex d-flex align-items-center my-2 my-lg-0 me-lg-auto w-100" style="max-width: 480px;" action="/trangchu" method="post">
                     <div class="input-group w-100">
                         <input type="text" name="search" class="form-control border-end-0 rounded-start-pill ps-3" placeholder="Tìm kiếm..." />
-                        <button type="submit" class="btn btn-warning rounded-end-pill px-3"><i class="fas fa-search"></i></button>
+                        <button type="submit" class="btn btn-primary rounded-end-pill px-3"><i class="fas fa-search"></i></button>
                     </div>
                 </form>
                 
@@ -78,7 +78,7 @@
     <!-- Khối tiêu đề trang -->
     <div class="bg-dark text-white py-4 mb-4">
         <div class="container text-center">
-            <h2 class="fw-extrabold text-warning m-0"><i class="fas fa-headset me-2"></i>THÔNG TIN LIÊN HỆ & HỖ TRỢ</h2>
+            <h2 class="fw-extrabold text-primary m-0"><i class="fas fa-headset me-2"></i>THÔNG TIN LIÊN HỆ & HỖ TRỢ</h2>
             <p class="text-secondary mb-0 fs-7">Shoe Store luôn sẵn sàng lắng nghe và giải đáp mọi thắc mắc của quý khách</p>
         </div>
     </div>
@@ -89,7 +89,7 @@
             <!-- Thẻ thông tin địa chỉ -->
             <div class="col-lg-5">
                 <div class="card border-0 rounded-4 shadow-sm p-4 bg-white d-flex flex-column gap-3 h-100">
-                    <h4 class="fw-bold border-bottom pb-2 text-dark m-0"><i class="fas fa-store text-warning me-2"></i>CỬA HÀNG SHOE STORE</h4>
+                    <h4 class="fw-bold border-bottom pb-2 text-dark m-0"><i class="fas fa-store text-primary me-2"></i>CỬA HÀNG SHOE STORE</h4>
                     
                     <div class="d-flex flex-column gap-3 fs-6">
                         <div class="d-flex align-items-start gap-3 p-3 rounded-3 bg-light">
@@ -101,7 +101,7 @@
                         </div>
 
                         <div class="d-flex align-items-start gap-3 p-3 rounded-3 bg-light">
-                            <i class="fas fa-phone-alt text-warning fs-4 mt-1"></i>
+                            <i class="fas fa-phone-alt text-primary fs-4 mt-1"></i>
                             <div>
                                 <strong class="d-block text-dark">Hotline hỗ trợ:</strong>
                                 <span class="text-danger fw-bold fs-6">19000 6750 - 0987.654.321</span>
@@ -130,7 +130,7 @@
             <!-- Right Contact Form -->
             <div class="col-lg-7">
                 <div class="card border-0 rounded-4 shadow-sm p-4 bg-white d-flex flex-column gap-3 h-100">
-                    <h4 class="fw-bold border-bottom pb-2 text-dark m-0"><i class="fas fa-paper-plane text-warning me-2"></i>Gửi Thông Tin Góp Ý / Thắc Mắc</h4>
+                    <h4 class="fw-bold border-bottom pb-2 text-dark m-0"><i class="fas fa-paper-plane text-primary me-2"></i>Gửi Thông Tin Góp Ý / Thắc Mắc</h4>
                     
                     <form id="contactForm" class="d-flex flex-column gap-3 mt-2">
                         <div class="row g-3">
@@ -154,7 +154,7 @@
                             <textarea id="message" class="form-control rounded-3" rows="4" placeholder="Nhập câu hỏi hoặc nội dung bạn cần hỗ trợ..." required></textarea>
                         </div>
 
-                        <button type="submit" class="btn btn-warning btn-lg fw-bold rounded-pill py-3 text-dark shadow mt-2">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold rounded-pill py-3 text-dark shadow mt-2">
                             <i class="fas fa-paper-plane me-2"></i>GỬI LỜI NHẮN CHO SHOE STORE
                         </button>
                     </form>

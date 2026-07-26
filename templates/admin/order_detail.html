@@ -16,7 +16,7 @@
         <div>
             <div class="logo">
                 <div class="logo-title">
-                    <i class="fas fa-shoe-prints text-warning"></i> SHOE ADMIN
+                    <i class="fas fa-shoe-prints text-primary"></i> SHOE ADMIN
                 </div>
             </div>
             <ul class="menu">
@@ -74,14 +74,14 @@
         <!-- Thanh tiêu đề trên cùng -->
         <div class="header-wrapper">
             <div class="header-title">
-                <h2><i class="fas fa-receipt me-2 text-warning"></i>Chi Tiết Đơn Hàng #{{ order.MaDH }}</h2>
+                <h2><i class="fas fa-receipt me-2 text-primary"></i>Chi Tiết Đơn Hàng #{{ order.MaDH }}</h2>
             </div>
             <div class="user-info">
                 <a href="{{ url_for('trangchu') }}" class="btn btn-sm btn-outline-dark fw-bold rounded-pill px-3">
                     <i class="fas fa-store me-1"></i> Xem Web Khách Hàng
                 </a>
                 {% if session.get('loggedin') %}
-                    <span class="fw-bold text-dark"><i class="fas fa-user-circle text-warning me-1"></i> {{ session['username'] }}</span>
+                    <span class="fw-bold text-dark"><i class="fas fa-user-circle text-primary me-1"></i> {{ session['username'] }}</span>
                 {% endif %}
             </div>
         </div>
@@ -90,7 +90,7 @@
         <div class="row g-4 mb-4">
             <div class="col-lg-6">
                 <div class="card border-0 rounded-4 shadow-sm p-4 bg-white h-100">
-                    <h5 class="fw-bold border-bottom pb-2 mb-3 text-dark"><i class="fas fa-info-circle text-warning me-2"></i>Thông Tin Khách Hàng</h5>
+                    <h5 class="fw-bold border-bottom pb-2 mb-3 text-dark"><i class="fas fa-info-circle text-primary me-2"></i>Thông Tin Khách Hàng</h5>
                     <p class="mb-2"><strong>Mã Đơn Hàng:</strong> <span class="fw-bold text-primary">#{{ order.MaDH }}</span></p>
                     <p class="mb-2"><strong>Họ Tên Khách Hàng:</strong> <span class="fw-bold text-dark">{{ order.HoTen }}</span></p>
                     <p class="mb-2"><strong>Số Điện Thoại:</strong> {{ order.SDT or 'N/A' }}</p>
@@ -101,7 +101,7 @@
 
             <div class="col-lg-6">
                 <div class="card border-0 rounded-4 shadow-sm p-4 bg-white h-100">
-                    <h5 class="fw-bold border-bottom pb-2 mb-3 text-dark"><i class="fas fa-credit-card text-warning me-2"></i>Thông Tin Thanh Toán</h5>
+                    <h5 class="fw-bold border-bottom pb-2 mb-3 text-dark"><i class="fas fa-credit-card text-primary me-2"></i>Thông Tin Thanh Toán</h5>
                     <p class="mb-2"><strong>Ngày Đặt Hàng:</strong> {{ order.NgayDatHang }}</p>
                     <p class="mb-2"><strong>Phương Thức Thanh Toán:</strong> <span class="badge bg-light text-dark border">{{ order.PhuongThucThanhToan or 'COD' }}</span></p>
                     <p class="mb-2">
@@ -111,7 +111,7 @@
                         {% elif order.TrangThai == 'DangGiao' %}
                             <span class="badge bg-primary px-3 py-1">Đang Giao</span>
                         {% elif order.TrangThai == 'DangXuLy' %}
-                            <span class="badge bg-warning text-dark px-3 py-1">Đang Xử Lý</span>
+                            <span class="badge bg-primary text-dark px-3 py-1">Đang Xử Lý</span>
                         {% elif order.TrangThai == 'DaHuy' %}
                             <span class="badge bg-danger px-3 py-1">Đã Hủy</span>
                         {% else %}
@@ -125,7 +125,7 @@
 
         <!-- Products Table -->
         <div class="card border-0 rounded-4 shadow-sm p-4 bg-white mb-4">
-            <h5 class="fw-bold border-bottom pb-2 mb-3 text-dark"><i class="fas fa-boxes text-warning me-2"></i>Danh Sách Giày Mua</h5>
+            <h5 class="fw-bold border-bottom pb-2 mb-3 text-dark"><i class="fas fa-boxes text-primary me-2"></i>Danh Sách Giày Mua</h5>
             <div class="table-responsive">
                 <table class="table table-hover align-middle m-0">
                     <thead class="table-dark">
@@ -149,7 +149,7 @@
                                 </div>
                             </td>
                             <td class="text-center">
-                                <span class="badge bg-warning text-dark fw-bold px-3 py-2 fs-7">{{ item.Size or '40' }}</span>
+                                <span class="badge bg-primary text-dark fw-bold px-3 py-2 fs-7">{{ item.Size or '40' }}</span>
                             </td>
                             <td class="text-center fw-bold">{{ item.SoLuong }}</td>
                             <td class="text-center text-secondary fw-semibold">{{ "{:,.0f}".format(item.DonGia) }} đ</td>

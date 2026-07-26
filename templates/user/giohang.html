@@ -19,7 +19,7 @@
     <div class="topbar-area bg-dark text-light py-2 border-bottom border-secondary">
         <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div class="user-greeting d-flex align-items-center gap-2 fs-7">
-                <i class="fas fa-store text-warning"></i>
+                <i class="fas fa-store text-primary"></i>
                 <span class="fw-semibold">Chào mừng bạn đến với Shoe Store!</span>
             </div>
             
@@ -32,13 +32,13 @@
                         </a>
                     </li>
                     {% endif %}
-                    <li class="d-flex align-items-center gap-1 text-warning fw-bold">
+                    <li class="d-flex align-items-center gap-1 text-primary fw-bold">
                         <i class="fas fa-user-circle"></i> {{ session['username'] }}
                     </li>
                     <li><a href="/dangxuat" class="btn btn-sm btn-outline-light"><i class="fas fa-sign-out-alt me-1"></i> Đăng xuất</a></li>
                 {% else %}
                     <li><a href="{{ url_for('dangnhap') }}" class="btn btn-sm btn-outline-warning"><i class="fas fa-sign-in-alt me-1"></i> Đăng nhập</a></li>
-                    <li><a href="{{ url_for('dangky') }}" class="btn btn-sm btn-warning text-dark fw-bold"><i class="fas fa-user-plus me-1"></i> Đăng ký</a></li>
+                    <li><a href="{{ url_for('dangky') }}" class="btn btn-sm btn-primary text-white fw-bold"><i class="fas fa-user-plus me-1"></i> Đăng ký</a></li>
                 {% endif %}
             </ul>
         </div>
@@ -61,7 +61,7 @@
                 <form class="search-bar-flex d-flex align-items-center my-2 my-lg-0 me-lg-auto w-100" style="max-width: 480px;" action="/trangchu" method="post">
                     <div class="input-group w-100">
                         <input type="text" name="search" class="form-control border-end-0 rounded-start-pill ps-3" placeholder="Tìm kiếm..." />
-                        <button type="submit" class="btn btn-warning rounded-end-pill px-3"><i class="fas fa-search"></i></button>
+                        <button type="submit" class="btn btn-primary rounded-end-pill px-3"><i class="fas fa-search"></i></button>
                     </div>
                 </form>
                 
@@ -80,7 +80,7 @@
 
     <!-- Khối nội dung giỏ hàng -->
     <div class="container my-5" style="min-height: 500px;">
-        <h2 class="fw-extrabold border-start border-4 border-warning ps-3 mb-4">GIỎ HÀNG CỦA BẠN</h2>
+        <h2 class="fw-extrabold border-start border-4 border-primary ps-3 mb-4">GIỎ HÀNG CỦA BẠN</h2>
         
         {% if cart %}
         <div class="row g-4">
@@ -112,7 +112,7 @@
                                         </div>
                                     </td>
                                     <td class="text-center">
-                                        <span class="badge bg-warning text-dark fw-bold px-3 py-2 fs-7">{{ item.size or '40' }}</span>
+                                        <span class="badge bg-primary text-dark fw-bold px-3 py-2 fs-7">{{ item.size or '40' }}</span>
                                     </td>
                                     <td class="text-center fw-bold text-danger">{{ "{:,.0f}".format(item.gia) }} đ</td>
                                     <td class="text-center">
@@ -153,9 +153,9 @@
                         <span class="text-danger fs-4">{{ "{:,.0f}".format(total_cart.value) }} đ</span>
                     </div>
 
-                    <p class="text-muted fs-7 mb-0"><i class="fas fa-truck text-warning me-1"></i>Đã bao gồm thuế và phí vận chuyển tiêu chuẩn toàn quốc.</p>
+                    <p class="text-muted fs-7 mb-0"><i class="fas fa-truck text-primary me-1"></i>Đã bao gồm thuế và phí vận chuyển tiêu chuẩn toàn quốc.</p>
 
-                    <a href="{{ url_for('checkout') }}" class="btn btn-warning btn-lg fw-bold w-100 rounded-pill py-3 text-dark shadow mt-2">
+                    <a href="{{ url_for('checkout') }}" class="btn btn-primary btn-lg fw-bold w-100 rounded-pill py-3 text-dark shadow mt-2">
                         TIẾN HÀNH ĐẶT HÀNG <i class="fas fa-arrow-right ms-2"></i>
                     </a>
                 </div>
@@ -167,7 +167,7 @@
             <i class="fas fa-shopping-cart text-secondary opacity-50 display-1"></i>
             <h3 class="fw-bold">Giỏ hàng của bạn đang trống!</h3>
             <p class="text-muted">Hãy khám phá các mẫu giày cực hot tại cửa hàng Shoe Store ngay bây giờ.</p>
-            <a href="{{ url_for('sanphamus') }}" class="btn btn-warning btn-lg rounded-pill fw-bold px-4 text-dark shadow">MUA SẮM NGAY</a>
+            <a href="{{ url_for('sanphamus') }}" class="btn btn-primary btn-lg rounded-pill fw-bold px-4 text-dark shadow">MUA SẮM NGAY</a>
         </div>
         {% endif %}
     </div>
