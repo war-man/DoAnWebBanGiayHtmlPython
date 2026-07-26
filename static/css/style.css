@@ -140,10 +140,7 @@ a {
 /* --------------------------------------------------------------------------
    4. CARDS & PRODUCT GRID SYSTEM (SINGLE PRISTINE BORDER ONLY)
    -------------------------------------------------------------------------- */
-.card,
-.product-item-box,
-.product-card,
-.product-card-flex {
+.product-card-flex, .product-card, .product-item-box {
     background-color: var(--color-light-surface) !important;
     border: 1px solid var(--color-border) !important;
     border-radius: 14px !important;
@@ -152,25 +149,16 @@ a {
     overflow: hidden;
 }
 
-/* Triệt tiêu 100% tất cả các viền con/viền lồng lỡ dính trong Card View */
-.card div, .card a, .card span, .card img,
-.product-item-box div, .product-item-box a, .product-item-box span, .product-item-box img,
-.product-card div, .product-card a, .product-card span, .product-card img,
-.product-card-flex div, .product-card-flex a, .product-card-flex span, .product-card-flex img,
-.cat-card-flex {
-    border: none !important;
-    border-top: none !important;
-    border-bottom: none !important;
-    border-left: none !important;
-    border-right: none !important;
-    outline: none !important;
+.product-card-flex *, .product-card *, .product-item-box * {
+    border-top: none;
+    border-bottom: none;
+    border-left: none;
+    border-right: none;
 }
 
-/* Re-enable input/select border inside cards */
-.card input, .card select,
-.product-item-box input, .product-item-box select,
+.product-card-flex input, .product-card-flex select,
 .product-card input, .product-card select,
-.product-card-flex input, .product-card-flex select {
+.product-item-box input, .product-item-box select {
     border: 1px solid var(--color-border) !important;
 }
 
