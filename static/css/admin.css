@@ -1,7 +1,7 @@
 /* =========================================================
    SHOE STORE ADMIN PANEL MODERN STYLES
-   Color Theme: Dark Slate (#1e1e2d) & Sporty Orange Accent (#ff5722)
-   Background: High-contrast Clean Light Slate (#f4f6f9)
+   Color Theme: Black & White Charcoal (#111111 / #1e1e2d) & Royal Blue Accent (#2563eb)
+   Background: High-contrast Clean Light Slate (#f8fafc)
 ========================================================= */
 
 * {
@@ -16,8 +16,8 @@
 body {
     display: flex;
     min-height: 100vh;
-    background-color: #f4f6f9 !important;
-    color: #2c3e50;
+    background-color: #f8fafc !important;
+    color: #1e293b;
     margin: 0;
     padding: 0;
 }
@@ -31,11 +31,11 @@ body {
     height: 100vh;
     padding: 1.5rem 1rem;
     color: #ffffff;
-    background: #1e1e2d;
+    background: #0f172a;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.12);
     z-index: 1050;
     transition: all 0.3s ease;
 }
@@ -50,7 +50,7 @@ body {
 .slidebar .logo-title {
     font-size: 20px;
     font-weight: 800;
-    color: #ff5722;
+    color: #3b82f6;
     text-transform: uppercase;
     letter-spacing: 1px;
     display: flex;
@@ -76,7 +76,7 @@ body {
 }
 
 .menu li a {
-    color: #a2a3b7;
+    color: #94a3b8;
     font-size: 14.5px;
     font-weight: 600;
     text-decoration: none;
@@ -97,26 +97,26 @@ body {
 .menu li:hover a,
 .menu li a.active,
 .menu li a:hover {
-    background: #ff5722;
+    background: #2563eb;
     color: #ffffff !important;
-    box-shadow: 0 4px 14px rgba(255, 87, 34, 0.35);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
 }
 
 .menu li.dangnhap a {
-    color: #ff4d4f;
-    border: 1px solid rgba(255, 77, 79, 0.3);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
 }
 
 .menu li.dangnhap a:hover {
-    background: #ff4d4f;
+    background: #ef4444;
     color: #ffffff !important;
-    border-color: #ff4d4f;
+    border-color: #ef4444;
 }
 
 /* Main Content Area */
 .main-content {
     flex-grow: 1;
-    background: #f4f6f9 !important;
+    background: #f8fafc !important;
     padding: 1.75rem 2.25rem;
     min-height: 100vh;
     overflow-y: auto;
@@ -136,13 +136,13 @@ body {
     padding: 1.1rem 1.75rem;
     margin-bottom: 1.75rem;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-    border: 1px solid #eef1f6;
+    border: 1px solid #e2e8f0;
 }
 
 .header-title h2 {
     font-size: 21px;
     font-weight: 800;
-    color: #1e1e2d;
+    color: #0f172a;
     margin: 0;
 }
 
@@ -155,14 +155,14 @@ body {
 .search-box {
     display: flex;
     align-items: center;
-    background: #f4f6f9;
+    background: #f1f5f9;
     border-radius: 20px;
     padding: 6px 14px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid #cbd5e1;
 }
 
 .search-box i {
-    color: #888;
+    color: #64748b;
     margin-right: 8px;
 }
 
@@ -175,7 +175,7 @@ body {
 
 .user-info span {
     font-weight: 700;
-    color: #1e1e2d;
+    color: #0f172a;
 }
 
 /* Card & Table Styling */
@@ -183,7 +183,7 @@ body {
     background: #ffffff !important;
     border-radius: 16px !important;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
-    border: 1px solid #eef1f6 !important;
+    border: 1px solid #e2e8f0 !important;
 }
 
 .table-responsive {
@@ -192,7 +192,7 @@ body {
 }
 
 .table-dark {
-    background-color: #1e1e2d !important;
+    background-color: #0f172a !important;
     color: #ffffff !important;
 }
 
@@ -202,20 +202,46 @@ body {
 }
 
 .form-select:focus {
-    border-color: #ff5722 !important;
-    box-shadow: 0 0 0 0.25rem rgba(255, 87, 34, 0.25) !important;
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 0.25rem rgba(37, 99, 235, 0.25) !important;
 }
 
 /* Buttons & Badges */
 .btn-primary {
-    background-color: #ff5722 !important;
-    border-color: #ff5722 !important;
+    background-color: #2563eb !important;
+    border-color: #2563eb !important;
+    color: #ffffff !important;
     font-weight: 700;
 }
 
 .btn-primary:hover {
-    background-color: #e64a19 !important;
-    border-color: #e64a19 !important;
+    background-color: #1d4ed8 !important;
+    border-color: #1d4ed8 !important;
+}
+
+.btn-warning {
+    background-color: #2563eb !important;
+    border-color: #2563eb !important;
+    color: #ffffff !important;
+}
+
+.btn-warning:hover {
+    background-color: #1d4ed8 !important;
+    border-color: #1d4ed8 !important;
+    color: #ffffff !important;
+}
+
+.text-warning {
+    color: #2563eb !important;
+}
+
+.bg-warning {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+}
+
+.border-warning {
+    border-color: #2563eb !important;
 }
 
 /* Responsive adjustments */

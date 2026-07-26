@@ -90,20 +90,71 @@
         </div>
     </nav>
 
-    <!-- Banner -->
+    <!-- Banner Auto Carousel (Chuyển ảnh tự động 2.5s từ thư mục static/img/banner/) -->
     <div class="container my-3 my-md-4">
-        <div class="hero-banner-flex d-flex align-items-center justify-content-between p-4 p-md-5 rounded-4 text-white shadow-lg" style="background: linear-gradient(135deg, #111111 0%, #292929 100%);">
-            <div class="hero-content d-flex flex-column justify-content-center align-items-start gap-2 gap-md-3 col-12 col-md-7">
-                <span class="badge bg-warning text-dark px-3 py-2 fs-7 fw-bold">BỘ SƯU TẬP 2026</span>
-                <h1 class="display-6 display-md-5 fw-extrabold text-uppercase text-warning m-0">GIÀY THỂ THAO CHÍNH HÃNG</h1>
-                <p class="fs-7 fs-md-6 text-light opacity-75 m-0">
-                    Khám phá các dòng giày Sneaker, Running đỉnh cao từ Nike, Adidas, Jordan, Puma, Converse, Vans... Đảm bảo 100% chất lượng.
-                </p>
-                <a href="{{ url_for('sanphamus') }}" class="btn btn-warning btn-md btn-md-lg rounded-pill px-4 fw-bold shadow mt-2"><i class="fas fa-shoe-prints me-2"></i>MUA NGAY</a>
+        <div id="heroBannerCarousel" class="carousel slide carousel-fade shadow-lg rounded-4 overflow-hidden" data-bs-ride="carousel" data-bs-interval="2500">
+            <div class="carousel-indicators mb-3">
+                <button type="button" data-bs-target="#heroBannerCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+                <button type="button" data-bs-target="#heroBannerCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroBannerCarousel" data-bs-slide-to="2"></button>
+                <button type="button" data-bs-target="#heroBannerCarousel" data-bs-slide-to="3"></button>
+                <button type="button" data-bs-target="#heroBannerCarousel" data-bs-slide-to="4"></button>
             </div>
-            <div class="hero-img-box d-none d-md-flex align-items-center justify-content-center col-md-4">
-                <img src="{{ url_for('static', filename='img/banner_hero_shoe.png') }}" alt="Giày Nổi Bật" onerror="this.src='/static/img/default_shoe.png'" class="img-fluid floating-img" style="max-height: 220px; filter: drop-shadow(0 15px 25px rgba(255, 193, 7, 0.3));" />
+            <div class="carousel-inner rounded-4">
+                <div class="carousel-item active position-relative">
+                    <img src="{{ url_for('static', filename='img/banner/1.jpg') }}" onerror="this.src='/static/img/default_shoe.png'" class="d-block w-100 object-fit-cover" style="height: 360px; filter: brightness(0.7);" alt="Banner 1">
+                    <div class="carousel-caption d-flex flex-column align-items-start justify-content-center text-start p-4 p-md-5" style="top:0; bottom:0; left:0; right:0; background: linear-gradient(90deg, rgba(15,23,42,0.85) 0%, rgba(15,23,42,0.2) 100%);">
+                        <span class="badge bg-primary text-white px-3 py-2 fs-7 fw-bold mb-2">BỘ SƯU TẬP SNEAKER 2026</span>
+                        <h2 class="display-6 fw-extrabold text-uppercase text-white mb-2">GIÀY THỂ THAO CHÍNH HÃNG</h2>
+                        <p class="fs-7 text-light opacity-90 d-none d-md-block mb-3">Khám phá các dòng giày Nike, Adidas, Jordan đỉnh cao phong cách.</p>
+                        <a href="{{ url_for('sanphamus') }}" class="btn btn-warning rounded-pill px-4 py-2 fw-bold shadow"><i class="fas fa-bolt me-2"></i>MUA NGAY</a>
+                    </div>
+                </div>
+                <div class="carousel-item position-relative">
+                    <img src="{{ url_for('static', filename='img/banner/2.jpg') }}" onerror="this.src='/static/img/default_shoe.png'" class="d-block w-100 object-fit-cover" style="height: 360px; filter: brightness(0.7);" alt="Banner 2">
+                    <div class="carousel-caption d-flex flex-column align-items-start justify-content-center text-start p-4 p-md-5" style="top:0; bottom:0; left:0; right:0; background: linear-gradient(90deg, rgba(15,23,42,0.85) 0%, rgba(15,23,42,0.2) 100%);">
+                        <span class="badge bg-primary text-white px-3 py-2 fs-7 fw-bold mb-2">HOT TREND SNEAKER</span>
+                        <h2 class="display-6 fw-extrabold text-uppercase text-white mb-2">ĐIỂM NHẤN PHONG CÁCH</h2>
+                        <p class="fs-7 text-light opacity-90 d-none d-md-block mb-3">Sở hữu những đôi giày hot nhất thị trường với giá ưu đãi cực tốt.</p>
+                        <a href="{{ url_for('sanphamus') }}" class="btn btn-warning rounded-pill px-4 py-2 fw-bold shadow"><i class="fas fa-shopping-bag me-2"></i>XEM BỘ SƯU TẬP</a>
+                    </div>
+                </div>
+                <div class="carousel-item position-relative">
+                    <img src="{{ url_for('static', filename='img/banner/3.jpg') }}" onerror="this.src='/static/img/default_shoe.png'" class="d-block w-100 object-fit-cover" style="height: 360px; filter: brightness(0.7);" alt="Banner 3">
+                    <div class="carousel-caption d-flex flex-column align-items-start justify-content-center text-start p-4 p-md-5" style="top:0; bottom:0; left:0; right:0; background: linear-gradient(90deg, rgba(15,23,42,0.85) 0%, rgba(15,23,42,0.2) 100%);">
+                        <span class="badge bg-primary text-white px-3 py-2 fs-7 fw-bold mb-2">PHIÊN BẢN GIỚI HẠN</span>
+                        <h2 class="display-6 fw-extrabold text-uppercase text-white mb-2">ĐÊM THỜI TRANG ĐƯỜNG PHỐ</h2>
+                        <p class="fs-7 text-light opacity-90 d-none d-md-block mb-3">Thiết kế đột phá công nghệ đệm êm ái cho mọi chuyến đi.</p>
+                        <a href="{{ url_for('sanphamus') }}" class="btn btn-warning rounded-pill px-4 py-2 fw-bold shadow"><i class="fas fa-fire me-2"></i>KHÁM PHÁ NGAY</a>
+                    </div>
+                </div>
+                <div class="carousel-item position-relative">
+                    <img src="{{ url_for('static', filename='img/banner/4.jpg') }}" onerror="this.src='/static/img/default_shoe.png'" class="d-block w-100 object-fit-cover" style="height: 360px; filter: brightness(0.7);" alt="Banner 4">
+                    <div class="carousel-caption d-flex flex-column align-items-start justify-content-center text-start p-4 p-md-5" style="top:0; bottom:0; left:0; right:0; background: linear-gradient(90deg, rgba(15,23,42,0.85) 0%, rgba(15,23,42,0.2) 100%);">
+                        <span class="badge bg-primary text-white px-3 py-2 fs-7 fw-bold mb-2">RUNNING & SPORT</span>
+                        <h2 class="display-6 fw-extrabold text-uppercase text-white mb-2">BỨC PHÁ MỌI GIỚI HẠN</h2>
+                        <p class="fs-7 text-light opacity-90 d-none d-md-block mb-3">Giày chạy bộ chuyên nghiệp chống trơn trượt tối đa.</p>
+                        <a href="{{ url_for('sanphamus') }}" class="btn btn-warning rounded-pill px-4 py-2 fw-bold shadow"><i class="fas fa-running me-2"></i>MUA SẮM NGAY</a>
+                    </div>
+                </div>
+                <div class="carousel-item position-relative">
+                    <img src="{{ url_for('static', filename='img/banner/5.jpg') }}" onerror="this.src='/static/img/default_shoe.png'" class="d-block w-100 object-fit-cover" style="height: 360px; filter: brightness(0.7);" alt="Banner 5">
+                    <div class="carousel-caption d-flex flex-column align-items-start justify-content-center text-start p-4 p-md-5" style="top:0; bottom:0; left:0; right:0; background: linear-gradient(90deg, rgba(15,23,42,0.85) 0%, rgba(15,23,42,0.2) 100%);">
+                        <span class="badge bg-primary text-white px-3 py-2 fs-7 fw-bold mb-2">ƯU ĐÃI ĐẶC BIỆT</span>
+                        <h2 class="display-6 fw-extrabold text-uppercase text-white mb-2">SHOE STORE VIỆT NAM</h2>
+                        <p class="fs-7 text-light opacity-90 d-none d-md-block mb-3">Miễn phí giao hàng toàn quốc - Bảo hành chính hãng 100%.</p>
+                        <a href="{{ url_for('sanphamus') }}" class="btn btn-warning rounded-pill px-4 py-2 fw-bold shadow"><i class="fas fa-star me-2"></i>KHÁM PHÁ BỘ SƯU TẬP</a>
+                    </div>
+                </div>
             </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroBannerCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Trước</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroBannerCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Sau</span>
+            </button>
         </div>
     </div>
 
