@@ -17,7 +17,7 @@ body {
     font-family: "Manrope", sans-serif;
     font-weight: 500;
     font-style: normal;
-    color: #333;
+    color: var(--color-dark-bg);
     overflow-x: hidden;
     font-size: 14px;
     padding-top: 0;
@@ -26,12 +26,12 @@ body {
 
 /* Topbar & Header Custom Responsive Styling */
 .topbar-area {
-    background: #111111 !important;
+    background: var(--color-dark-bg) !important;
     font-size: 13.5px;
 }
 
 .topbar-area .user-greeting {
-    color: #ffffff;
+    color: var(--color-light-surface);
 }
 
 .topbar-area .user-login a {
@@ -45,8 +45,8 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: 8px 40px;
-    background: #ffffff;
-    border-bottom: 2px solid #f0f0f0;
+    background: var(--color-light-surface);
+    border-bottom: 2px solid var(--color-border);
 }
 
 .main-nav .logo img {
@@ -59,9 +59,9 @@ body {
     align-items: center;
     flex-grow: 1;
     margin: 0 30px;
-    background: #f5f5f5;
+    background: var(--color-border);
     border-radius: 25px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--color-border);
     overflow: hidden;
     max-width: 500px;
 }
@@ -118,7 +118,7 @@ body {
 }
 
 .main-nav .navbar ul li a:hover {
-    color: #2563eb;
+    color: var(--brand-blue);
 }
 
 .main-nav .navbar ul li a i {
@@ -145,13 +145,13 @@ body {
 .main-nav .navbar .dropdown-menu li a {
     display: flex;
     align-items: center;
-    color: #333;
+    color: var(--color-dark-bg);
     font-size: 14px;
     transition: color 0.3s ease;
 }
 
 .main-nav .navbar .dropdown-menu li a:hover {
-    color: #2563eb;
+    color: var(--brand-blue);
 }
 
 .main-nav .navbar .dropdown-menu li a i {
@@ -199,7 +199,7 @@ body {
         font-size: 35px;
         margin-top: 75px;
         margin-left: 50px;
-        color: #ffffff;
+        color: var(--color-light-surface);
     }
 
     .banners .box-left p {
@@ -212,17 +212,17 @@ body {
         width: 191px;
         height: 40px;
         margin-top: 41px;
-        background: #1d1a1a;
+        background: var(--color-dark-bg);
         border: none;
         outline: none;
-        color: #fff;
+        color: var(--color-light-surface);
         font-weight: bold;
         border-radius: 20px;
         transition: 0.4s;
     }
 
 .banners .box-left button:hover {
-    background: #2563eb;
+    background: var(--brand-blue);
 }
 
 .banners .box-right {
@@ -280,7 +280,7 @@ body {
     }
 
         .menu-con a:hover {
-            color: #2563eb;
+            color: var(--brand-blue);
         }
 
         .menu-con a i {
@@ -288,7 +288,7 @@ body {
         }
 
     .menu-con .active a {
-        color: #2563eb;
+        color: var(--brand-blue);
     }
 
 
@@ -298,7 +298,7 @@ body {
     text-align: center;
     margin-top: 50px;
     font-size: 32px;
-    color: #1a0d0f;
+    color: var(--color-dark-bg);
 }
 
 .danhmuc {
@@ -332,7 +332,7 @@ body {
 .danhmuc h6 {
     margin-top: 15px;
     font-size: 17px;
-    color: #000000;
+    color: var(--color-dark-bg);
     text-align: center;
     transition: color 0.3s ease, transform 0.3s ease;
 }
@@ -363,8 +363,8 @@ body {
     display: flex;
     justify-content: space-around;
     padding: 20px;
-    background-color: #fff;
-    border-top: 1px solid #ddd;
+    background-color: var(--color-light-surface);
+    border-top: 1px solid var(--color-border);
 }
 
 .footer-section {
@@ -390,7 +390,7 @@ body {
 
             .footer-section ul li a {
                 text-decoration: none;
-                color: #333;
+                color: var(--color-dark-bg);
             }
 
                 .footer-section ul li a:hover {
@@ -399,7 +399,7 @@ body {
 
 .social-icons a {
     margin-right: 10px;
-    color: #333;
+    color: var(--color-dark-bg);
 }
 
     .social-icons a:hover {
@@ -408,7 +408,7 @@ body {
 
 .footer-bottom {
     text-align: center;
-    background-color: #333;
+    background-color: var(--color-dark-bg);
     color: white;
     padding: 10px 0;
 }
@@ -432,7 +432,7 @@ body {
 
         .footer-section ul li a {
             text-decoration: none;
-            color: #333;
+            color: var(--color-dark-bg);
         }
 
             .footer-section ul li a:hover {
@@ -441,7 +441,7 @@ body {
 
 .social-icons a {
     margin-right: 10px;
-    color: #333;
+    color: var(--color-dark-bg);
 }
 
     .social-icons a:hover {
@@ -450,13 +450,13 @@ body {
 
 .customer-service {
     text-align: center;
-    background-color: #f0f0f0;
+    background-color: var(--color-border);
     padding: 10px 0;
 }
 
 .footer-bottom {
     text-align: center;
-    background-color: #333;
+    background-color: var(--color-dark-bg);
     color: white;
     padding: 10px 0;
 }
@@ -532,8 +532,8 @@ body {
 }
 
 .product {
-    background-color: #fff;
-    border: 1px solid #ddd;
+    background-color: var(--color-light-surface);
+    border: 1px solid var(--color-border);
     padding: 8px;
     text-align: center;
     border-radius: 8px;
@@ -548,14 +548,14 @@ body {
     width: 100%;
     height: 300px; /* Set a fixed height for the image */
     object-fit: cover; /* Ensure the image covers the area without distortion */
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--color-border);
     padding-bottom: 10px;
     margin-bottom: 10px;
 }
 
     .product h2 {
         font-size: 16px;
-        color: #333;
+        color: var(--color-dark-bg);
         margin: 10px 0;
         white-space: nowrap;
         overflow: hidden;
@@ -577,7 +577,7 @@ body {
     padding: 10px 20px;
     border: 1px solid var(--brand-blue);
     background-color: var(--brand-blue);
-    color: #f9f9f9;
+    color: var(--color-light-surface);
     text-decoration: none;
     font-size: 14px;
     cursor: pointer;
@@ -621,7 +621,7 @@ body {
         .sort-options input[type="radio"] + span {
             position: relative;
             padding-left: 25px;
-            color: #333;
+            color: var(--color-dark-bg);
         }
 
             .sort-options input[type="radio"] + span::before {
@@ -632,14 +632,14 @@ body {
                 transform: translateY(-50%);
                 width: 16px;
                 height: 16px;
-                border: 1px solid #ccc;
+                border: 1px solid var(--color-border);
                 border-radius: 50%;
-                background-color: #fff;
+                background-color: var(--color-light-surface);
             }
 
         .sort-options input[type="radio"]:checked + span::before {
-            background-color: #2563eb;
-            border-color: #2563eb;
+            background-color: var(--brand-blue);
+            border-color: var(--brand-blue);
         }
 
         .sort-options input[type="radio"]:checked + span::after {
@@ -649,7 +649,7 @@ body {
             top: 50%;
             transform: translateY(-50%);
             font-size: 12px;
-            color: #fff;
+            color: var(--color-light-surface);
         }
 /*----------------------- Phân trang ---------------------------*/
 .phantrang {
@@ -662,8 +662,8 @@ body {
         margin: 0 5px;
         padding: 8px 16px;
         text-decoration: none;
-        color: #333;
-        border: 1px solid #ddd;
+        color: var(--color-dark-bg);
+        border: 1px solid var(--color-border);
         border-radius: 4px;
         transition: background-color 0.3s, color 0.3s;
     }
@@ -675,7 +675,7 @@ body {
         }
 
         .phantrang a:hover:not(.active) {
-            background-color: #ddd;
+            background-color: var(--color-border);
             color: var(--brand-blue);
         }
 
@@ -699,7 +699,7 @@ body {
     }
 
         .content a:hover {
-            color: #2563eb;
+            color: var(--brand-blue);
         }
 
     .content i {
@@ -707,7 +707,7 @@ body {
     }
 
     .content .content-dau {
-        color: #999;
+        color: var(--color-muted);
         margin: 0 5px;
     }
 
@@ -716,43 +716,43 @@ body {
 /* Giỏ hàng CSS */
 .giohang {
     padding: 20px;
-    background-color: #f8f9fa;
+    background-color: var(--color-border);
     margin-top:-20px;
 }
 
 .giohang h2 {
     text-align: center;
     margin-bottom: 20px;
-    color: #333;
+    color: var(--color-dark-bg);
 }
 
 .giohang-table {
     width: 100%;
     border-collapse: collapse;
-    background-color: #fff;
+    background-color: var(--color-light-surface);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
     .giohang-table thead {
-        background-color: #2563eb;
+        background-color: var(--brand-blue);
     }
 
         .giohang-table thead th {
             padding: 15px;
             font-size: 16px;
             font-weight: 600;
-            color: #fff;
+            color: var(--color-light-surface);
             text-align: left;
         }
 
     .giohang-table tbody tr {
-        border-bottom: 1px solid #ddd;
+        border-bottom: 1px solid var(--color-border);
     }
 
     .giohang-table tbody td {
         padding: 15px;
         font-size: 14px;
-        color: #333;
+        color: var(--color-dark-bg);
     }
 
         .giohang-table tbody td img {
@@ -765,7 +765,7 @@ body {
         .giohang-table tbody td input[type="text"] {
             width: 40%;
             padding: 8px;
-            border: 1px solid #ddd;
+            border: 1px solid var(--color-border);
             border-radius: 4px;
             font-size: 14px;
         }
@@ -777,12 +777,12 @@ body {
         }
 
             .giohang-table tbody td a:hover {
-                color: #2563eb;
+                color: var(--brand-blue);
             }
 
         .giohang-table tbody td input[disabled] {
-            background-color: #f8f9fa;
-            color: #555;
+            background-color: var(--color-border);
+            color: var(--color-muted);
         }
 
         .giohang-table tbody td:last-child {
@@ -803,7 +803,7 @@ body {
         display: block;
         text-align: right;
         padding: 10px;
-        border-bottom: 1px solid #ddd;
+        border-bottom: 1px solid var(--color-border);
         position: relative;
     }
 
@@ -813,7 +813,7 @@ body {
         left: 10px;
         width: calc(100% - 20px);
         padding: 10px;
-        background-color: #2563eb;
+        background-color: var(--brand-blue);
         color: white;
         font-weight: bold;
         border-radius: 4px;
@@ -837,8 +837,8 @@ body {
 .billing-section {
     margin-top: 20px;
     padding: 20px;
-    background-color: #f8f9fa;
-    border: 1px solid #ddd;
+    background-color: var(--color-border);
+    border: 1px solid var(--color-border);
     border-radius: 5px;
     justify-content: end;
 }
@@ -857,7 +857,7 @@ body {
 .billing-section .summary {
     padding: 10px;
     background-color: white;
-    border: 1px solid #ddd;
+    border: 1px solid var(--color-border);
     border-radius: 5px;
 }
 
@@ -873,8 +873,8 @@ body {
         }
 /*---------Footer ------------*/
 footer {
-    background-color: #f8f8f8;
-    color: #333;
+    background-color: var(--color-border);
+    color: var(--color-dark-bg);
     margin-top:20px;
 }
 
@@ -927,8 +927,8 @@ footer {
     display: flex;
     justify-content: space-around;
     padding: 20px;
-    background-color: #fff;
-    border-top: 1px solid #ddd;
+    background-color: var(--color-light-surface);
+    border-top: 1px solid var(--color-border);
 }
 
 .footer-section {
@@ -954,7 +954,7 @@ footer {
 
             .footer-section ul li a {
                 text-decoration: none;
-                color: #333;
+                color: var(--color-dark-bg);
             }
 
                 .footer-section ul li a:hover {
@@ -963,7 +963,7 @@ footer {
 
 .social-icons a {
     margin-right: 10px;
-    color: #333;
+    color: var(--color-dark-bg);
 }
 
     .social-icons a:hover {
@@ -972,7 +972,7 @@ footer {
 
 .footer-bottom {
     text-align: center;
-    background-color: #333;
+    background-color: var(--color-dark-bg);
     color: white;
     padding: 10px 0;
 }
@@ -996,7 +996,7 @@ footer {
 
         .footer-section ul li a {
             text-decoration: none;
-            color: #333;
+            color: var(--color-dark-bg);
         }
 
             .footer-section ul li a:hover {
@@ -1005,7 +1005,7 @@ footer {
 
 .social-icons a {
     margin-right: 10px;
-    color: #333;
+    color: var(--color-dark-bg);
 }
 
     .social-icons a:hover {
@@ -1014,13 +1014,13 @@ footer {
 
 .customer-service {
     text-align: center;
-    background-color: #f0f0f0;
+    background-color: var(--color-border);
     padding: 10px 0;
 }
 
 .footer-bottom {
     text-align: center;
-    background-color: #333;
+    background-color: var(--color-dark-bg);
     color: white;
     padding: 10px 0;
 }
@@ -1031,7 +1031,7 @@ footer {
     /*    max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
-    background-color: #fff;
+    background-color: var(--color-light-surface);
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);*/
 }
@@ -1043,7 +1043,7 @@ footer {
 }
 
 .form-column {
-    background-color: #f9f9f9;
+    background-color: var(--color-light-surface);
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -1051,7 +1051,7 @@ footer {
 
     .form-column h2 {
         margin-bottom: 20px;
-        color: #333;
+        color: var(--color-dark-bg);
         font-size: 22px;
     }
 
@@ -1059,12 +1059,12 @@ footer {
         width: 100%;
         padding: 10px;
         margin-bottom: 10px;
-        border: 1px solid #ccc;
+        border: 1px solid var(--color-border);
         border-radius: 4px;
     }
 
         .form-column input[type="text"], .form-column input[type="email"], .form-column input[type="tel"], .form-column select, .form-column textarea {
-            background-color: #fff;
+            background-color: var(--color-light-surface);
         }
 
     .form-column button {
@@ -1095,7 +1095,7 @@ footer {
     }
 
 .transport-payment {
-    background-color: #f9f9f9;
+    background-color: var(--color-light-surface);
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -1106,7 +1106,7 @@ footer {
     }
 
 .order-summary {
-    background-color: #f9f9f9;
+    background-color: var(--color-light-surface);
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -1114,7 +1114,7 @@ footer {
 
     .order-summary h2 {
         margin-bottom: 20px;
-        color: #333;
+        color: var(--color-dark-bg);
         font-size: 20px;
     }
 
@@ -1165,7 +1165,7 @@ footer {
 .sidebar {
     width: 25%;
     padding: 10px;
-    background-color: #e6e6fa;
+    background-color: var(--color-border);
 }
 
 .sidebar-section {
@@ -1197,7 +1197,7 @@ footer {
 
             .sidebar-section ul li a {
                 text-decoration: none;
-                color: #333;
+                color: var(--color-dark-bg);
             }
 
                 .sidebar-section ul li a:hover {
@@ -1207,21 +1207,21 @@ footer {
 .main-content {
     width: 70%;
     padding: 20px;
-    background-color: #fff;
+    background-color: var(--color-light-surface);
     margin-top: -50px;
 }
 
     .main-content h2 {
         font-size: 24px;
-        color: #333;
+        color: var(--color-dark-bg);
         margin-bottom: 20px;
     }
 
 .news-card {
     display: flex;
     margin-bottom: 20px;
-    background-color: #f9f9f9;
-    border: 1px solid #ddd;
+    background-color: var(--color-light-surface);
+    border: 1px solid var(--color-border);
     padding: 10px;
 }
 
@@ -1237,13 +1237,13 @@ footer {
 
     .news-content h3 {
         font-size: 20px;
-        color: #333;
+        color: var(--color-dark-bg);
         margin: 0 0 10px;
     }
 
     .news-content p {
         margin: 0 0 10px;
-        color: #666;
+        color: var(--color-muted);
     }
 
 /*----------------------- Bài viết mới -----------------------------*/
@@ -1254,7 +1254,7 @@ footer {
 
 .bai-viet-moi h2 {
     text-align: center;
-    color: #000;
+    color: var(--color-dark-bg);
     font-weight: bold;
     margin-bottom: 20px;
 }
@@ -1268,8 +1268,8 @@ footer {
 
 .article {
     width: calc(25% - 15px);
-    background-color: #f9f9f9;
-    border: 1px solid #e0e0e0;
+    background-color: var(--color-light-surface);
+    border: 1px solid var(--color-border);
     border-radius: 5px;
     text-align: center;
     overflow: hidden;
@@ -1282,13 +1282,13 @@ footer {
 
 .article h3 {
     font-size: 16px;
-    color: #333;
+    color: var(--color-dark-bg);
     margin: 10px 0;
 }
 
 .article p {
     font-size: 14px;
-    color: #666;
+    color: var(--color-muted);
     padding: 0 10px;
     height: 50px;
     overflow: hidden;
@@ -1299,15 +1299,15 @@ footer {
     display: inline-block;
     margin: 10px 0;
     padding: 5px 10px;
-    background-color: #2563eb;
-    color: #fff;
+    background-color: var(--brand-blue);
+    color: var(--color-light-surface);
     text-decoration: none;
     border-radius: 3px;
     font-size: 14px;
 }
 
 .article a:hover {
-    background-color: #2563eb;
+    background-color: var(--brand-blue);
 }
 /*------------------- Trang tin tức -----------------------*/
 .news-section {
@@ -1315,10 +1315,10 @@ footer {
   }
   
   .news-section h1 {
-    color: #2563eb;
+    color: var(--brand-blue);
     text-transform: uppercase;
     margin-bottom: 20px;
-    border-left:5px solid #2563eb;
+    border-left:5px solid var(--brand-blue);
     margin-left: 20px;
     padding: 10px;
     margin-top: 30px;
@@ -1340,7 +1340,7 @@ footer {
   }
   
   .news-item {
-    border: 1px solid #ddd;
+    border: 1px solid var(--color-border);
     border-radius: 5px;
     overflow: hidden;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
@@ -1353,19 +1353,19 @@ footer {
   
   .news-item h2 {
     font-size: 18px;
-    color: #2563eb;
+    color: var(--brand-blue);
     margin: 10px;
   }
   
   .news-item p {
     font-size: 14px;
-    color: #555;
+    color: var(--color-muted);
     margin: 0 10px 10px 10px;
   }
   
   .news-sidebar {
     flex: 1;
-    border-left: 1px solid #ddd;
+    border-left: 1px solid var(--color-border);
     padding-left: 30px;
   }
   
@@ -1373,7 +1373,7 @@ footer {
     width: 100%;
     padding: 10px;
     margin-bottom: 20px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--color-border);
     border-radius: 5px;
   }
   
@@ -1388,7 +1388,7 @@ footer {
   
   .recent-posts li a {
     text-decoration: none;
-    color: #2563eb;
+    color: var(--brand-blue);
     font-size: 14px;
   }
   
@@ -1410,12 +1410,12 @@ footer {
 
 .contact-header h1 {
     font-size: 36px;
-    color: #333;
+    color: var(--color-dark-bg);
 }
 
 .contact-header p {
     font-size: 16px;
-    color: #666;
+    color: var(--color-muted);
 }
 
 .contact-form, .contact-map {
@@ -1443,20 +1443,20 @@ footer {
     width: 100%;
     padding: 10px;
     margin-bottom: 15px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-border);
     border-radius: 5px;
     font-size: 14px;
 }
 
 .contact-form button {
-    background-color: #2563eb;
-    color: #fff;
+    background-color: var(--brand-blue);
+    color: var(--color-light-surface);
     cursor: pointer;
     border: none;
 }
 
 .contact-form button:hover {
-    background-color: #c48891;
+    background-color: var(--color-danger);
 }
 
 .contact-map iframe {
@@ -1471,7 +1471,7 @@ footer {
 .tt{
     margin-top: 35px;
     text-align: center;
-    color: #000;
+    color: var(--color-dark-bg);
 }
 .main-content {
     display: flex;
@@ -1482,19 +1482,19 @@ footer {
 
 .left-column, .right-column {
     padding: 20px;
-    background-color: #f9f9f9;
-    border: 1px solid #ddd;
+    background-color: var(--color-light-surface);
+    border: 1px solid var(--color-border);
 }
 
 .left-column {
-    background-color: #fff;
+    background-color: var(--color-light-surface);
     width: 60%;
     height:670px;
     margin-bottom: 15px;
 }
 
 .right-column {
-    background-color: #f3f3f3;
+    background-color: var(--color-border);
     width: 40%;
     height:670px;
     margin-bottom: 15px;
@@ -1518,7 +1518,7 @@ h2 {
 .form-group input, .form-group select, .form-group textarea {
     width: 80%;
     padding: 15px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-border);
     border-radius: 5px;
     margin-left: 30px;
 }
@@ -1531,7 +1531,7 @@ textarea {
     display: block;
     width: 30%;
     padding: 12px;
-    background-color: #2563eb;
+    background-color: var(--brand-blue);
     color: white;
     border: none;
     border-radius: 5px;
@@ -1541,13 +1541,13 @@ textarea {
 }
 
 .btntt:hover {
-    background-color: #0c6e5b;
+    background-color: var(--brand-blue);
 }
 
 .product {
     display: flex;
     align-items: center;
-    border-top: 1px solid #ccc;
+    border-top: 1px solid var(--color-border);
     padding: 15px;
 }
 
@@ -1566,7 +1566,7 @@ textarea {
     width: 70%;
     padding: 10px;
     margin-right: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-border);
     border-radius: 5px;
     padding: 15px;
 
@@ -1574,7 +1574,7 @@ textarea {
 
 .discount button {
     padding: 10px;
-    background-color: #0c6e5b;
+    background-color: var(--brand-blue);
     color: white;
     border: none;
     border-radius: 5px;
@@ -1582,13 +1582,13 @@ textarea {
 
 .summary p {
     margin: 10px 0;
-    border-top: 1px solid #ccc;
+    border-top: 1px solid var(--color-border);
     padding: 15px;
 }
 
 strong {
     font-size: 1.2em;
-    color: #0c6e5b;
+    color: var(--brand-blue);
 }
 .logo-container h3{
     font-size: 20px;
@@ -1610,8 +1610,8 @@ strong {
    SHOE STORE CUSTOM MODERN STYLES
 ========================================================= */
 .banners {
-    background: linear-gradient(135deg, #111111 0%, #262626 100%);
-    color: #ffffff;
+    background: linear-gradient(135deg, var(--color-dark-bg) 0%, var(--brand-blue) 100%);
+    color: var(--color-light-surface);
     padding: 50px 40px;
     border-radius: 12px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.2);
@@ -1626,7 +1626,7 @@ strong {
 }
 
 .box-left p {
-    color: #cccccc;
+    color: var(--color-border);
     font-size: 15px;
     max-width: 500px;
     margin: 15px 0 25px;
@@ -1636,7 +1636,7 @@ strong {
 .btn-banner {
     display: inline-block;
     background: var(--brand-blue);
-    color: #ffffff;
+    color: var(--color-light-surface);
     padding: 12px 30px;
     border-radius: 25px;
     text-decoration: none;
@@ -1653,7 +1653,7 @@ strong {
 
 .danhmuch2 h2 {
     font-weight: 800;
-    color: #111111;
+    color: var(--color-dark-bg);
     border-left: 5px solid var(--brand-blue);
     padding-left: 15px;
     margin: 30px 0 20px;
@@ -1668,9 +1668,9 @@ strong {
 }
 
 .product-card {
-    background: #ffffff;
+    background: var(--color-light-surface);
     border-radius: 10px;
-    border: 1px solid #eeeeee;
+    border: 1px solid var(--color-border);
     padding: 15px;
     text-align: center;
     transition: all 0.3s ease;
@@ -1691,7 +1691,7 @@ strong {
     overflow: hidden;
     border-radius: 8px;
     margin-bottom: 12px;
-    background: #f9f9f9;
+    background: var(--color-light-surface);
 }
 
 .product-img-wrapper img {
@@ -1714,7 +1714,7 @@ strong {
 }
 
 .product-title a {
-    color: #222222;
+    color: var(--color-dark-bg);
     text-decoration: none;
     transition: color 0.2s ease;
 }
@@ -1724,7 +1724,7 @@ strong {
 }
 
 .product-card .price {
-    color: #d32f2f;
+    color: var(--color-danger);
     font-size: 17px;
     font-weight: 800;
     margin: 6px 0;
@@ -1738,14 +1738,14 @@ strong {
 .product-size-select {
     padding: 4px 8px;
     border-radius: 4px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-border);
     font-size: 13px;
     outline: none;
 }
 
 .btn.add-to-cart {
-    background-color: #111111;
-    color: #ffffff;
+    background-color: var(--color-dark-bg);
+    color: var(--color-light-surface);
     border: none;
     padding: 10px 15px;
     border-radius: 6px;
@@ -1768,8 +1768,8 @@ strong {
 }
 
 .btn-size-item {
-    background: #f5f5f5;
-    border: 1.5px solid #dddddd;
+    background: var(--color-border);
+    border: 1.5px solid var(--color-border);
     padding: 8px 16px;
     border-radius: 6px;
     font-weight: 700;
@@ -1779,13 +1779,13 @@ strong {
 
 .btn-size-item:hover, .btn-size-item.selected {
     background: var(--brand-blue);
-    color: #ffffff;
+    color: var(--color-light-surface);
     border-color: var(--brand-blue);
 }
 
 .add-to-cart-detail {
     background: var(--brand-blue);
-    color: #ffffff;
+    color: var(--color-light-surface);
     border: none;
     padding: 12px 25px;
     border-radius: 6px;
@@ -1807,16 +1807,16 @@ table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
-    background-color: #fff;
+    background-color: var(--color-light-surface);
     margin-bottom: 80px;
 }
 th, td {
-    border: 1px solid #ddd;
+    border: 1px solid var(--color-border);
     padding: 10px;
     text-align: left;
 }
 th {
-    background-color: #f2f2f2;
+    background-color: var(--color-border);
 }
 .btn {
     padding: 8px 12px;
@@ -1827,15 +1827,15 @@ th {
     
 }
 .btn-warning {
-    background-color: #ffcc00;
+    background-color: var(--brand-blue);
 }
 .btn-danger {
-    background-color: #e74c3c;
+    background-color: var(--color-danger);
 }
 .btnthanhtoan{
     padding: 10px 30px;
-    background-color: #2563eb;
-    color: #fff;
+    background-color: var(--brand-blue);
+    color: var(--color-light-surface);
     border: none;
     border-radius: 5px;
     float: right;
@@ -1857,77 +1857,77 @@ th {
 }
 
 .bipbip {
-    color: #2563eb;
+    color: var(--brand-blue);
 }
 
 /* ==========================================================================
    MASTER BLACK & WHITE + ROYAL BLUE ACCENT DESIGN SYSTEM
-   Dominant Palette: Monochrome Black (#0f172a / #111111) & Clean White (#ffffff / #f8fafc)
-   Accent Palette: Royal Blue (#2563eb / #1d4ed8 / #3b82f6)
+   Dominant Palette: Monochrome Black (var(--color-dark-bg) / var(--color-dark-bg)) & Clean White (var(--color-light-surface) / var(--color-border))
+   Accent Palette: Royal Blue (var(--brand-blue) / var(--brand-blue) / var(--brand-blue))
 ========================================================================== */
 :root {
-    --bs-primary: #2563eb;
+    --bs-primary: var(--brand-blue);
     --bs-primary-rgb: 37, 99, 235;
-    --bs-warning: #2563eb;
+    --bs-warning: var(--brand-blue);
     --bs-warning-rgb: 37, 99, 235;
 }
 
 /* 1. Global Background & Text */
 body, html {
-    background-color: #f8fafc !important;
-    color: #0f172a !important;
+    background-color: var(--color-border) !important;
+    color: var(--color-dark-bg) !important;
     font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
 }
 
 /* 2. Topbar & Header Navigation */
 .topbar-area {
-    background-color: #0f172a !important;
-    color: #ffffff !important;
+    background-color: var(--color-dark-bg) !important;
+    color: var(--color-light-surface) !important;
 }
 
 .main-nav {
-    background-color: #ffffff !important;
-    border-bottom: 2px solid #e2e8f0 !important;
+    background-color: var(--color-light-surface) !important;
+    border-bottom: 2px solid var(--color-border) !important;
 }
 
 .main-nav .search-bar {
-    background: #f1f5f9 !important;
-    border: 1px solid #cbd5e1 !important;
+    background: var(--color-border) !important;
+    border: 1px solid var(--color-border) !important;
 }
 
 .main-nav .search-bar input {
-    color: #0f172a !important;
+    color: var(--color-dark-bg) !important;
 }
 
 .main-nav .search-bar button {
-    background-color: #2563eb !important;
-    color: #ffffff !important;
+    background-color: var(--brand-blue) !important;
+    color: var(--color-light-surface) !important;
 }
 
 .main-nav .search-bar button:hover {
-    background-color: #1d4ed8 !important;
+    background-color: var(--brand-blue) !important;
 }
 
 /* 3. Cards, Containers & Content Blocks */
 .card, .card-admin, .product-item-box, .product-card-flex {
-    background-color: #ffffff !important;
-    border: 1px solid #e2e8f0 !important;
+    background-color: var(--color-light-surface) !important;
+    border: 1px solid var(--color-border) !important;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
     border-radius: 14px !important;
-    color: #0f172a !important;
+    color: var(--color-dark-bg) !important;
 }
 
 .product-item-box:hover, .product-card-flex:hover {
-    border-color: #2563eb !important;
+    border-color: var(--brand-blue) !important;
     box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12) !important;
 }
 
 /* 4. Buttons System */
 /* Primary Action Button -> Royal Blue Accent */
 .btn-primary, .buy-now-btn, .buy-now-detail-btn, .btn-warning {
-    background-color: #2563eb !important;
-    border-color: #2563eb !important;
-    color: #ffffff !important;
+    background-color: var(--brand-blue) !important;
+    border-color: var(--brand-blue) !important;
+    color: var(--color-light-surface) !important;
     font-weight: 700 !important;
     transition: all 0.2s ease-in-out !important;
 }
@@ -1935,83 +1935,83 @@ body, html {
 .btn-primary:hover, .btn-primary:focus, .btn-primary:active,
 .buy-now-btn:hover, .buy-now-detail-btn:hover,
 .btn-warning:hover, .btn-warning:focus, .btn-warning:active {
-    background-color: #1d4ed8 !important;
-    border-color: #1d4ed8 !important;
-    color: #ffffff !important;
+    background-color: var(--brand-blue) !important;
+    border-color: var(--brand-blue) !important;
+    color: var(--color-light-surface) !important;
     box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
 }
 
 /* Secondary Action Button -> Black & White */
 .btn-dark {
-    background-color: #0f172a !important;
-    border-color: #0f172a !important;
-    color: #ffffff !important;
+    background-color: var(--color-dark-bg) !important;
+    border-color: var(--color-dark-bg) !important;
+    color: var(--color-light-surface) !important;
     font-weight: 700 !important;
 }
 
 .btn-dark:hover {
-    background-color: #1e293b !important;
-    border-color: #1e293b !important;
-    color: #ffffff !important;
+    background-color: var(--color-dark-bg) !important;
+    border-color: var(--color-dark-bg) !important;
+    color: var(--color-light-surface) !important;
 }
 
 .btn-outline-dark, .add-to-cart-btn, .add-to-cart-detail-btn {
-    background-color: #ffffff !important;
-    border-color: #0f172a !important;
-    color: #0f172a !important;
+    background-color: var(--color-light-surface) !important;
+    border-color: var(--color-dark-bg) !important;
+    color: var(--color-dark-bg) !important;
     font-weight: 700 !important;
 }
 
 .btn-outline-dark:hover, .add-to-cart-btn:hover, .add-to-cart-detail-btn:hover {
-    background-color: #0f172a !important;
-    border-color: #0f172a !important;
-    color: #ffffff !important;
+    background-color: var(--color-dark-bg) !important;
+    border-color: var(--color-dark-bg) !important;
+    color: var(--color-light-surface) !important;
 }
 
 .btn-outline-primary, .btn-outline-warning {
-    color: #2563eb !important;
-    border-color: #2563eb !important;
+    color: var(--brand-blue) !important;
+    border-color: var(--brand-blue) !important;
     font-weight: 700 !important;
 }
 
 .btn-outline-primary:hover, .btn-outline-warning:hover {
-    background-color: #2563eb !important;
-    color: #ffffff !important;
+    background-color: var(--brand-blue) !important;
+    color: var(--color-light-surface) !important;
 }
 
 /* 5. Typography & Text Accents */
 h1, h2, h3, h4, h5, h6, .fw-bold, .fw-extrabold {
-    color: #0f172a !important;
+    color: var(--color-dark-bg) !important;
 }
 
 .text-danger, .price-text, .text-warning, .text-primary {
-    color: #2563eb !important;
+    color: var(--brand-blue) !important;
 }
 
 .text-muted, .text-secondary {
-    color: #64748b !important;
+    color: var(--color-muted) !important;
 }
 
 /* 6. Badges & Accents */
 .badge, .bg-primary, .bg-warning {
-    background-color: #2563eb !important;
-    color: #ffffff !important;
+    background-color: var(--brand-blue) !important;
+    color: var(--color-light-surface) !important;
 }
 
 .border-warning, .border-primary {
-    border-color: #2563eb !important;
+    border-color: var(--brand-blue) !important;
 }
 
 /* 7. Footer */
 footer, .footer {
-    background-color: #0f172a !important;
-    color: #f8fafc !important;
+    background-color: var(--color-dark-bg) !important;
+    color: var(--color-border) !important;
 }
 
 footer a, .footer a {
-    color: #94a3b8 !important;
+    color: var(--color-muted) !important;
 }
 
 footer a:hover, .footer a:hover {
-    color: #3b82f6 !important;
+    color: var(--brand-blue) !important;
 }
