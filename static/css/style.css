@@ -1874,8 +1874,8 @@ th {
 
 /* 1. Global Background & Text */
 body, html {
-    background-color: var(--color-border) !important;
-    color: var(--color-dark-bg) !important;
+    background-color: var(--color-light-bg) !important;
+    color: var(--color-dark-text) !important;
     font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
 }
 
@@ -1891,12 +1891,12 @@ body, html {
 }
 
 .main-nav .search-bar {
-    background: var(--color-border) !important;
+    background: var(--color-light-bg) !important;
     border: 1px solid var(--color-border) !important;
 }
 
 .main-nav .search-bar input {
-    color: var(--color-dark-bg) !important;
+    color: var(--color-dark-text) !important;
 }
 
 .main-nav .search-bar button {
@@ -1905,25 +1905,26 @@ body, html {
 }
 
 .main-nav .search-bar button:hover {
-    background-color: var(--brand-blue) !important;
+    background-color: var(--brand-blue-hover) !important;
+    color: var(--color-light-surface) !important;
 }
 
 /* 3. Cards, Containers & Content Blocks */
 .card, .card-admin, .product-item-box, .product-card-flex {
     background-color: var(--color-light-surface) !important;
     border: 1px solid var(--color-border) !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
+    box-shadow: 0 4px 16px var(--color-shadow) !important;
     border-radius: 14px !important;
-    color: var(--color-dark-bg) !important;
+    color: var(--color-dark-text) !important;
 }
 
 .product-item-box:hover, .product-card-flex:hover {
     border-color: var(--brand-blue) !important;
-    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12) !important;
+    box-shadow: 0 8px 24px var(--brand-blue-glow) !important;
 }
 
-/* 4. Buttons System */
-/* Primary Action Button -> Royal Blue Accent */
+/* 4. Buttons System (Quy tắc tương phản chuẩn hóa) */
+/* Nút Nền Xanh Dương -> Bắt buộc Chữ Trắng tinh */
 .btn-primary, .buy-now-btn, .buy-now-detail-btn, .btn-warning {
     background-color: var(--brand-blue) !important;
     border-color: var(--brand-blue) !important;
@@ -1935,13 +1936,26 @@ body, html {
 .btn-primary:hover, .btn-primary:focus, .btn-primary:active,
 .buy-now-btn:hover, .buy-now-detail-btn:hover,
 .btn-warning:hover, .btn-warning:focus, .btn-warning:active {
-    background-color: var(--brand-blue) !important;
-    border-color: var(--brand-blue) !important;
+    background-color: var(--brand-blue-hover) !important;
+    border-color: var(--brand-blue-hover) !important;
     color: var(--color-light-surface) !important;
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
+    box-shadow: 0 4px 14px var(--brand-blue-shadow) !important;
 }
 
-/* Secondary Action Button -> Black & White */
+/* Nút Chữ Xanh Dương -> Bắt buộc Nền Trắng tinh hoặc Đen */
+.btn-outline-primary, .btn-outline-warning {
+    background-color: var(--color-light-surface) !important;
+    color: var(--brand-blue) !important;
+    border: 1.5px solid var(--brand-blue) !important;
+    font-weight: 700 !important;
+}
+
+.btn-outline-primary:hover, .btn-outline-warning:hover {
+    background-color: var(--brand-blue) !important;
+    color: var(--color-light-surface) !important;
+}
+
+/* Nút Nền Đen -> Chữ Trắng */
 .btn-dark {
     background-color: var(--color-dark-bg) !important;
     border-color: var(--color-dark-bg) !important;
@@ -1950,14 +1964,15 @@ body, html {
 }
 
 .btn-dark:hover {
-    background-color: var(--color-dark-bg) !important;
-    border-color: var(--color-dark-bg) !important;
+    background-color: var(--color-dark-surface) !important;
+    border-color: var(--color-dark-surface) !important;
     color: var(--color-light-surface) !important;
 }
 
+/* Nút Chữ Đen -> Nền Trắng tinh */
 .btn-outline-dark, .add-to-cart-btn, .add-to-cart-detail-btn {
     background-color: var(--color-light-surface) !important;
-    border-color: var(--color-dark-bg) !important;
+    border: 1.5px solid var(--color-dark-bg) !important;
     color: var(--color-dark-bg) !important;
     font-weight: 700 !important;
 }
@@ -1965,17 +1980,6 @@ body, html {
 .btn-outline-dark:hover, .add-to-cart-btn:hover, .add-to-cart-detail-btn:hover {
     background-color: var(--color-dark-bg) !important;
     border-color: var(--color-dark-bg) !important;
-    color: var(--color-light-surface) !important;
-}
-
-.btn-outline-primary, .btn-outline-warning {
-    color: var(--brand-blue) !important;
-    border-color: var(--brand-blue) !important;
-    font-weight: 700 !important;
-}
-
-.btn-outline-primary:hover, .btn-outline-warning:hover {
-    background-color: var(--brand-blue) !important;
     color: var(--color-light-surface) !important;
 }
 
