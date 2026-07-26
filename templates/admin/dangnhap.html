@@ -186,6 +186,32 @@
         <!-- Bootstrap 5 JS Bundle & jQuery -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
         <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-        <script> $(document).ready(function() { $('#btnSendOtp').on('click', function() { const email = $('#lossPassEmail').val(); if (!email) { alert('Vui lòng nhập Email!'); return; } $('#otpNotice').html('<div class="text-primary fw-semibold"><i class="fas fa-spinner fa-spin me-1"></i> Đang gửi mã OTP...</div>'); $.ajax({ url: '/CheckLossPassEmail', method: 'POST', contentType: 'application/json', data: JSON.stringify({ lossPassEmail: email }), success: function(res) { $('#otpNotice').html('<div class="alert alert-success mt-2 py-2 fs-7">' + res.message + '</div>'); }, error: function(err) { const msg = err.responseJSON ? err.responseJSON.message : 'Có lỗi xảy ra.'; $('#otpNotice').html('<div class="alert alert-danger mt-2 py-2 fs-7">' + msg + '</div>'); } }); }); }); </script>
+        <script>
+        $(document).ready(function()  {
+            $('#btnSendOtp').on('click', function()  {
+                const email = $('#lossPassEmail').val();
+                if (!email)  {
+                    alert('Vui lòng nhập Email!');
+                    return;
+                }
+                $('#otpNotice').html('<div class="text-primary fw-semibold"><i class="fas fa-spinner fa-spin me-1"></i> Đang gửi mã OTP...</div>');
+                $.ajax( {
+                    url: '/CheckLossPassEmail', method: 'POST', contentType: 'application/json', data: JSON.stringify( {
+                        lossPassEmail: email
+                    }
+                    ), success: function(res)  {
+                        $('#otpNotice').html('<div class="alert alert-success mt-2 py-2 fs-7">' + res.message + '</div>');
+                    }
+                    , error: function(err)  {
+                        const msg = err.responseJSON ? err.responseJSON.message : 'Có lỗi xảy ra.';
+                        $('#otpNotice').html('<div class="alert alert-danger mt-2 py-2 fs-7">' + msg + '</div>');
+                    }
+                }
+                );
+            }
+            );
+        }
+        );
+        </script>
     </body>
 </html>

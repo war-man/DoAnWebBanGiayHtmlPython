@@ -331,6 +331,28 @@
         <!-- Bootstrap 5 Bundle JS & jQuery -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
         <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-        <script> $(document).ready(function() { $('#filterBrand, #filterCategory').on('change', function() { const brand = $('#filterBrand').val(); const category = $('#filterCategory').val(); $('.shoe-row').each(function() { const rowBrand = $(this).data('brand'); const rowCategory = $(this).data('category'); const brandMatch = !brand || rowBrand === brand; const catMatch = !category || rowCategory === category; if (brandMatch && catMatch) { $(this).show(); } else { $(this).hide(); } }); }); }); </script>
+        <script>
+        $(document).ready(function()  {
+            $('#filterBrand, #filterCategory').on('change', function()  {
+                const brand = $('#filterBrand').val();
+                const category = $('#filterCategory').val();
+                $('.shoe-row').each(function()  {
+                    const rowBrand = $(this).data('brand');
+                    const rowCategory = $(this).data('category');
+                    const brandMatch = !brand || rowBrand === brand;
+                    const catMatch = !category || rowCategory === category;
+                    if (brandMatch && catMatch)  {
+                        $(this).show();
+                    }
+                    else  {
+                        $(this).hide();
+                    }
+                }
+                );
+            }
+            );
+        }
+        );
+        </script>
     </body>
 </html>

@@ -263,6 +263,28 @@
         <!-- Thư viện JavaScript -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
         <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-        <script> $(document).ready(function() { $(document).on('click', '.delete-cart-btn', function() { const masp = $(this).data('masp'); const size = $(this).data('size'); if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng?')) { $.ajax({ url: '/delete_cart_item', method: 'POST', data: { masp: masp, size: size }, success: function(res) { if (res.status === 'success') { location.reload(); } } }); } }); }); </script>
+        <script>
+        $(document).ready(function()  {
+            $(document).on('click', '.delete-cart-btn', function()  {
+                const masp = $(this).data('masp');
+                const size = $(this).data('size');
+                if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng?'))  {
+                    $.ajax( {
+                        url: '/delete_cart_item', method: 'POST', data:  {
+                            masp: masp, size: size
+                        }
+                        , success: function(res)  {
+                            if (res.status === 'success')  {
+                                location.reload();
+                            }
+                        }
+                    }
+                    );
+                }
+            }
+            );
+        }
+        );
+        </script>
     </body>
 </html>

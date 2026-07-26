@@ -222,45 +222,49 @@
         // Data from backend or fallback
         const monthLabels = ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7'];
         const revenueData = [12000000, 19000000, 15000000, 25000000, 22000000, 30000000, 28000000];
-
         // Doanh Thu Chart
         const ctxRevenue = document.getElementById('doanhThuChart').getContext('2d');
-        new Chart(ctxRevenue, {
+        new Chart(ctxRevenue,  {
             type: 'line',
-            data: {
+            data:  {
                 labels: monthLabels,
-                datasets: [{
+                datasets: [ {
                     label: 'Doanh Thu (VNĐ)',
                     data: revenueData,
                     borderColor: '#2563eb',
                     backgroundColor: 'rgba(37, 99, 235, 0.1)',
                     fill: true,
                     tension: 0.3
-                }]
-            },
-            options: {
+                }
+                ]
+            }
+            ,
+            options:  {
                 responsive: true,
                 maintainAspectRatio: false
             }
-        });
-
+        }
+        );
         // Trang Thai Chart
         const ctxStatus = document.getElementById('trangThaiChart').getContext('2d');
-        new Chart(ctxStatus, {
+        new Chart(ctxStatus,  {
             type: 'doughnut',
-            data: {
+            data:  {
                 labels: ['Đã Giao', 'Đang Xử Lý', 'Đang Giao', 'Đã Hủy'],
-                datasets: [{
+                datasets: [ {
                     data: [65, 15, 12, 8],
                     backgroundColor: ['#10b981', '#0f172a', '#2563eb', '#ef4444']
-                }]
-            },
-            options: {
+                }
+                ]
+            }
+            ,
+            options:  {
                 responsive: true,
                 maintainAspectRatio: false
             }
-        });
-    </script>
+        }
+        );
+        </script>
 </body>
 
 </html>
