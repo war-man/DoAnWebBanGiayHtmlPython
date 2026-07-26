@@ -1,8 +1,33 @@
-/* =========================================================
-   SHOE STORE ADMIN PANEL MODERN STYLES
-   Color Theme: Black & White Charcoal (#111111 / #1e1e2d) & Royal Blue Accent (#2563eb)
-   Background: High-contrast Clean Light Slate (#f8fafc)
-========================================================= */
+/* ==========================================================================
+   SHOE STORE ADMIN PANEL - CENTRALIZED DESIGN SYSTEM
+   Color Theme: Black & White Charcoal (#0f172a / #f8fafc) & Royal Blue (#2563eb)
+   ========================================================================== */
+
+:root {
+    /* 1. Brand Accent Tokens */
+    --brand-blue: #2563eb;
+    --brand-blue-hover: #1d4ed8;
+    --brand-blue-light: #3b82f6;
+    --brand-blue-shadow: rgba(37, 99, 235, 0.35);
+
+    /* 2. Neutral Dark & Light Tokens */
+    --color-dark-bg: #0f172a;
+    --color-dark-surface: #1e293b;
+    --color-dark-text: #0f172a;
+    
+    --color-light-bg: #f8fafc;
+    --color-light-surface: #ffffff;
+    --color-light-text: #ffffff;
+    
+    --color-muted: #64748b;
+    --color-border: #e2e8f0;
+    
+    /* 3. Bootstrap Standard Overrides */
+    --bs-primary: var(--brand-blue);
+    --bs-primary-rgb: 37, 99, 235;
+    --bs-warning: var(--brand-blue);
+    --bs-warning-rgb: 37, 99, 235;
+}
 
 * {
     margin: 0;
@@ -16,8 +41,8 @@
 body {
     display: flex;
     min-height: 100vh;
-    background-color: #f8fafc !important;
-    color: #1e293b;
+    background-color: var(--color-light-bg) !important;
+    color: var(--color-dark-text);
     margin: 0;
     padding: 0;
 }
@@ -30,8 +55,8 @@ body {
     width: 260px;
     height: 100vh;
     padding: 1.5rem 1rem;
-    color: #ffffff;
-    background: #0f172a;
+    color: var(--color-light-text);
+    background: var(--color-dark-bg);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -50,7 +75,7 @@ body {
 .slidebar .logo-title {
     font-size: 20px;
     font-weight: 800;
-    color: #3b82f6;
+    color: var(--brand-blue-light);
     text-transform: uppercase;
     letter-spacing: 1px;
     display: flex;
@@ -97,9 +122,9 @@ body {
 .menu li:hover a,
 .menu li a.active,
 .menu li a:hover {
-    background: #2563eb;
-    color: #ffffff !important;
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    background: var(--brand-blue);
+    color: var(--color-light-text) !important;
+    box-shadow: 0 4px 14px var(--brand-blue-shadow);
 }
 
 .menu li.dangnhap a {
@@ -109,14 +134,14 @@ body {
 
 .menu li.dangnhap a:hover {
     background: #ef4444;
-    color: #ffffff !important;
+    color: var(--color-light-text) !important;
     border-color: #ef4444;
 }
 
 /* Main Content Area */
 .main-content {
     flex-grow: 1;
-    background: #f8fafc !important;
+    background: var(--color-light-bg) !important;
     padding: 1.75rem 2.25rem;
     min-height: 100vh;
     overflow-y: auto;
@@ -131,18 +156,18 @@ body {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    background: #ffffff;
+    background: var(--color-light-surface);
     border-radius: 14px;
     padding: 1.1rem 1.75rem;
     margin-bottom: 1.75rem;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--color-border);
 }
 
 .header-title h2 {
     font-size: 21px;
     font-weight: 800;
-    color: #0f172a;
+    color: var(--color-dark-text);
     margin: 0;
 }
 
@@ -162,7 +187,7 @@ body {
 }
 
 .search-box i {
-    color: #64748b;
+    color: var(--color-muted);
     margin-right: 8px;
 }
 
@@ -175,15 +200,15 @@ body {
 
 .user-info span {
     font-weight: 700;
-    color: #0f172a;
+    color: var(--color-dark-text);
 }
 
 /* Card & Table Styling */
 .card-admin, .card {
-    background: #ffffff !important;
+    background: var(--color-light-surface) !important;
     border-radius: 16px !important;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
-    border: 1px solid #e2e8f0 !important;
+    border: 1px solid var(--color-border) !important;
 }
 
 .table-responsive {
@@ -192,8 +217,8 @@ body {
 }
 
 .table-dark {
-    background-color: #0f172a !important;
-    color: #ffffff !important;
+    background-color: var(--color-dark-bg) !important;
+    color: var(--color-light-text) !important;
 }
 
 /* Custom Status Form Select */
@@ -202,46 +227,34 @@ body {
 }
 
 .form-select:focus {
-    border-color: #2563eb !important;
+    border-color: var(--brand-blue) !important;
     box-shadow: 0 0 0 0.25rem rgba(37, 99, 235, 0.25) !important;
 }
 
 /* Buttons & Badges */
-.btn-primary {
-    background-color: #2563eb !important;
-    border-color: #2563eb !important;
-    color: #ffffff !important;
+.btn-primary, .btn-warning {
+    background-color: var(--brand-blue) !important;
+    border-color: var(--brand-blue) !important;
+    color: var(--color-light-text) !important;
     font-weight: 700;
 }
 
-.btn-primary:hover {
-    background-color: #1d4ed8 !important;
-    border-color: #1d4ed8 !important;
+.btn-primary:hover, .btn-warning:hover {
+    background-color: var(--brand-blue-hover) !important;
+    border-color: var(--brand-blue-hover) !important;
 }
 
-.btn-warning {
-    background-color: #2563eb !important;
-    border-color: #2563eb !important;
-    color: #ffffff !important;
+.text-warning, .text-primary {
+    color: var(--brand-blue) !important;
 }
 
-.btn-warning:hover {
-    background-color: #1d4ed8 !important;
-    border-color: #1d4ed8 !important;
-    color: #ffffff !important;
+.bg-warning, .bg-primary {
+    background-color: var(--brand-blue) !important;
+    color: var(--color-light-text) !important;
 }
 
-.text-warning {
-    color: #2563eb !important;
-}
-
-.bg-warning {
-    background-color: #2563eb !important;
-    color: #ffffff !important;
-}
-
-.border-warning {
-    border-color: #2563eb !important;
+.border-warning, .border-primary {
+    border-color: var(--brand-blue) !important;
 }
 
 /* Responsive adjustments */
