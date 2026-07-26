@@ -1,9 +1,9 @@
 @import url("theme.css");
 
 /* ==========================================================================
-   SHOE STORE MASTER USER STYLESHEET (STRICT BLACK & WHITE + BLUE ACCENT)
-   Dominant: Monochrome Black (#0f172a) & Clean White (#ffffff / #f8fafc)
-   Subtle Accent (Chấm Phá): Royal Blue (#2563eb) - Reserved for Prices & Buy Now
+   SHOE STORE MASTER USER STYLESHEET (PURE MONOCHROME BLACK & WHITE)
+   Dominant: Black (#0f172a) & Clean White (#ffffff / #f8fafc)
+   Tiny Subtle Accent: Royal Blue (#2563eb) - Small Price & Tiny Dots Only
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -34,7 +34,7 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-   2. TOPBAR & NAVIGATION HEADER (DOMINANT BLACK & WHITE)
+   2. TOPBAR & NAVIGATION HEADER (PURE BLACK & WHITE)
    -------------------------------------------------------------------------- */
 .topbar-area {
     background-color: var(--color-dark-bg) !important;
@@ -63,15 +63,15 @@ a {
     border-bottom: 2px solid var(--color-dark-bg);
 }
 
-/* Search Bar (Black Dominant) */
-.search-bar {
+/* Search Bar (Black & White Only) */
+.search-bar, .search-bar-flex {
     background: var(--color-light-bg) !important;
     border: 1px solid var(--color-border) !important;
     border-radius: 20px;
     overflow: hidden;
 }
 
-.search-bar input {
+.search-bar input, .search-bar-flex input {
     border: none;
     background: transparent;
     outline: none;
@@ -93,7 +93,7 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-   3. HERO BANNER CAROUSEL (ẨN NÚT PREV/NEXT - TỰ ĐỘNG LƯỚT 100%)
+   3. HERO BANNER CAROUSEL (ẨN NÚT PREV/NEXT - TỰ ĐỘNG 100%)
    -------------------------------------------------------------------------- */
 .carousel-inner, .carousel-item {
     border-radius: 16px;
@@ -106,12 +106,10 @@ a {
     border-radius: 16px;
 }
 
-/* Ẩn triệt để 2 nút Next / Prev */
 .carousel-control-prev, .carousel-control-next {
     display: none !important;
 }
 
-/* 100% Chữ trên Banner màu trắng tinh tế */
 .banners, .carousel-caption,
 .banners h1, .banners h2, .banners h3, .banners h4, .banners p, .banners span,
 .carousel-caption h1, .carousel-caption h2, .carousel-caption h3, .carousel-caption h4, .carousel-caption p, .carousel-caption span {
@@ -120,7 +118,7 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-   4. CARDS & PRODUCT GRID SYSTEM (DOMINANT BLACK & WHITE)
+   4. CARDS & PRODUCT GRID SYSTEM (PURE BLACK & WHITE)
    -------------------------------------------------------------------------- */
 .card, .product-item-box, .product-card, .product-card-flex {
     background-color: var(--color-light-surface) !important;
@@ -164,12 +162,12 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-   5. BUTTON DESIGN SYSTEM (BLUE ACCENT CHẤM PHÁ ONLY)
+   5. BUTTON DESIGN SYSTEM (100% MONOCHROME BLACK & WHITE ONLY)
    -------------------------------------------------------------------------- */
-/* Primary Action Button (Chấm phá Xanh Dương Royal Blue) -> Mua Ngay */
-.btn-primary, .buy-now-btn, .buy-now-detail-btn, .btnthanhtoan {
-    background-color: var(--brand-blue) !important;
-    border-color: var(--brand-blue) !important;
+/* All Solid Buttons -> Pure Black Background with White Text */
+.btn-primary, .buy-now-btn, .buy-now-detail-btn, .btn-warning, .btnthanhtoan, .btn-dark {
+    background-color: var(--color-dark-bg) !important;
+    border-color: var(--color-dark-bg) !important;
     color: var(--color-light-surface) !important;
     font-weight: 600 !important;
     border-radius: 8px;
@@ -177,31 +175,15 @@ a {
     transition: all 0.2s ease-in-out !important;
 }
 
-.btn-primary:hover, .buy-now-btn:hover, .buy-now-detail-btn:hover, .btnthanhtoan:hover {
-    background-color: var(--brand-blue-hover) !important;
-    border-color: var(--brand-blue-hover) !important;
-    color: var(--color-light-surface) !important;
-    box-shadow: 0 4px 14px var(--brand-blue-shadow) !important;
-}
-
-/* Black Primary Button -> Đen Charcoal */
-.btn-dark {
-    background-color: var(--color-dark-bg) !important;
-    border-color: var(--color-dark-bg) !important;
-    color: var(--color-light-surface) !important;
-    font-weight: 600 !important;
-    border-radius: 8px;
-    padding: 8px 18px;
-}
-
-.btn-dark:hover {
+.btn-primary:hover, .buy-now-btn:hover, .buy-now-detail-btn:hover, .btn-warning:hover, .btnthanhtoan:hover, .btn-dark:hover {
     background-color: var(--color-dark-surface) !important;
     border-color: var(--color-dark-surface) !important;
     color: var(--color-light-surface) !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25) !important;
 }
 
-/* Outline Dark Button -> Thêm Giỏ Hàng (Trắng viền Đen) */
-.btn-outline-dark, .add-to-cart-btn, .add-to-cart-detail-btn, .btn-outline-secondary {
+/* All Outline / Light Buttons -> Pure White Background with Black Text */
+.btn-outline-primary, .btn-outline-warning, .btn-outline-dark, .add-to-cart-btn, .add-to-cart-detail-btn, .btn-outline-secondary {
     background-color: var(--color-light-surface) !important;
     border: 1.5px solid var(--color-dark-bg) !important;
     color: var(--color-dark-bg) !important;
@@ -210,28 +192,13 @@ a {
     padding: 8px 18px;
 }
 
-.btn-outline-dark:hover, .add-to-cart-btn:hover, .add-to-cart-detail-btn:hover, .btn-outline-secondary:hover {
+.btn-outline-primary:hover, .btn-outline-warning:hover, .btn-outline-dark:hover, .add-to-cart-btn:hover, .add-to-cart-detail-btn:hover, .btn-outline-secondary:hover {
     background-color: var(--color-dark-bg) !important;
     border-color: var(--color-dark-bg) !important;
     color: var(--color-light-surface) !important;
 }
 
-/* Outline Warning / Primary Button */
-.btn-outline-primary, .btn-outline-warning {
-    background-color: var(--color-light-surface) !important;
-    border: 1.5px solid var(--color-dark-bg) !important;
-    color: var(--color-dark-bg) !important;
-    font-weight: 600 !important;
-    border-radius: 8px;
-    padding: 8px 18px;
-}
-
-.btn-outline-primary:hover, .btn-outline-warning:hover {
-    background-color: var(--color-dark-bg) !important;
-    color: var(--color-light-surface) !important;
-}
-
-/* Danger Red Button */
+/* Danger Red Button (For Delete / Logout / Critical Alert only) */
 .btn-danger {
     background-color: var(--color-danger) !important;
     border-color: var(--color-danger) !important;
@@ -246,13 +213,13 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-   6. TYPOGRAPHY & PRICE ACCENTS (XANH DƯƠNG CHẤM PHÁ CHO GIÁ TIỀN)
+   6. TYPOGRAPHY & TINY SUBTLE BLUE ACCENTS (CHẤM PHÁ DUY NHẤT VÀO GIÁ TIỀN)
    -------------------------------------------------------------------------- */
 h1, h2, h3, h4, h5, h6, .fw-bold, .fw-extrabold {
     color: var(--color-dark-text) !important;
 }
 
-/* Giá tiền sản phẩm mang màu Xanh Dương Royal Blue chấm phá */
+/* Giá tiền mang màu Xanh Dương Royal Blue chấm phá duy nhất */
 .price-text, .price, .text-danger.fw-bold {
     color: var(--brand-blue) !important;
     font-weight: 700;
@@ -263,7 +230,7 @@ h1, h2, h3, h4, h5, h6, .fw-bold, .fw-extrabold {
 }
 
 /* --------------------------------------------------------------------------
-   7. TABLES & FORMS
+   7. TABLES & FORMS (BLACK & WHITE)
    -------------------------------------------------------------------------- */
 .table, .giohang-table {
     color: var(--color-dark-text) !important;
@@ -299,7 +266,7 @@ h1, h2, h3, h4, h5, h6, .fw-bold, .fw-extrabold {
 }
 
 /* --------------------------------------------------------------------------
-   8. PAGINATION & BREADCRUMBS (DOMINANT BLACK & WHITE)
+   8. PAGINATION & BREADCRUMBS (BLACK & WHITE)
    -------------------------------------------------------------------------- */
 .pagination .page-item .page-link, .phantrang a {
     color: var(--color-dark-text);
@@ -322,7 +289,7 @@ h1, h2, h3, h4, h5, h6, .fw-bold, .fw-extrabold {
 }
 
 /* --------------------------------------------------------------------------
-   9. FOOTER STYLING (DOMINANT DARK CHARCOAL + BRIGHT WHITE TEXT)
+   9. FOOTER STYLING (DARK CHARCOAL & BRIGHT WHITE TEXT)
    -------------------------------------------------------------------------- */
 footer, .footer {
     background-color: var(--color-dark-bg) !important;
@@ -357,17 +324,12 @@ footer a:hover, .footer a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   10. BADGES, ALERTS & UTILITIES (BLACK DOMINANT)
+   10. BADGES & UTILITIES (PURE BLACK)
    -------------------------------------------------------------------------- */
-.badge, .bg-primary {
+.badge, .bg-primary, .bg-warning {
     background-color: var(--color-dark-bg) !important;
     color: var(--color-light-surface) !important;
     font-weight: 600;
-}
-
-.bg-warning {
-    background-color: var(--color-dark-bg) !important;
-    color: var(--color-light-surface) !important;
 }
 
 .border-warning, .border-primary {

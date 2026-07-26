@@ -22,10 +22,10 @@
     --color-danger: #ef4444;
     --color-info: #0284c7;
 
-    --bs-primary: var(--brand-blue);
-    --bs-primary-rgb: 37, 99, 235;
-    --bs-warning: var(--brand-blue);
-    --bs-warning-rgb: 37, 99, 235;
+    --bs-primary: var(--color-dark-bg);
+    --bs-primary-rgb: 15, 23, 42;
+    --bs-warning: var(--color-dark-bg);
+    --bs-warning-rgb: 15, 23, 42;
     --bs-danger: var(--color-danger);
     --bs-danger-rgb: 239, 68, 68;
     --bs-dark: var(--color-dark-bg);

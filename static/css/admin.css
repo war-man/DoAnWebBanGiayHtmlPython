@@ -1,9 +1,9 @@
 @import url("theme.css");
 
 /* ==========================================================================
-   SHOE STORE ADMIN PANEL - MASTER STYLESHEET
-   Dominant Concept: Black (#0f172a) & White (#ffffff / #f8fafc)
-   Accent Concept: Royal Blue (#2563eb)
+   SHOE STORE ADMIN PANEL - MASTER STYLESHEET (PURE MONOCHROME BLACK & WHITE)
+   Dominant Concept: Black (#0f172a) & Clean White (#ffffff / #f8fafc)
+   Subtle Accent (Chấm Phá): Royal Blue (#2563eb) - Sidebar Active Indicator Only
    ========================================================================== */
 
 * {
@@ -24,7 +24,7 @@ body {
     padding: 0;
 }
 
-/* 1. Sidebar Styling */
+/* 1. Sidebar Styling (Monochrome Black with subtle blue active bar) */
 .slidebar {
     position: sticky;
     top: 0;
@@ -52,12 +52,16 @@ body {
 .slidebar .logo-title {
     font-size: 20px;
     font-weight: 800;
-    color: var(--brand-blue-light);
+    color: var(--color-light-text);
     text-transform: uppercase;
     letter-spacing: 1px;
     display: flex;
     align-items: center;
     gap: 10px;
+}
+
+.slidebar .logo-title i {
+    color: var(--brand-blue-light);
 }
 
 .menu {
@@ -99,9 +103,10 @@ body {
 .menu li:hover a,
 .menu li a.active,
 .menu li a:hover {
-    background: var(--brand-blue);
+    background: var(--color-dark-surface) !important;
     color: var(--color-light-text) !important;
-    box-shadow: 0 4px 14px var(--brand-blue-shadow);
+    border-left: 4px solid var(--brand-blue) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
 }
 
 .menu li.dangnhap a {
@@ -200,54 +205,54 @@ body {
     color: var(--color-light-text) !important;
 }
 
-/* 5. Custom Controls & Buttons */
+/* 5. Custom Controls & Buttons (100% Monochrome Black & White Only) */
 .form-select, .form-control {
     border-color: var(--color-border) !important;
     transition: all 0.2s ease;
 }
 
 .form-select:focus, .form-control:focus {
-    border-color: var(--brand-blue) !important;
-    box-shadow: 0 0 0 0.25rem var(--brand-blue-glow) !important;
-}
-
-.btn-primary, .btn-warning {
-    background-color: var(--brand-blue) !important;
-    border-color: var(--brand-blue) !important;
-    color: var(--color-light-text) !important;
-    font-weight: 700 !important;
-    transition: all 0.2s ease-in-out !important;
-}
-
-.btn-primary:hover, .btn-warning:hover {
-    background-color: var(--brand-blue-hover) !important;
-    border-color: var(--brand-blue-hover) !important;
-    box-shadow: 0 4px 14px var(--brand-blue-shadow) !important;
-}
-
-.btn-outline-dark {
-    background-color: var(--color-light-surface) !important;
     border-color: var(--color-dark-bg) !important;
-    color: var(--color-dark-bg) !important;
-    font-weight: 700 !important;
+    box-shadow: 0 0 0 0.25rem rgba(15, 23, 42, 0.15) !important;
 }
 
-.btn-outline-dark:hover {
+/* All Solid Admin Buttons -> Black Background & White Text */
+.btn-primary, .btn-warning, .btn-dark {
+    background-color: var(--color-dark-bg) !important;
+    border-color: var(--color-dark-bg) !important;
+    color: var(--color-light-text) !important;
+    font-weight: 600 !important;
+}
+
+.btn-primary:hover, .btn-warning:hover, .btn-dark:hover {
+    background-color: var(--color-dark-surface) !important;
+    border-color: var(--color-dark-surface) !important;
+}
+
+/* All Outline Admin Buttons -> White Background & Black Text */
+.btn-outline-dark, .btn-outline-primary, .btn-outline-warning {
+    background-color: var(--color-light-surface) !important;
+    border: 1.5px solid var(--color-dark-bg) !important;
+    color: var(--color-dark-bg) !important;
+    font-weight: 600 !important;
+}
+
+.btn-outline-dark:hover, .btn-outline-primary:hover, .btn-outline-warning:hover {
     background-color: var(--color-dark-bg) !important;
     color: var(--color-light-text) !important;
 }
 
 .text-warning, .text-primary {
-    color: var(--brand-blue) !important;
+    color: var(--color-dark-text) !important;
 }
 
 .bg-warning, .bg-primary {
-    background-color: var(--brand-blue) !important;
+    background-color: var(--color-dark-bg) !important;
     color: var(--color-light-text) !important;
 }
 
 .border-warning, .border-primary {
-    border-color: var(--brand-blue) !important;
+    border-color: var(--color-dark-bg) !important;
 }
 
 /* Responsive adjustments */
