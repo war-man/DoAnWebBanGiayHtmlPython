@@ -21,14 +21,14 @@
             </div>
             <ul class="user-login d-flex align-items-center gap-2 m-0 p-0 list-unstyled flex-wrap fs-7"> {% if
                 session.get('loggedin') %} {% if session.get('role') == 'admin' %} <li> <a
-                        href="{{ url_for('thongke') }}" class="btn btn-sm btn-danger fw-bold text-white shadow-sm me-2">
+                        href="{{ url_for('thongke') }}" class="btn btn-sm btn-danger fw-semibold text-white shadow-sm me-2">
                         <i class="fas fa-user-shield me-1"></i> Trang Quản Trị Admin </a> </li> {% endif %} <li
-                    class="d-flex align-items-center gap-1 text-primary fw-bold"> <i class="fas fa-user-circle"></i> {{
+                    class="d-flex align-items-center gap-1 text-primary fw-semibold"> <i class="fas fa-user-circle"></i> {{
                     session['username'] }} </li>
                 <li><a href="/dangxuat" class="btn btn-sm btn-outline-light"><i class="fas fa-sign-out-alt me-1"></i>
                         Đăng xuất</a></li> {% else %} <li><a href="{{ url_for('dangnhap') }}"
                         class="btn btn-sm btn-outline-dark"><i class="fas fa-sign-in-alt me-1"></i> Đăng nhập</a></li>
-                <li><a href="{{ url_for('dangky') }}" class="btn btn-sm btn-primary text-white fw-bold"><i
+                <li><a href="{{ url_for('dangky') }}" class="btn btn-sm btn-primary text-white fw-semibold"><i
                             class="fas fa-user-plus me-1"></i> Đăng ký</a></li> {% endif %}
             </ul>
         </div>
@@ -51,12 +51,12 @@
                     </div>
                 </form>
                 <ul class="navbar-nav d-flex align-items-lg-center gap-2 gap-lg-3 ms-lg-auto mb-2 mb-lg-0">
-                    <li class="nav-item"><a href="{{ url_for('trangchu') }}" class="nav-link fw-bold text-dark">Trang
+                    <li class="nav-item"><a href="{{ url_for('trangchu') }}" class="nav-link fw-semibold text-dark">Trang
                             chủ</a></li>
-                    <li class="nav-item"><a href="{{ url_for('sanphamus') }}" class="nav-link fw-bold text-dark">Sản
+                    <li class="nav-item"><a href="{{ url_for('sanphamus') }}" class="nav-link fw-semibold text-dark">Sản
                             phẩm</a></li>
                     <li class="nav-item"><a href="{{ url_for('lienhe') }}"
-                            class="nav-link fw-bold text-dark active-nav">Liên hệ</a></li>
+                            class="nav-link fw-semibold text-dark active-nav">Liên hệ</a></li>
                     <li class="nav-item d-flex gap-2 mt-2 mt-lg-0"> <a href="{{ url_for('cart') }}"
                             class="btn btn-outline-dark position-relative flex-fill text-center" title="Giỏ hàng"><i
                                 class="fas fa-shopping-cart me-1"></i> <span class="d-lg-none">Giỏ hàng</span></a> <a
@@ -69,7 +69,7 @@
     </nav> <!-- Khối tiêu đề trang -->
     <div class="bg-dark text-white py-4 mb-4">
         <div class="container text-center">
-            <h2 class="fw-extrabold text-primary m-0 fx-white"><i class="fas fa-headset me-2"></i>THÔNG TIN LIÊN HỆ & HỖ
+            <h2 class="fw-semibold text-primary m-0 fx-white"><i class="fas fa-headset me-2"></i>THÔNG TIN LIÊN HỆ & HỖ
                 TRỢ</h2>
             <p class="text-secondary mb-0 fs-7">Shoe Store luôn sẵn sàng lắng nghe và giải đáp mọi thắc mắc của quý
                 khách</p>
@@ -79,7 +79,7 @@
         <div class="row g-4"> <!-- Thẻ thông tin địa chỉ -->
             <div class="col-lg-5">
                 <div class="product-card-flex p-4 bg-white d-flex flex-column gap-3 h-100">
-                    <h4 class="fw-bold border-bottom pb-2 text-dark m-0"><i
+                    <h4 class="fw-semibold border-bottom pb-2 text-dark m-0"><i
                             class="fas fa-store text-primary me-2"></i>CỬA HÀNG SHOE STORE</h4>
                     <div class="d-flex flex-column gap-3 fs-6">
                         <div class="d-flex align-items-start gap-3 p-3 rounded-3 bg-light"> <i
@@ -91,7 +91,7 @@
                         <div class="d-flex align-items-start gap-3 p-3 rounded-3 bg-light"> <i
                                 class="fas fa-phone-alt text-primary fs-4 mt-1"></i>
                             <div> <strong class="d-block text-dark">Hotline hỗ trợ:</strong> <span
-                                    class="text-danger fw-bold fs-6">19000 6750 - 0987.654.321</span> </div>
+                                    class="text-danger fw-semibold fs-6">19000 6750 - 0987.654.321</span> </div>
                         </div>
                         <div class="d-flex align-items-start gap-3 p-3 rounded-3 bg-light"> <i
                                 class="fas fa-envelope text-primary fs-4 mt-1"></i>
@@ -108,24 +108,24 @@
             </div> <!-- Right Contact Form -->
             <div class="col-lg-7">
                 <div class="product-card-flex p-4 bg-white d-flex flex-column gap-3 h-100">
-                    <h4 class="fw-bold border-bottom pb-2 text-dark m-0"><i
+                    <h4 class="fw-semibold border-bottom pb-2 text-dark m-0"><i
                             class="fas fa-paper-plane text-primary me-2"></i>Gửi Thông Tin Góp Ý / Thắc Mắc</h4>
                     <form id="contactForm" class="d-flex flex-column gap-3 mt-2">
                         <div class="row g-3">
-                            <div class="col-md-6"> <label class="form-label fw-bold">Họ và tên của bạn *</label> <input
+                            <div class="col-md-6"> <label class="form-label fw-semibold">Họ và tên của bạn *</label> <input
                                     type="text" id="fullname" class="form-control rounded-3 py-2"
                                     placeholder="Ví dụ: Nguyễn Văn A" required> </div>
-                            <div class="col-md-6"> <label class="form-label fw-bold">Địa chỉ Email *</label> <input
+                            <div class="col-md-6"> <label class="form-label fw-semibold">Địa chỉ Email *</label> <input
                                     type="email" id="email" class="form-control rounded-3 py-2"
                                     placeholder="Ví dụ: email@gmail.com" required> </div>
                         </div>
-                        <div> <label class="form-label fw-bold">Số điện thoại liên hệ</label> <input type="text"
+                        <div> <label class="form-label fw-semibold">Số điện thoại liên hệ</label> <input type="text"
                                 id="phone" class="form-control rounded-3 py-2" placeholder="Ví dụ: 0987654321"> </div>
-                        <div> <label class="form-label fw-bold">Nội dung lời nhắn *</label> <textarea id="message"
+                        <div> <label class="form-label fw-semibold">Nội dung lời nhắn *</label> <textarea id="message"
                                 class="form-control rounded-3" rows="4"
                                 placeholder="Nhập câu hỏi hoặc nội dung bạn cần hỗ trợ..." required></textarea> </div>
                         <button type="submit"
-                            class="btn btn-primary btn-lg fw-bold rounded-pill py-3 text-dark shadow mt-2"> <i
+                            class="btn btn-primary btn-lg fw-semibold rounded-pill py-3 text-dark shadow mt-2"> <i
                                 class="fas fa-paper-plane me-2"></i>GỬI LỜI NHẮN CHO SHOE STORE </button>
                     </form>
                 </div>

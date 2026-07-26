@@ -1,14 +1,5 @@
 @import url("theme.css");
 
-/* ==========================================================================
-   SHOE STORE MASTER USER STYLESHEET (PURE MONOCHROME BLACK & WHITE)
-   Dominant: Monochrome Black (#0f172a) & Clean White (#ffffff / #f8fafc)
-   Tiny Subtle Accent: Royal Blue (#2563eb) - Small Price & Tiny Dots Only
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   1. RESET & BASE TYPOGRAPHY
-   -------------------------------------------------------------------------- */
 * {
     margin: 0;
     padding: 0;
@@ -33,9 +24,6 @@ a {
     transition: all 0.2s ease;
 }
 
-/* --------------------------------------------------------------------------
-   2. TOPBAR & NAVIGATION HEADER (PURE BLACK & WHITE)
-   -------------------------------------------------------------------------- */
 .topbar-area {
     background-color: var(--color-dark-bg) !important;
     color: var(--color-light-surface) !important;
@@ -66,7 +54,6 @@ a {
     border-bottom: 2px solid var(--color-dark-bg);
 }
 
-/* Search Bar (Black & White Only) */
 .search-bar,
 .search-bar-flex {
     background: var(--color-light-bg) !important;
@@ -99,9 +86,6 @@ a {
     background-color: var(--color-dark-surface) !important;
 }
 
-/* --------------------------------------------------------------------------
-   3. HERO BANNER CAROUSEL (ẨN NÚT PREV/NEXT - TỰ ĐỘNG 100%)
-   -------------------------------------------------------------------------- */
 .carousel-inner,
 .carousel-item {
     border-radius: 16px;
@@ -137,17 +121,12 @@ a {
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6) !important;
 }
 
-/* --------------------------------------------------------------------------
-   4. CARDS & PRODUCT GRID SYSTEM (SINGLE PRISTINE BORDER ONLY)
-   -------------------------------------------------------------------------- */
-/* Reset outer JS filter wrapper to avoid double borders */
 .product-item-box {
     border: none !important;
     background: transparent !important;
     box-shadow: none !important;
 }
 
-/* One and ONLY single card element with border */
 .product-card-flex, .product-card {
     background-color: var(--color-light-surface) !important;
     border: 1px solid var(--color-border) !important;
@@ -184,7 +163,6 @@ a {
     padding: 12px;
 }
 
-/* Size Select Items */
 .btn-size-item {
     border: 1px solid var(--color-border);
     background: var(--color-light-surface);
@@ -202,9 +180,6 @@ a {
     border-color: var(--color-dark-bg);
 }
 
-/* --------------------------------------------------------------------------
-   5. BUTTON DESIGN SYSTEM (100% UNIFIED STYLE: CHỮ ĐEN NỀN TRẮNG)
-   -------------------------------------------------------------------------- */
 .btn,
 .btn-primary,
 .buy-now-btn,
@@ -221,7 +196,7 @@ a {
     background-color: var(--color-light-surface) !important;
     border: 1.5px solid var(--color-dark-bg) !important;
     color: var(--color-dark-bg) !important;
-    font-weight: 600 !important;
+    font-weight: 500 !important;
     border-radius: 8px;
     padding: 8px 18px;
     transition: all 0.2s ease-in-out !important;
@@ -246,12 +221,11 @@ a {
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25) !important;
 }
 
-/* Danger Red Button */
 .btn-danger {
     background-color: var(--color-danger) !important;
     border-color: var(--color-danger) !important;
     color: var(--color-light-surface) !important;
-    font-weight: 600 !important;
+    font-weight: 500 !important;
     border-radius: 8px;
 }
 
@@ -260,9 +234,6 @@ a {
     border-color: #dc2626 !important;
 }
 
-/* --------------------------------------------------------------------------
-   6. TYPOGRAPHY & TINY SUBTLE BLUE ACCENTS (CHẤM PHÁ DUY NHẤT VÀO GIÁ TIỀN)
-   -------------------------------------------------------------------------- */
 h1,
 h2,
 h3,
@@ -274,12 +245,11 @@ h6,
     color: var(--color-dark-text) !important;
 }
 
-/* Giá tiền mang màu Xanh Dương Royal Blue chấm phá duy nhất */
 .price-text,
 .price,
 .text-danger.fw-bold {
     color: var(--brand-blue) !important;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .text-muted,
@@ -287,9 +257,6 @@ h6,
     color: var(--color-muted) !important;
 }
 
-/* --------------------------------------------------------------------------
-   7. TABLES & FORMS (BLACK & WHITE)
-   -------------------------------------------------------------------------- */
 .table,
 .giohang-table {
     color: var(--color-dark-text) !important;
@@ -328,9 +295,6 @@ h6,
     box-shadow: 0 0 0 0.2rem rgba(15, 23, 42, 0.15) !important;
 }
 
-/* --------------------------------------------------------------------------
-   8. PAGINATION & BREADCRUMBS (BLACK & WHITE)
-   -------------------------------------------------------------------------- */
 .pagination .page-item .page-link,
 .phantrang a {
     color: var(--color-dark-text);
@@ -354,9 +318,6 @@ h6,
     color: var(--color-dark-bg);
 }
 
-/* --------------------------------------------------------------------------
-   9. FOOTER STYLING (EPIC HIGH-SPECIFICITY WHITE TEXT OVERRIDE)
-   -------------------------------------------------------------------------- */
 footer,
 .footer,
 footer *,
@@ -396,9 +357,6 @@ footer a:hover,
     font-size: 13.5px;
 }
 
-/* --------------------------------------------------------------------------
-   10. BADGES & UTILITIES (PURE BLACK)
-   -------------------------------------------------------------------------- */
 .badge,
 .bg-primary,
 .bg-warning {
