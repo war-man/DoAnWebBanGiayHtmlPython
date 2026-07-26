@@ -54,7 +54,7 @@ a {
 
 .navbar .nav-link {
     color: var(--color-dark-text) !important;
-    font-weight: 700;
+    font-weight: 600;
     padding: 8px 16px;
 }
 
@@ -91,7 +91,7 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-   3. HERO BANNER CAROUSEL
+   3. HERO BANNER CAROUSEL (BỰ HƠN & CHỮ TRẮNG TOÀN BỘ)
    -------------------------------------------------------------------------- */
 .carousel-inner, .carousel-item {
     border-radius: 16px;
@@ -99,9 +99,17 @@ a {
 }
 
 .carousel-item img {
-    height: 420px;
+    height: 520px !important;
     object-fit: cover;
     border-radius: 16px;
+}
+
+/* Toàn bộ chữ trên Banner màu trắng 100% */
+.banners, .carousel-caption,
+.banners h1, .banners h2, .banners h3, .banners h4, .banners p, .banners span,
+.carousel-caption h1, .carousel-caption h2, .carousel-caption h3, .carousel-caption h4, .carousel-caption p, .carousel-caption span {
+    color: #ffffff !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -149,14 +157,14 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-   5. BUTTON DESIGN SYSTEM (PERFECT CONTRAST RULES)
+   5. BUTTON DESIGN SYSTEM (GIẢM BOLD - FONT WEIGHT 600/500 REFINED)
    -------------------------------------------------------------------------- */
 /* Rule 1: Blue Background -> White Text */
 .btn-primary, .buy-now-btn, .buy-now-detail-btn, .btn-warning, .btnthanhtoan {
     background-color: var(--brand-blue) !important;
     border-color: var(--brand-blue) !important;
     color: var(--color-light-surface) !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
     border-radius: 8px;
     padding: 8px 18px;
     transition: all 0.2s ease-in-out !important;
@@ -169,12 +177,12 @@ a {
     box-shadow: 0 4px 14px var(--brand-blue-shadow) !important;
 }
 
-/* Rule 2: Blue Text -> White / Transparent Background */
+/* Rule 2: Blue Text -> White Background */
 .btn-outline-primary, .btn-outline-warning {
     background-color: var(--color-light-surface) !important;
     border: 1.5px solid var(--brand-blue) !important;
     color: var(--brand-blue) !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
     border-radius: 8px;
     padding: 8px 18px;
 }
@@ -189,7 +197,7 @@ a {
     background-color: var(--color-dark-bg) !important;
     border-color: var(--color-dark-bg) !important;
     color: var(--color-light-surface) !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
     border-radius: 8px;
     padding: 8px 18px;
 }
@@ -205,7 +213,7 @@ a {
     background-color: var(--color-light-surface) !important;
     border: 1.5px solid var(--color-dark-bg) !important;
     color: var(--color-dark-bg) !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
     border-radius: 8px;
     padding: 8px 18px;
 }
@@ -221,7 +229,7 @@ a {
     background-color: var(--color-danger) !important;
     border-color: var(--color-danger) !important;
     color: var(--color-light-surface) !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
     border-radius: 8px;
 }
 
@@ -239,7 +247,7 @@ h1, h2, h3, h4, h5, h6, .fw-bold, .fw-extrabold {
 
 .text-danger, .price-text, .price, .text-warning, .text-primary {
     color: var(--brand-blue) !important;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .text-muted, .text-secondary {
@@ -261,7 +269,7 @@ h1, h2, h3, h4, h5, h6, .fw-bold, .fw-extrabold {
     background-color: var(--color-dark-bg) !important;
     color: var(--color-light-surface) !important;
     border-color: var(--color-dark-surface) !important;
-    font-weight: 700;
+    font-weight: 600;
     padding: 12px 16px;
 }
 
@@ -306,27 +314,35 @@ h1, h2, h3, h4, h5, h6, .fw-bold, .fw-extrabold {
 }
 
 /* --------------------------------------------------------------------------
-   9. FOOTER STYLING
+   9. FOOTER STYLING (NỀN TỐI -> TOÀN BỘ CHỮ SÁNG TRẮNG ĐẮNG CẤP)
    -------------------------------------------------------------------------- */
 footer, .footer {
     background-color: var(--color-dark-bg) !important;
-    color: var(--color-light-surface) !important;
+    color: #f8fafc !important;
     padding-top: 40px;
     padding-bottom: 20px;
     border-top: 3px solid var(--brand-blue);
 }
 
+footer h1, footer h2, footer h3, footer h4, footer h5, footer h6,
+.footer h1, .footer h2, .footer h3, .footer h4, .footer h5, .footer h6,
+footer p, .footer p, footer span, .footer span, footer li, .footer li,
+footer div, .footer div, .footer-section, .footer-content {
+    color: #f8fafc !important;
+}
+
 footer a, .footer a {
-    color: var(--color-muted) !important;
+    color: #cbd5e1 !important;
 }
 
 footer a:hover, .footer a:hover {
-    color: var(--brand-blue-light) !important;
+    color: #ffffff !important;
+    text-decoration: underline;
 }
 
 .footer-bottom {
     background-color: #090d16 !important;
-    color: var(--color-muted) !important;
+    color: #e2e8f0 !important;
     padding: 16px 0;
     text-align: center;
     font-size: 13.5px;
@@ -338,7 +354,7 @@ footer a:hover, .footer a:hover {
 .badge, .bg-primary, .bg-warning {
     background-color: var(--brand-blue) !important;
     color: var(--color-light-surface) !important;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .border-warning, .border-primary {
