@@ -1036,6 +1036,55 @@ def add_to_cart():
     session['cart'] = cart
     return jsonify({'status': 'success', 'cart': cart})
 
+# Route Mua Ngay (yêu cầu đăng nhập & chuyển hướng đến thanh toán)
+@app.route('/buy_now', methods=['POST'])
+def buy_now():
+    if not session.get('loggedin'):
+        return jsonify({
+            'status': 'login_required',
+            'message': 'Vui lòng đăng nhập để mua hàng ngay!',
+            'redirect': url_for('dangnhap')
+        })
+
+    masp = request.form.get('masp')
+    tensp = request.form.get('tensp')
+    gia = request.form.get('gia')
+    anhsp = request.form.get('anhsp')
+    size = request.form.get('size', '40').strip()
+    try:
+        soluong = int(request.form.get('soluong', 1))
+    except (ValueError, TypeError):
+        soluong = 1
+
+    try:
+        gia_int = int(float(gia))
+    except (ValueError, TypeError):
+        return jsonify({'status': 'error', 'message': "Giá sản phẩm không hợp lệ"}), 400
+
+    cart = session.get('cart', [])
+    product_exists = False
+    for item in cart:
+        if str(item['masp']) == str(masp) and str(item.get('size', '40')) == str(size):
+            product_exists = True
+            item['soluong'] += soluong
+            break
+
+    if not product_exists:
+        cart.append({
+            'masp': masp,
+            'tensp': tensp,
+            'gia': gia_int,
+            'anhsp': anhsp,
+            'soluong': soluong,
+            'size': size
+        })
+
+    session['cart'] = cart
+    return jsonify({
+        'status': 'success',
+        'redirect': url_for('checkout')
+    })
+
 #Route lưu dô session cart 
 @app.route('/cart')
 def cart():

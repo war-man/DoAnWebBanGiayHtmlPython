@@ -130,16 +130,25 @@
 
                 <hr class="my-1 opacity-25">
 
-                <!-- Khối nút thêm giỏ hàng -->
+                <!-- Khối nút mua hàng và thêm giỏ hàng -->
                 <div class="d-flex flex-column gap-2 mt-2">
-                    <button type="button" class="btn btn-warning btn-lg fw-extrabold rounded-pill py-3 text-dark shadow transition-all add-to-cart-detail-btn"
-                            data-masp="{{ sanpham['MaSP'] }}"
-                            data-tensp="{{ sanpham['TenSP'] }}"
-                            data-gia="{{ sanpham['Gia']|int }}"
-                            data-anhsp="{{ sanpham['AnhSP'] or 'nike_af1_white.png' }}">
-                        <i class="fas fa-cart-plus me-2"></i> THÊM VÀO GIỎ HÀNG NGAY
-                    </button>
-                    <p class="text-muted fs-7 text-center m-0"><i class="fas fa-truck text-warning me-1"></i>Giao hàng nhanh toàn quốc - Đổi trả trong 7 ngày</p>
+                    <div class="d-flex flex-column flex-sm-row gap-2">
+                        <button type="button" class="btn btn-outline-dark btn-lg flex-fill fw-extrabold rounded-pill py-3 transition-all add-to-cart-detail-btn"
+                                data-masp="{{ sanpham['MaSP'] }}"
+                                data-tensp="{{ sanpham['TenSP'] }}"
+                                data-gia="{{ sanpham['Gia']|int }}"
+                                data-anhsp="{{ sanpham['AnhSP'] or 'nike_af1_white.png' }}">
+                            <i class="fas fa-cart-plus me-2"></i> THÊM GIỎ HÀNG
+                        </button>
+                        <button type="button" class="btn btn-warning btn-lg flex-fill fw-extrabold rounded-pill py-3 text-dark shadow transition-all buy-now-detail-btn"
+                                data-masp="{{ sanpham['MaSP'] }}"
+                                data-tensp="{{ sanpham['TenSP'] }}"
+                                data-gia="{{ sanpham['Gia']|int }}"
+                                data-anhsp="{{ sanpham['AnhSP'] or 'nike_af1_white.png' }}">
+                            <i class="fas fa-bolt me-2"></i> MUA NGAY
+                        </button>
+                    </div>
+                    <p class="text-muted fs-7 text-center m-0 mt-1"><i class="fas fa-truck text-warning me-1"></i>Giao hàng nhanh toàn quốc - Đổi trả trong 7 ngày</p>
                 </div>
 
                 <!-- Thẻ mô tả sản phẩm -->
@@ -207,6 +216,28 @@
                             window.location.href = response.redirect;
                         } else if (response.status === 'success') {
                             alert('Đã thêm sản phẩm ' + tensp + ' (Size ' + size + ') vào giỏ hàng!');
+                        }
+                    }
+                });
+            });
+
+            $('.buy-now-detail-btn').on('click', function () {
+                const masp = $(this).data('masp');
+                const tensp = $(this).data('tensp');
+                const gia = $(this).data('gia');
+                const anhsp = $(this).data('anhsp');
+                const size = $('input[name="selected_size"]:checked').val() || '40';
+
+                $.ajax({
+                    url: "{{ url_for('buy_now') }}",
+                    method: "POST",
+                    data: { masp: masp, tensp: tensp, gia: gia, anhsp: anhsp, size: size },
+                    success: function (response) {
+                        if (response.status === 'login_required') {
+                            alert(response.message);
+                            window.location.href = response.redirect;
+                        } else if (response.status === 'success') {
+                            window.location.href = response.redirect;
                         }
                     }
                 });

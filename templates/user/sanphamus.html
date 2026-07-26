@@ -205,15 +205,25 @@
                                         {% endfor %}
                                     </select>
                                 </div>
+                                <div class="d-flex gap-1 w-100 mt-1">
+                                    <button type="button" class="btn btn-outline-dark flex-fill fw-bold rounded-3 fs-7 py-2 add-to-cart-btn px-1" 
+                                            data-masp="{{ item.MaSP }}" 
+                                            data-tensp="{{ item.TenSP }}" 
+                                            data-gia="{{ item.Gia|int }}" 
+                                            data-anhsp="{{ item.AnhSP or 'nike_af1_white.png' }}"
+                                            title="Thêm vào giỏ hàng">
+                                        <i class="fas fa-cart-plus me-1"></i> <span class="d-none d-xl-inline">Thêm giỏ</span><span class="d-xl-none">Giỏ</span>
+                                    </button>
+                                    <button type="button" class="btn btn-warning flex-fill fw-bold rounded-3 fs-7 py-2 buy-now-btn text-dark shadow-sm px-1" 
+                                            data-masp="{{ item.MaSP }}" 
+                                            data-tensp="{{ item.TenSP }}" 
+                                            data-gia="{{ item.Gia|int }}" 
+                                            data-anhsp="{{ item.AnhSP or 'nike_af1_white.png' }}"
+                                            title="Mua ngay">
+                                        <i class="fas fa-bolt me-1"></i> Mua ngay
+                                    </button>
+                                </div>
                             </div>
-
-                            <button type="button" class="btn btn-dark w-100 fw-bold rounded-3 fs-7 py-2 add-to-cart-btn" 
-                                    data-masp="{{ item.MaSP }}" 
-                                    data-tensp="{{ item.TenSP }}" 
-                                    data-gia="{{ item.Gia|int }}" 
-                                    data-anhsp="{{ item.AnhSP or 'nike_af1_white.png' }}">
-                                <i class="fas fa-cart-plus me-1"></i> <span class="d-none d-sm-inline">THÊM GIỎ HÀNG</span><span class="d-sm-none">THÊM</span>
-                            </button>
                         </div>
                     </div>
                     {% endfor %}
@@ -343,6 +353,28 @@
                             window.location.href = response.redirect;
                         } else if (response.status === 'success') {
                             alert('Sản phẩm ' + tensp + ' (Size ' + size + ') đã được thêm vào giỏ hàng!');
+                        }
+                    }
+                });
+            });
+
+            $(document).on('click', '.buy-now-btn', function () {
+                const masp = $(this).data('masp');
+                const tensp = $(this).data('tensp');
+                const gia = $(this).data('gia');
+                const anhsp = $(this).data('anhsp');
+                const size = $('#size-list-' + masp).val() || '40';
+
+                $.ajax({
+                    url: "{{ url_for('buy_now') }}",
+                    method: "POST",
+                    data: { masp: masp, tensp: tensp, gia: gia, anhsp: anhsp, size: size },
+                    success: function (response) {
+                        if (response.status === 'login_required') {
+                            alert(response.message);
+                            window.location.href = response.redirect;
+                        } else if (response.status === 'success') {
+                            window.location.href = response.redirect;
                         }
                     }
                 });
