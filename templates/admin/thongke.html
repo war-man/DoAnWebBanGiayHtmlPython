@@ -192,18 +192,21 @@
         </div>
         <!----------------------- Thống kê theo biểu đồ -------------->
         <div class="container my-4">
-            <!-- Revenue Chart -->
-            <div class="chart-container product-card-flex p-4 bg-white mb-4 rounded-4 shadow-sm">
-                <h3>Doanh thu theo tháng</h3>
-            
-                <canvas id="revenueChart"></canvas>
-            </div>
-        
-            <!-- Sales Chart -->
-            <div class="chart-container product-card-flex p-4 bg-white rounded-4 shadow-sm">
-                <h3>Số lượng sản phẩm bán ra theo tháng</h3>
-                
-                <canvas id="salesChart"></canvas>
+            <div class="row g-4">
+                <!-- Revenue Chart -->
+                <div class="col-lg-6">
+                    <div class="chart-container product-card-flex p-4 bg-white rounded-4 shadow-sm h-100">
+                        <h3>Doanh thu theo tháng</h3>
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+                <!-- Sales Chart -->
+                <div class="col-lg-6">
+                    <div class="chart-container product-card-flex p-4 bg-white rounded-4 shadow-sm h-100">
+                        <h3>Số lượng sản phẩm bán ra theo tháng</h3>
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
