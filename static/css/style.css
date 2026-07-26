@@ -162,27 +162,9 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-   5. BUTTON DESIGN SYSTEM (100% MONOCHROME BLACK & WHITE ONLY)
+   5. BUTTON DESIGN SYSTEM (100% UNIFIED STYLE: CHỮ ĐEN NỀN TRẮNG)
    -------------------------------------------------------------------------- */
-/* All Solid Buttons -> Pure Black Background with White Text */
-.btn-primary, .buy-now-btn, .buy-now-detail-btn, .btn-warning, .btnthanhtoan, .btn-dark {
-    background-color: var(--color-dark-bg) !important;
-    border-color: var(--color-dark-bg) !important;
-    color: var(--color-light-surface) !important;
-    font-weight: 600 !important;
-    border-radius: 8px;
-    padding: 8px 18px;
-    transition: all 0.2s ease-in-out !important;
-}
-
-.btn-primary:hover, .buy-now-btn:hover, .buy-now-detail-btn:hover, .btn-warning:hover, .btnthanhtoan:hover, .btn-dark:hover {
-    background-color: var(--color-dark-surface) !important;
-    border-color: var(--color-dark-surface) !important;
-    color: var(--color-light-surface) !important;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25) !important;
-}
-
-/* All Outline / Light Buttons -> Pure White Background with Black Text */
+.btn, .btn-primary, .buy-now-btn, .buy-now-detail-btn, .btn-warning, .btnthanhtoan, .btn-dark,
 .btn-outline-primary, .btn-outline-warning, .btn-outline-dark, .add-to-cart-btn, .add-to-cart-detail-btn, .btn-outline-secondary {
     background-color: var(--color-light-surface) !important;
     border: 1.5px solid var(--color-dark-bg) !important;
@@ -190,15 +172,18 @@ a {
     font-weight: 600 !important;
     border-radius: 8px;
     padding: 8px 18px;
+    transition: all 0.2s ease-in-out !important;
 }
 
+.btn:hover, .btn-primary:hover, .buy-now-btn:hover, .buy-now-detail-btn:hover, .btn-warning:hover, .btnthanhtoan:hover, .btn-dark:hover,
 .btn-outline-primary:hover, .btn-outline-warning:hover, .btn-outline-dark:hover, .add-to-cart-btn:hover, .add-to-cart-detail-btn:hover, .btn-outline-secondary:hover {
     background-color: var(--color-dark-bg) !important;
     border-color: var(--color-dark-bg) !important;
     color: var(--color-light-surface) !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25) !important;
 }
 
-/* Danger Red Button (For Delete / Logout / Critical Alert only) */
+/* Nút xóa / Cảnh báo nguy hiểm (Red Danger Button) */
 .btn-danger {
     background-color: var(--color-danger) !important;
     border-color: var(--color-danger) !important;

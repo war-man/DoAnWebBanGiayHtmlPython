@@ -216,29 +216,20 @@ body {
     box-shadow: 0 0 0 0.25rem rgba(15, 23, 42, 0.15) !important;
 }
 
-/* All Solid Admin Buttons -> Black Background & White Text */
-.btn-primary, .btn-warning, .btn-dark {
-    background-color: var(--color-dark-bg) !important;
-    border-color: var(--color-dark-bg) !important;
-    color: var(--color-light-text) !important;
-    font-weight: 600 !important;
-}
-
-.btn-primary:hover, .btn-warning:hover, .btn-dark:hover {
-    background-color: var(--color-dark-surface) !important;
-    border-color: var(--color-dark-surface) !important;
-}
-
-/* All Outline Admin Buttons -> White Background & Black Text */
-.btn-outline-dark, .btn-outline-primary, .btn-outline-warning {
+/* All Admin Buttons -> 100% UNIFIED STYLE: CHỮ ĐEN NỀN TRẮNG */
+.btn, .btn-primary, .btn-warning, .btn-dark, .btn-outline-dark, .btn-outline-primary, .btn-outline-warning {
     background-color: var(--color-light-surface) !important;
     border: 1.5px solid var(--color-dark-bg) !important;
     color: var(--color-dark-bg) !important;
     font-weight: 600 !important;
+    border-radius: 8px;
+    padding: 6px 14px;
+    transition: all 0.2s ease-in-out !important;
 }
 
-.btn-outline-dark:hover, .btn-outline-primary:hover, .btn-outline-warning:hover {
+.btn:hover, .btn-primary:hover, .btn-warning:hover, .btn-dark:hover, .btn-outline-dark:hover, .btn-outline-primary:hover, .btn-outline-warning:hover {
     background-color: var(--color-dark-bg) !important;
+    border-color: var(--color-dark-bg) !important;
     color: var(--color-light-text) !important;
 }
 
