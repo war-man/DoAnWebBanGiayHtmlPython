@@ -1,7 +1,191 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Đăng Nhập - Shoe Store</title> <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='img/logo_giay.png') }}" /> <!-- Bootstrap 5 CSS --> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"> <!-- FontAwesome Icons --> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" /> <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
-</head>
-<body class="bg-light d-flex flex-column min-vh-100"> <!-- Topbar (Flexbox & Responsive) --> <div class="topbar-area bg-dark text-light py-2 border-bottom border-secondary"> <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2"> <div class="user-greeting d-flex align-items-center gap-2 fs-7"> <i class="fas fa-store text-primary"></i> <span class="fw-semibold">Chào mừng bạn đến với Shoe Store!</span> </div> <ul class="user-login d-flex align-items-center gap-2 m-0 p-0 list-unstyled flex-wrap fs-7"> <li><a href="{{ url_for('dangnhap') }}" class="btn btn-sm btn-primary text-white fw-semibold"><i class="fas fa-sign-in-alt me-1"></i> Đăng nhập</a></li> <li><a href="{{ url_for('dangky') }}" class="btn btn-sm btn-outline-dark"><i class="fas fa-user-plus me-1"></i> Đăng ký</a></li> </ul> </div> </div> <!-- Header Navigation --> <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top"> <div class="container"> <a href="{{ url_for('trangchu') }}" class="navbar-brand d-flex align-items-center me-3"> <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store Logo" onerror="this.src='/static/img/default_shoe.png'" style="max-height: 48px;" /> </a> <!-- Mobile Toggler --> <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMainContent"> <span class="navbar-toggler-icon"></span> </button> <!-- Collapsible Content --> <div class="collapse navbar-collapse mt-2 mt-lg-0" id="navbarMainContent"> <ul class="navbar-nav d-flex align-items-lg-center gap-2 gap-lg-3 ms-auto mb-2 mb-lg-0"> <li class="nav-item"><a href="{{ url_for('trangchu') }}" class="nav-link fw-semibold text-dark">Trang chủ</a></li> <li class="nav-item"><a href="{{ url_for('sanphamus') }}" class="nav-link fw-semibold text-dark">Sản phẩm</a></li> <li class="nav-item"><a href="{{ url_for('lienhe') }}" class="nav-link fw-semibold text-dark">Liên hệ</a></li> </ul> </div> </div> </nav> <!-- Form Section --> <div class="container my-auto py-5 d-flex justify-content-center align-items-center"> <div class="product-card-flex shadow-lg p-4 p-md-5 bg-white w-100" style="max-width: 450px;"> <div class="text-center mb-4"> <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store" onerror="this.src='/static/img/default_shoe.png'" style="height: 60px;"> <h4 class="fw-semibold text-dark mt-3 mb-1">ĐĂNG NHẬP HỆ THỐNG</h4> <p class="text-muted fs-7 mb-0">Nhập email và mật khẩu của bạn để tiếp tục</p> </div> <!-- Flash Messages --> {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %} {% for category, message in messages %} <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show rounded-3 fs-7 py-2" role="alert"> <i class="fas fa-exclamation-circle me-1"></i> {{ message }} <button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button> </div> {% endfor %} {% endif %} {% endwith %} <form action="{{ url_for('dangnhap') }}" method="POST" class="d-flex flex-column gap-3"> <div> <label class="form-label fw-semibold fs-7">Địa chỉ Email *</label> <div class="input-group"> <span class="input-group-text bg-light text-secondary border-end-0 rounded-start-3"><i class="fas fa-envelope"></i></span> <input type="email" name="email" class="form-control border-start-0 rounded-end-3 py-2" placeholder="vd: user@gmail.com" required> </div> </div> <div> <div class="d-flex justify-content-between align-items-center mb-1"> <label class="form-label fw-semibold fs-7 mb-0">Mật khẩu *</label> <a href="#" class="text-primary text-decoration-none fw-semibold fs-7" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">Quên mật khẩu?</a> </div> <div class="input-group"> <span class="input-group-text bg-light text-secondary border-end-0 rounded-start-3"><i class="fas fa-lock"></i></span> <input type="password" name="password" class="form-control border-start-0 rounded-end-3 py-2" placeholder="Nhập mật khẩu..." required> </div> </div> <button type="submit" class="btn btn-primary btn-lg fw-semibold rounded-pill py-3 text-dark shadow mt-2"> <i class="fas fa-sign-in-alt me-2"></i> ĐĂNG NHẬP </button> <div class="text-center mt-3 fs-7"> <span class="text-muted">Chưa có tài khoản? </span> <a href="{{ url_for('dangky') }}" class="text-primary fw-semibold text-decoration-none">Đăng ký ngay</a> </div> </form> </div> </div> <!-- Modal Quên Mật Khẩu / Gửi OTP --> <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-hidden="true"> <div class="modal-dialog modal-dialog-centered"> <div class="modal-content rounded-4 border-0 shadow"> <div class="modal-header bg-dark text-white rounded-top-4"> <h5 class="modal-title fw-semibold text-primary"><i class="fas fa-key me-2"></i>Khôi Phục Mật Khẩu</h5> <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button> </div> <div class="modal-body p-4"> <p class="text-muted fs-7">Nhập Email đã đăng ký để nhận mã OTP khôi phục mật khẩu qua Email.</p> <div class="mb-3"> <label class="form-label fw-semibold fs-7">Email nhận OTP</label> <input type="email" id="lossPassEmail" class="form-control rounded-3 py-2" placeholder="email@example.com"> </div> <button type="button" id="btnSendOtp" class="btn btn-primary w-100 fw-semibold rounded-pill py-2 text-dark"> <i class="fas fa-paper-plane me-1"></i> GỬI MÃ OTP </button> <div id="otpNotice" class="mt-3 text-center fs-7"></div> </div> </div> </div> </div> <!-- Footer --> <footer class="bg-dark text-light py-4 mt-auto"> <div class="container text-center text-secondary fs-7"> &copy; 2026 Bản quyền thuộc về SHOE STORE </div> </footer> <!-- Bootstrap 5 JS Bundle & jQuery --> <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script> <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script> <script> $(document).ready(function() { $('#btnSendOtp').on('click', function() { const email = $('#lossPassEmail').val(); if (!email) { alert('Vui lòng nhập Email!'); return; } $('#otpNotice').html('<div class="text-primary fw-semibold"><i class="fas fa-spinner fa-spin me-1"></i> Đang gửi mã OTP...</div>'); $.ajax({ url: '/CheckLossPassEmail', method: 'POST', contentType: 'application/json', data: JSON.stringify({ lossPassEmail: email }), success: function(res) { $('#otpNotice').html('<div class="alert alert-success mt-2 py-2 fs-7">' + res.message + '</div>'); }, error: function(err) { const msg = err.responseJSON ? err.responseJSON.message : 'Có lỗi xảy ra.'; $('#otpNotice').html('<div class="alert alert-danger mt-2 py-2 fs-7">' + msg + '</div>'); } }); }); }); </script>
-</body>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>
+            Đăng Nhập - Shoe Store
+        </title>
+        <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='img/logo_giay.png') }}" />
+        <!-- Bootstrap 5 CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- FontAwesome Icons -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+        <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
+    </head>
+    <body class="bg-light d-flex flex-column min-vh-100">
+        <!-- Topbar (Flexbox & Responsive) -->
+        <div class="topbar-area bg-dark text-light py-2 border-bottom border-secondary">
+            <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div class="user-greeting d-flex align-items-center gap-2 fs-7">
+                    <i class="fas fa-store text-primary">
+                    </i>
+                    <span class="fw-semibold">
+                        Chào mừng bạn đến với Shoe Store!
+                    </span>
+                </div>
+                <ul class="user-login d-flex align-items-center gap-2 m-0 p-0 list-unstyled flex-wrap fs-7">
+                    <li>
+                        <a href="{{ url_for('dangnhap') }}" class="btn btn-sm btn-primary text-white fw-semibold">
+                            <i class="fas fa-sign-in-alt me-1">
+                            </i>
+                            Đăng nhập
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('dangky') }}" class="btn btn-sm btn-outline-dark">
+                            <i class="fas fa-user-plus me-1">
+                            </i>
+                            Đăng ký
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!-- Header Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top">
+            <div class="container">
+                <a href="{{ url_for('trangchu') }}" class="navbar-brand d-flex align-items-center me-3">
+                    <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store Logo" onerror="this.src='/static/img/default_shoe.png'" style="max-height: 48px;" />
+                </a>
+                <!-- Mobile Toggler -->
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMainContent">
+                    <span class="navbar-toggler-icon">
+                    </span>
+                </button>
+                <!-- Collapsible Content -->
+                <div class="collapse navbar-collapse mt-2 mt-lg-0" id="navbarMainContent">
+                    <ul class="navbar-nav d-flex align-items-lg-center gap-2 gap-lg-3 ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="{{ url_for('trangchu') }}" class="nav-link fw-semibold text-dark">
+                                Trang chủ
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ url_for('sanphamus') }}" class="nav-link fw-semibold text-dark">
+                                Sản phẩm
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ url_for('lienhe') }}" class="nav-link fw-semibold text-dark">
+                                Liên hệ
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Form Section -->
+        <div class="container my-auto py-5 d-flex justify-content-center align-items-center">
+            <div class="product-card-flex shadow-lg p-4 p-md-5 bg-white w-100" style="max-width: 450px;">
+                <div class="text-center mb-4">
+                    <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store" onerror="this.src='/static/img/default_shoe.png'" style="height: 60px;">
+                    <h4 class="fw-semibold text-dark mt-3 mb-1">
+                        ĐĂNG NHẬP HỆ THỐNG
+                    </h4>
+                    <p class="text-muted fs-7 mb-0">
+                        Nhập email và mật khẩu của bạn để tiếp tục
+                    </p>
+                </div>
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %} {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show rounded-3 fs-7 py-2" role="alert">
+                    <i class="fas fa-exclamation-circle me-1">
+                    </i>
+                    {{ message }}
+                    <button type="button" class="btn-close py-2" data-bs-dismiss="alert">
+                    </button>
+                </div>
+                {% endfor %} {% endif %} {% endwith %}
+                <form action="{{ url_for('dangnhap') }}" method="POST" class="d-flex flex-column gap-3">
+                    <div>
+                        <label class="form-label fw-semibold fs-7">
+                            Địa chỉ Email *
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-secondary border-end-0 rounded-start-3">
+                                <i class="fas fa-envelope">
+                                </i>
+                            </span>
+                            <input type="email" name="email" class="form-control border-start-0 rounded-end-3 py-2" placeholder="vd: user@gmail.com" required>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="form-label fw-semibold fs-7 mb-0">
+                                Mật khẩu *
+                            </label>
+                            <a href="#" class="text-primary text-decoration-none fw-semibold fs-7" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">
+                                Quên mật khẩu?
+                            </a>
+                        </div>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-secondary border-end-0 rounded-start-3">
+                                <i class="fas fa-lock">
+                                </i>
+                            </span>
+                            <input type="password" name="password" class="form-control border-start-0 rounded-end-3 py-2" placeholder="Nhập mật khẩu..." required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg fw-semibold rounded-pill py-3 text-dark shadow mt-2">
+                        <i class="fas fa-sign-in-alt me-2">
+                        </i>
+                        ĐĂNG NHẬP
+                    </button>
+                    <div class="text-center mt-3 fs-7">
+                        <span class="text-muted">
+                            Chưa có tài khoản?
+                        </span>
+                        <a href="{{ url_for('dangky') }}" class="text-primary fw-semibold text-decoration-none">
+                            Đăng ký ngay
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- Modal Quên Mật Khẩu / Gửi OTP -->
+        <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content rounded-4 border-0 shadow">
+                    <div class="modal-header bg-dark text-white rounded-top-4">
+                        <h5 class="modal-title fw-semibold text-primary">
+                            <i class="fas fa-key me-2">
+                            </i>
+                            Khôi Phục Mật Khẩu
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal">
+                        </button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <p class="text-muted fs-7">
+                            Nhập Email đã đăng ký để nhận mã OTP khôi phục mật khẩu qua Email.
+                        </p>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold fs-7">
+                                Email nhận OTP
+                            </label>
+                            <input type="email" id="lossPassEmail" class="form-control rounded-3 py-2" placeholder="email@example.com">
+                        </div>
+                        <button type="button" id="btnSendOtp" class="btn btn-primary w-100 fw-semibold rounded-pill py-2 text-dark">
+                            <i class="fas fa-paper-plane me-1">
+                            </i>
+                            GỬI MÃ OTP
+                        </button>
+                        <div id="otpNotice" class="mt-3 text-center fs-7">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer -->
+        <footer class="bg-dark text-light py-4 mt-auto">
+            <div class="container text-center text-secondary fs-7">
+                &copy; 2026 Bản quyền thuộc về SHOE STORE
+            </div>
+        </footer>
+        <!-- Bootstrap 5 JS Bundle & jQuery -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+        <script> $(document).ready(function() { $('#btnSendOtp').on('click', function() { const email = $('#lossPassEmail').val(); if (!email) { alert('Vui lòng nhập Email!'); return; } $('#otpNotice').html('<div class="text-primary fw-semibold"><i class="fas fa-spinner fa-spin me-1"></i> Đang gửi mã OTP...</div>'); $.ajax({ url: '/CheckLossPassEmail', method: 'POST', contentType: 'application/json', data: JSON.stringify({ lossPassEmail: email }), success: function(res) { $('#otpNotice').html('<div class="alert alert-success mt-2 py-2 fs-7">' + res.message + '</div>'); }, error: function(err) { const msg = err.responseJSON ? err.responseJSON.message : 'Có lỗi xảy ra.'; $('#otpNotice').html('<div class="alert alert-danger mt-2 py-2 fs-7">' + msg + '</div>'); } }); }); }); </script>
+    </body>
 </html>

@@ -1,4 +1,174 @@
 <!DOCTYPE html>
-<html lang="vi"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Đăng Ký Tài Khoản - Shoe Store</title> <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='img/logo_giay.png') }}" /> <!-- Bootstrap 5 CSS --> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"> <!-- FontAwesome Icons --> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" /> <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
-</head> <body class="bg-light d-flex flex-column min-vh-100"> <!-- Topbar (Flexbox & Responsive) --> <div class="topbar-area bg-dark text-light py-2 border-bottom border-secondary"> <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2"> <div class="user-greeting d-flex align-items-center gap-2 fs-7"> <i class="fas fa-store text-primary"></i> <span class="fw-semibold">Chào mừng bạn đến với Shoe Store!</span> </div> <ul class="user-login d-flex align-items-center gap-2 m-0 p-0 list-unstyled flex-wrap fs-7"> <li><a href="{{ url_for('dangnhap') }}" class="btn btn-sm btn-outline-dark"><i class="fas fa-sign-in-alt me-1"></i> Đăng nhập</a></li> <li><a href="{{ url_for('dangky') }}" class="btn btn-sm btn-primary text-white fw-semibold fw-semibold-white"><i class="fas fa-user-plus me-1"></i> Đăng ký</a></li> </ul> </div> </div> <!-- Header Navigation --> <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top"> <div class="container"> <a href="{{ url_for('trangchu') }}" class="navbar-brand d-flex align-items-center me-3"> <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store Logo" onerror="this.src='/static/img/default_shoe.png'" style="max-height: 48px;" /> </a> <!-- Mobile Toggler --> <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMainContent"> <span class="navbar-toggler-icon"></span> </button> <!-- Collapsible Content --> <div class="collapse navbar-collapse mt-2 mt-lg-0" id="navbarMainContent"> <ul class="navbar-nav d-flex align-items-lg-center gap-2 gap-lg-3 ms-auto mb-2 mb-lg-0"> <li class="nav-item"><a href="{{ url_for('trangchu') }}" class="nav-link fw-semibold text-dark">Trang chủ</a></li> <li class="nav-item"><a href="{{ url_for('sanphamus') }}" class="nav-link fw-semibold text-dark">Sản phẩm</a></li> <li class="nav-item"><a href="{{ url_for('lienhe') }}" class="nav-link fw-semibold text-dark">Liên hệ</a></li> </ul> </div> </div> </nav> <!-- Form Section --> <div class="container my-auto py-5 d-flex justify-content-center align-items-center"> <div class="product-card-flex shadow-lg p-4 p-md-5 bg-white w-100" style="max-width: 480px;"> <div class="text-center mb-4"> <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store" onerror="this.src='/static/img/default_shoe.png'" style="height: 60px;"> <h4 class="fw-semibold text-dark mt-3 mb-1">ĐĂNG KÝ TÀI KHOẢN MỚI</h4> <p class="text-muted fs-7 mb-0">Tạo tài khoản để trải nghiệm mua sắm giày cực đỉnh</p> </div> <!-- Flash Messages --> {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %} {% for category, message in messages %} <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show rounded-3 fs-7 py-2" role="alert"> <i class="fas fa-info-circle me-1"></i> {{ message }} <button type="button" class="btn-close py-2" data-bs-dismiss="alert"></button> </div> {% endfor %} {% endif %} {% endwith %} <form action="{{ url_for('dangky') }}" method="POST" class="d-flex flex-column gap-3"> <div> <label class="form-label fw-semibold fs-7">Tên đăng nhập / Họ tên *</label> <div class="input-group"> <span class="input-group-text bg-light text-secondary border-end-0 rounded-start-3"><i class="fas fa-user"></i></span> <input type="text" name="username" class="form-control border-start-0 rounded-end-3 py-2" placeholder="vd: nguyenvana" required> </div> </div> <div> <label class="form-label fw-semibold fs-7">Địa chỉ Email *</label> <div class="input-group"> <span class="input-group-text bg-light text-secondary border-end-0 rounded-start-3"><i class="fas fa-envelope"></i></span> <input type="email" name="email" class="form-control border-start-0 rounded-end-3 py-2" placeholder="vd: email@gmail.com" required> </div> </div> <div> <label class="form-label fw-semibold fs-7">Mật khẩu *</label> <div class="input-group"> <span class="input-group-text bg-light text-secondary border-end-0 rounded-start-3"><i class="fas fa-lock"></i></span> <input type="password" name="password" class="form-control border-start-0 rounded-end-3 py-2" placeholder="Nhập mật khẩu..." required> </div> </div> <div> <label class="form-label fw-semibold fs-7">Xác nhận mật khẩu *</label> <div class="input-group"> <span class="input-group-text bg-light text-secondary border-end-0 rounded-start-3"><i class="fas fa-shield-alt"></i></span> <input type="password" name="confirm_password" class="form-control border-start-0 rounded-end-3 py-2" placeholder="Nhập lại mật khẩu..." required> </div> </div> <button type="submit" class="btn btn-primary btn-lg fw-semibold rounded-pill py-3 text-dark shadow mt-2"> <i class="fas fa-user-plus me-2"></i> HOÀN TẤT ĐĂNG KÝ </button> <div class="text-center mt-3 fs-7"> <span class="text-muted">Đã có tài khoản? </span> <a href="{{ url_for('dangnhap') }}" class="text-primary fw-semibold text-decoration-none">Đăng nhập ngay</a> </div> </form> </div> </div> <!-- Footer --> <footer class="bg-dark text-light py-4 mt-auto"> <div class="container text-center text-secondary fs-7"> &copy; 2026 Bản quyền thuộc về SHOE STORE </div> </footer> <!-- Bootstrap 5 JS Bundle & jQuery --> <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-</body> </html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>
+            Đăng Ký Tài Khoản - Shoe Store
+        </title>
+        <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='img/logo_giay.png') }}" />
+        <!-- Bootstrap 5 CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- FontAwesome Icons -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+        <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
+    </head>
+    <body class="bg-light d-flex flex-column min-vh-100">
+        <!-- Topbar (Flexbox & Responsive) -->
+        <div class="topbar-area bg-dark text-light py-2 border-bottom border-secondary">
+            <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div class="user-greeting d-flex align-items-center gap-2 fs-7">
+                    <i class="fas fa-store text-primary">
+                    </i>
+                    <span class="fw-semibold">
+                        Chào mừng bạn đến với Shoe Store!
+                    </span>
+                </div>
+                <ul class="user-login d-flex align-items-center gap-2 m-0 p-0 list-unstyled flex-wrap fs-7">
+                    <li>
+                        <a href="{{ url_for('dangnhap') }}" class="btn btn-sm btn-outline-dark">
+                            <i class="fas fa-sign-in-alt me-1">
+                            </i>
+                            Đăng nhập
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('dangky') }}" class="btn btn-sm btn-primary text-white fw-semibold fw-semibold-white">
+                            <i class="fas fa-user-plus me-1">
+                            </i>
+                            Đăng ký
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!-- Header Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm sticky-top">
+            <div class="container">
+                <a href="{{ url_for('trangchu') }}" class="navbar-brand d-flex align-items-center me-3">
+                    <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store Logo" onerror="this.src='/static/img/default_shoe.png'" style="max-height: 48px;" />
+                </a>
+                <!-- Mobile Toggler -->
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMainContent">
+                    <span class="navbar-toggler-icon">
+                    </span>
+                </button>
+                <!-- Collapsible Content -->
+                <div class="collapse navbar-collapse mt-2 mt-lg-0" id="navbarMainContent">
+                    <ul class="navbar-nav d-flex align-items-lg-center gap-2 gap-lg-3 ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a href="{{ url_for('trangchu') }}" class="nav-link fw-semibold text-dark">
+                                Trang chủ
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ url_for('sanphamus') }}" class="nav-link fw-semibold text-dark">
+                                Sản phẩm
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ url_for('lienhe') }}" class="nav-link fw-semibold text-dark">
+                                Liên hệ
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Form Section -->
+        <div class="container my-auto py-5 d-flex justify-content-center align-items-center">
+            <div class="product-card-flex shadow-lg p-4 p-md-5 bg-white w-100" style="max-width: 480px;">
+                <div class="text-center mb-4">
+                    <img src="{{ url_for('static', filename='img/logo_giay.png') }}" alt="Shoe Store" onerror="this.src='/static/img/default_shoe.png'" style="height: 60px;">
+                    <h4 class="fw-semibold text-dark mt-3 mb-1">
+                        ĐĂNG KÝ TÀI KHOẢN MỚI
+                    </h4>
+                    <p class="text-muted fs-7 mb-0">
+                        Tạo tài khoản để trải nghiệm mua sắm giày cực đỉnh
+                    </p>
+                </div>
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %} {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show rounded-3 fs-7 py-2" role="alert">
+                    <i class="fas fa-info-circle me-1">
+                    </i>
+                    {{ message }}
+                    <button type="button" class="btn-close py-2" data-bs-dismiss="alert">
+                    </button>
+                </div>
+                {% endfor %} {% endif %} {% endwith %}
+                <form action="{{ url_for('dangky') }}" method="POST" class="d-flex flex-column gap-3">
+                    <div>
+                        <label class="form-label fw-semibold fs-7">
+                            Tên đăng nhập / Họ tên *
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-secondary border-end-0 rounded-start-3">
+                                <i class="fas fa-user">
+                                </i>
+                            </span>
+                            <input type="text" name="username" class="form-control border-start-0 rounded-end-3 py-2" placeholder="vd: nguyenvana" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label fw-semibold fs-7">
+                            Địa chỉ Email *
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-secondary border-end-0 rounded-start-3">
+                                <i class="fas fa-envelope">
+                                </i>
+                            </span>
+                            <input type="email" name="email" class="form-control border-start-0 rounded-end-3 py-2" placeholder="vd: email@gmail.com" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label fw-semibold fs-7">
+                            Mật khẩu *
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-secondary border-end-0 rounded-start-3">
+                                <i class="fas fa-lock">
+                                </i>
+                            </span>
+                            <input type="password" name="password" class="form-control border-start-0 rounded-end-3 py-2" placeholder="Nhập mật khẩu..." required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label fw-semibold fs-7">
+                            Xác nhận mật khẩu *
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-secondary border-end-0 rounded-start-3">
+                                <i class="fas fa-shield-alt">
+                                </i>
+                            </span>
+                            <input type="password" name="confirm_password" class="form-control border-start-0 rounded-end-3 py-2" placeholder="Nhập lại mật khẩu..." required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg fw-semibold rounded-pill py-3 text-dark shadow mt-2">
+                        <i class="fas fa-user-plus me-2">
+                        </i>
+                        HOÀN TẤT ĐĂNG KÝ
+                    </button>
+                    <div class="text-center mt-3 fs-7">
+                        <span class="text-muted">
+                            Đã có tài khoản?
+                        </span>
+                        <a href="{{ url_for('dangnhap') }}" class="text-primary fw-semibold text-decoration-none">
+                            Đăng nhập ngay
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- Footer -->
+        <footer class="bg-dark text-light py-4 mt-auto">
+            <div class="container text-center text-secondary fs-7">
+                &copy; 2026 Bản quyền thuộc về SHOE STORE
+            </div>
+        </footer>
+        <!-- Bootstrap 5 JS Bundle & jQuery -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

@@ -1,5 +1,217 @@
 <!DOCTYPE html>
-<html lang="vi"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Thống Kê Quản Trị - Shoe Store Admin</title> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"> <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"> <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}"> <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head> <body> <!-- Thanh menu quản trị Admin --> <div class="slidebar"> <div> <div class="logo"> <div class="logo-title"> <i class="fas fa-shoe-prints text-primary"></i> SHOE ADMIN </div> </div> <ul class="menu"> <li> <a href="{{ url_for('thongke') }}" class="active"> <i class="fas fa-tachometer-alt"></i> <span>Thống Kê</span> </a> </li> <li> <a href="{{ url_for('taikhoan') }}"> <i class="fas fa-user-cog"></i> <span>Tài Khoản</span> </a> </li> <li> <a href="{{ url_for('danhmuc') }}"> <i class="fas fa-th-list"></i> <span>Danh Mục</span> </a> </li> <li> <a href="{{ url_for('thuonghieu') }}"> <i class="fas fa-cogs"></i> <span>Thương Hiệu</span> </a> </li> <li> <a href="{{ url_for('sanpham') }}"> <i class="fas fa-cube"></i> <span>Sản Phẩm Giày</span> </a> </li> <li> <a href="{{ url_for('donhang') }}"> <i class="fas fa-box"></i> <span>Đơn Hàng</span> </a> </li> </ul> </div> <ul class="menu"> <li class="dangnhap mt-auto"> <a href="{{ url_for('dangxuat') }}"> <i class="fas fa-sign-out-alt"></i> <span>Đăng Xuất</span> </a> </li> </ul> </div> <!-- Khối nội dung chính --> <div class="main-content"> <!-- Thanh tiêu đề trên cùng --> <div class="header-wrapper"> <div class="header-title"> <h2><i class="fas fa-chart-line me-2 text-primary"></i>Bảng Điều Khiển & Thống Kê</h2> </div> <div class="user-info"> <a href="{{ url_for('trangchu') }}" class="btn btn-sm btn-outline-dark fw-semibold rounded-pill px-3"> <i class="fas fa-store me-1"></i> Xem Web Khách Hàng </a> {% if session.get('loggedin') %} <span class="fw-semibold text-dark"><i class="fas fa-user-circle text-primary me-1"></i> {{ session['username'] }}</span> {% endif %} </div> </div> <!-- Quick Stats Cards (Bootstrap 5 Grid) --> <div class="row g-4 mb-4"> <div class="col-md-6 col-lg-3"> <div class="product-card-flex rounded-4 shadow-sm p-3 bg-white d-flex flex-row align-items-center gap-3"> <div class="bg-primary text-dark p-3 rounded-3 fs-3"> <i class="fas fa-dollar-sign"></i> </div> <div> <span class="text-secondary fs-7 fw-semibold">Tổng Doanh Thu</span> <h4 class="fw-semibold text-danger m-0">{{ "{:,.0f}".format(tong_doanh_thu or total_revenue or 0) }} đ</h4> </div> </div> </div> <div class="col-md-6 col-lg-3"> <div class="product-card-flex rounded-4 shadow-sm p-3 bg-white d-flex flex-row align-items-center gap-3"> <div class="bg-primary text-white p-3 rounded-3 fs-3"> <i class="fas fa-shopping-bag"></i> </div> <div> <span class="text-secondary fs-7 fw-semibold">Tổng Đơn Hàng</span> <h4 class="fw-semibold text-dark m-0">{{ tong_don_hang or total_orders or 0 }}</h4> </div> </div> </div> <div class="col-md-6 col-lg-3"> <div class="product-card-flex rounded-4 shadow-sm p-3 bg-white d-flex flex-row align-items-center gap-3"> <div class="bg-success text-white p-3 rounded-3 fs-3"> <i class="fas fa-boxes"></i> </div> <div> <span class="text-secondary fs-7 fw-semibold">Tổng Sản Phẩm</span> <h4 class="fw-semibold text-dark m-0">{{ tong_san_pham or total_products or 0 }}</h4> </div> </div> </div> <div class="col-md-6 col-lg-3"> <div class="product-card-flex rounded-4 shadow-sm p-3 bg-white d-flex flex-row align-items-center gap-3"> <div class="bg-dark text-white p-3 rounded-3 fs-3"> <i class="fas fa-users"></i> </div> <div> <span class="text-secondary fs-7 fw-semibold">Khách Hàng</span> <h4 class="fw-semibold text-dark m-0">{{ tong_tai_khoan or total_users or 0 }}</h4> </div> </div> </div> </div> <!-- Charts Section (Flexbox Row) --> <div class="row g-4"> <div class="col-lg-6"> <div class="product-card-flex p-4 bg-white"> <h5 class="fw-semibold border-bottom pb-2 mb-3">Biểu Đồ Doanh Thu Theo Tháng</h5> <div style="position: relative; height: 280px;"> <canvas id="doanhThuChart"></canvas> </div> </div> </div> <div class="col-lg-6"> <div class="product-card-flex p-4 bg-white"> <h5 class="fw-semibold border-bottom pb-2 mb-3">Tỷ Lệ Đơn Hàng Theo Trạng Thái</h5> <div style="position: relative; height: 280px;"> <canvas id="trangThaiChart"></canvas> </div> </div> </div> </div> </div> <!-- Bootstrap 5 Bundle JS --> <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script> <script> // Data from backend or fallback const monthLabels = ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7']; const revenueData = [12000000, 19000000, 15000000, 25000000, 22000000, 30000000, 28000000]; // Doanh Thu Chart const ctxRevenue = document.getElementById('doanhThuChart').getContext('2d'); new Chart(ctxRevenue, { type: 'line', data: { labels: monthLabels, datasets: [{ label: 'Doanh Thu (VNĐ)', data: revenueData, borderColor: '#ff5722', backgroundColor: 'rgba(255, 87, 34, 0.1)', fill: true, tension: 0.3 }] }, options: { responsive: true, maintainAspectRatio: false } }); // Trang Thai Chart const ctxStatus = document.getElementById('trangThaiChart').getContext('2d'); new Chart(ctxStatus, { type: 'doughnut', data: { labels: ['Đã Giao', 'Đang Xử Lý', 'Đang Giao', 'Đã Hủy'], datasets: [{ data: [65, 15, 12, 8], backgroundColor: ['#198754', '#ffc107', '#0d6efd', '#dc3545'] }] }, options: { responsive: true, maintainAspectRatio: false } }); </script>
-</body>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>
+            Thống Kê Quản Trị - Shoe Store Admin
+        </title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    <body>
+        <!-- Thanh menu quản trị Admin -->
+        <div class="slidebar">
+            <div>
+                <div class="logo">
+                    <div class="logo-title">
+                        <i class="fas fa-shoe-prints text-primary">
+                        </i>
+                        SHOE ADMIN
+                    </div>
+                </div>
+                <ul class="menu">
+                    <li>
+                        <a href="{{ url_for('thongke') }}" class="active">
+                            <i class="fas fa-tachometer-alt">
+                            </i>
+                            <span>
+                                Thống Kê
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('taikhoan') }}">
+                            <i class="fas fa-user-cog">
+                            </i>
+                            <span>
+                                Tài Khoản
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('danhmuc') }}">
+                            <i class="fas fa-th-list">
+                            </i>
+                            <span>
+                                Danh Mục
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('thuonghieu') }}">
+                            <i class="fas fa-cogs">
+                            </i>
+                            <span>
+                                Thương Hiệu
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('sanpham') }}">
+                            <i class="fas fa-cube">
+                            </i>
+                            <span>
+                                Sản Phẩm Giày
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('donhang') }}">
+                            <i class="fas fa-box">
+                            </i>
+                            <span>
+                                Đơn Hàng
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <ul class="menu">
+                <li class="dangnhap mt-auto">
+                    <a href="{{ url_for('dangxuat') }}">
+                        <i class="fas fa-sign-out-alt">
+                        </i>
+                        <span>
+                            Đăng Xuất
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <!-- Khối nội dung chính -->
+        <div class="main-content">
+            <!-- Thanh tiêu đề trên cùng -->
+            <div class="header-wrapper">
+                <div class="header-title">
+                    <h2>
+                        <i class="fas fa-chart-line me-2 text-primary">
+                        </i>
+                        Bảng Điều Khiển & Thống Kê
+                    </h2>
+                </div>
+                <div class="user-info">
+                    <a href="{{ url_for('trangchu') }}" class="btn btn-sm btn-outline-dark fw-semibold rounded-pill px-3">
+                        <i class="fas fa-store me-1">
+                        </i>
+                        Xem Web Khách Hàng
+                    </a>
+                    {% if session.get('loggedin') %}
+                    <span class="fw-semibold text-dark">
+                        <i class="fas fa-user-circle text-primary me-1">
+                        </i>
+                        {{ session['username'] }}
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+            <!-- Quick Stats Cards (Bootstrap 5 Grid) -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="product-card-flex rounded-4 shadow-sm p-3 bg-white d-flex flex-row align-items-center gap-3">
+                        <div class="bg-primary text-dark p-3 rounded-3 fs-3">
+                            <i class="fas fa-dollar-sign">
+                            </i>
+                        </div>
+                        <div>
+                            <span class="text-secondary fs-7 fw-semibold">
+                                Tổng Doanh Thu
+                            </span>
+                            <h4 class="fw-semibold text-danger m-0">
+                                {{ "{:,.0f}".format(tong_doanh_thu or total_revenue or 0) }} đ
+                            </h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="product-card-flex rounded-4 shadow-sm p-3 bg-white d-flex flex-row align-items-center gap-3">
+                        <div class="bg-primary text-white p-3 rounded-3 fs-3">
+                            <i class="fas fa-shopping-bag">
+                            </i>
+                        </div>
+                        <div>
+                            <span class="text-secondary fs-7 fw-semibold">
+                                Tổng Đơn Hàng
+                            </span>
+                            <h4 class="fw-semibold text-dark m-0">
+                                {{ tong_don_hang or total_orders or 0 }}
+                            </h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="product-card-flex rounded-4 shadow-sm p-3 bg-white d-flex flex-row align-items-center gap-3">
+                        <div class="bg-success text-white p-3 rounded-3 fs-3">
+                            <i class="fas fa-boxes">
+                            </i>
+                        </div>
+                        <div>
+                            <span class="text-secondary fs-7 fw-semibold">
+                                Tổng Sản Phẩm
+                            </span>
+                            <h4 class="fw-semibold text-dark m-0">
+                                {{ tong_san_pham or total_products or 0 }}
+                            </h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="product-card-flex rounded-4 shadow-sm p-3 bg-white d-flex flex-row align-items-center gap-3">
+                        <div class="bg-dark text-white p-3 rounded-3 fs-3">
+                            <i class="fas fa-users">
+                            </i>
+                        </div>
+                        <div>
+                            <span class="text-secondary fs-7 fw-semibold">
+                                Khách Hàng
+                            </span>
+                            <h4 class="fw-semibold text-dark m-0">
+                                {{ tong_tai_khoan or total_users or 0 }}
+                            </h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Charts Section (Flexbox Row) -->
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="product-card-flex p-4 bg-white">
+                        <h5 class="fw-semibold border-bottom pb-2 mb-3">
+                            Biểu Đồ Doanh Thu Theo Tháng
+                        </h5>
+                        <div style="position: relative; height: 280px;">
+                            <canvas id="doanhThuChart">
+                            </canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="product-card-flex p-4 bg-white">
+                        <h5 class="fw-semibold border-bottom pb-2 mb-3">
+                            Tỷ Lệ Đơn Hàng Theo Trạng Thái
+                        </h5>
+                        <div style="position: relative; height: 280px;">
+                            <canvas id="trangThaiChart">
+                            </canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Bootstrap 5 Bundle JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script> // Data from backend or fallback const monthLabels = ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7']; const revenueData = [12000000, 19000000, 15000000, 25000000, 22000000, 30000000, 28000000]; // Doanh Thu Chart const ctxRevenue = document.getElementById('doanhThuChart').getContext('2d'); new Chart(ctxRevenue, { type: 'line', data: { labels: monthLabels, datasets: [{ label: 'Doanh Thu (VNĐ)', data: revenueData, borderColor: '#2563eb', backgroundColor: 'rgba(37, 99, 235, 0.1)', fill: true, tension: 0.3 }] }, options: { responsive: true, maintainAspectRatio: false } }); // Trang Thai Chart const ctxStatus = document.getElementById('trangThaiChart').getContext('2d'); new Chart(ctxStatus, { type: 'doughnut', data: { labels: ['Đã Giao', 'Đang Xử Lý', 'Đang Giao', 'Đã Hủy'], datasets: [{ data: [65, 15, 12, 8], backgroundColor: ['#10b981', '#0f172a', '#2563eb', '#ef4444'] }] }, options: { responsive: true, maintainAspectRatio: false } }); </script>
+    </body>
 </html>
