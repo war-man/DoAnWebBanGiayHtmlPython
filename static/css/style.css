@@ -140,7 +140,15 @@ a {
 /* --------------------------------------------------------------------------
    4. CARDS & PRODUCT GRID SYSTEM (SINGLE PRISTINE BORDER ONLY)
    -------------------------------------------------------------------------- */
-.product-card-flex, .product-card, .product-item-box {
+/* Reset outer JS filter wrapper to avoid double borders */
+.product-item-box {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* One and ONLY single card element with border */
+.product-card-flex, .product-card {
     background-color: var(--color-light-surface) !important;
     border: 1px solid var(--color-border) !important;
     border-radius: 14px !important;
@@ -149,7 +157,7 @@ a {
     overflow: hidden;
 }
 
-.product-card-flex *, .product-card *, .product-item-box * {
+.product-card-flex *, .product-card * {
     border-top: none;
     border-bottom: none;
     border-left: none;
@@ -157,12 +165,10 @@ a {
 }
 
 .product-card-flex input, .product-card-flex select,
-.product-card input, .product-card select,
-.product-item-box input, .product-item-box select {
+.product-card input, .product-card select {
     border: 1px solid var(--color-border) !important;
 }
 
-.product-item-box:hover,
 .product-card:hover,
 .product-card-flex:hover {
     transform: translateY(-4px);
