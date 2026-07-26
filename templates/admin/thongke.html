@@ -190,81 +190,76 @@
                 </div>
             </div>
         </div>
-        <!-- Charts Section (Flexbox Row) -->
-        <div class="row g-4">
-            <div class="col-lg-6">
-                <div class="product-card-flex p-4 bg-white">
-                    <h5 class="fw-semibold border-bottom pb-2 mb-3">
-                        Biểu Đồ Doanh Thu Theo Tháng
-                    </h5>
-                    <div style="position: relative; height: 280px;">
-                        <canvas id="doanhThuChart">
-                        </canvas>
-                    </div>
-                </div>
+        <!----------------------- Thống kê theo biểu đồ -------------->
+        <div class="container my-4">
+            <!-- Revenue Chart -->
+            <div class="chart-container product-card-flex p-4 bg-white mb-4 rounded-4 shadow-sm">
+                <h3>Doanh thu theo tháng</h3>
+            
+                <canvas id="revenueChart"></canvas>
             </div>
-            <div class="col-lg-6">
-                <div class="product-card-flex p-4 bg-white">
-                    <h5 class="fw-semibold border-bottom pb-2 mb-3">
-                        Tỷ Lệ Đơn Hàng Theo Trạng Thái
-                    </h5>
-                    <div style="position: relative; height: 280px;">
-                        <canvas id="trangThaiChart">
-                        </canvas>
-                    </div>
-                </div>
+        
+            <!-- Sales Chart -->
+            <div class="chart-container product-card-flex p-4 bg-white rounded-4 shadow-sm">
+                <h3>Số lượng sản phẩm bán ra theo tháng</h3>
+                
+                <canvas id="salesChart"></canvas>
             </div>
         </div>
     </div>
     <!-- Bootstrap 5 Bundle JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Data from backend or fallback
-        const monthLabels = ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7'];
-        const revenueData = [12000000, 19000000, 15000000, 25000000, 22000000, 30000000, 28000000];
-        // Doanh Thu Chart
-        const ctxRevenue = document.getElementById('doanhThuChart').getContext('2d');
-        new Chart(ctxRevenue,  {
+    document.addEventListener('DOMContentLoaded', function () {
+        // Doanh thu theo tháng
+        var ctx1 = document.getElementById('revenueChart').getContext('2d');
+        var revenueChart = new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: JSON.parse('{{ months | tojson | safe }}'),
+                datasets: [{
+                    label: 'Doanh thu (VND)',
+                    data: JSON.parse('{{ revenue | tojson | safe }}'),
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Số lượng sản phẩm bán ra theo tháng
+        var ctx2 = document.getElementById('salesChart').getContext('2d');
+        var salesChart = new Chart(ctx2, {
             type: 'line',
-            data:  {
-                labels: monthLabels,
-                datasets: [ {
-                    label: 'Doanh Thu (VNĐ)',
-                    data: revenueData,
-                    borderColor: '#2563eb',
-                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
-                    fill: true,
-                    tension: 0.3
-                }
-                ]
-            }
-            ,
-            options:  {
+            data: {
+                labels: JSON.parse('{{ months | tojson | safe }}'),
+                datasets: [{
+                    label: 'Số lượng sản phẩm bán ra',
+                    data: JSON.parse('{{ quantities | tojson | safe }}'),
+                    fill: false,
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    tension: 0.1
+                }]
+            },
+            options: {
                 responsive: true,
-                maintainAspectRatio: false
-            }
-        }
-        );
-        // Trang Thai Chart
-        const ctxStatus = document.getElementById('trangThaiChart').getContext('2d');
-        new Chart(ctxStatus,  {
-            type: 'doughnut',
-            data:  {
-                labels: ['Đã Giao', 'Đang Xử Lý', 'Đang Giao', 'Đã Hủy'],
-                datasets: [ {
-                    data: [65, 15, 12, 8],
-                    backgroundColor: ['#10b981', '#0f172a', '#2563eb', '#ef4444']
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
                 }
-                ]
             }
-            ,
-            options:  {
-                responsive: true,
-                maintainAspectRatio: false
-            }
-        }
-        );
-        </script>
+        });
+    });
+    </script>
 </body>
 
 </html>
