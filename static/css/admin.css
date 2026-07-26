@@ -1,33 +1,8 @@
+@import url("theme.css");
+
 /* ==========================================================================
-   SHOE STORE ADMIN PANEL - CENTRALIZED DESIGN SYSTEM
-   Color Theme: Black & White Charcoal (#0f172a / #f8fafc) & Royal Blue (#2563eb)
+   SHOE STORE ADMIN PANEL - STYLES CONSUMING SHARED THEME.CSS
    ========================================================================== */
-
-:root {
-    /* 1. Brand Accent Tokens */
-    --brand-blue: #2563eb;
-    --brand-blue-hover: #1d4ed8;
-    --brand-blue-light: #3b82f6;
-    --brand-blue-shadow: rgba(37, 99, 235, 0.35);
-
-    /* 2. Neutral Dark & Light Tokens */
-    --color-dark-bg: #0f172a;
-    --color-dark-surface: #1e293b;
-    --color-dark-text: #0f172a;
-    
-    --color-light-bg: #f8fafc;
-    --color-light-surface: #ffffff;
-    --color-light-text: #ffffff;
-    
-    --color-muted: #64748b;
-    --color-border: #e2e8f0;
-    
-    /* 3. Bootstrap Standard Overrides */
-    --bs-primary: var(--brand-blue);
-    --bs-primary-rgb: 37, 99, 235;
-    --bs-warning: var(--brand-blue);
-    --bs-warning-rgb: 37, 99, 235;
-}
 
 * {
     margin: 0;

@@ -1,0 +1,31 @@
+/* ==========================================================================
+   SHOE STORE MASTER THEME VARIABLES (FILE MÀU TRUNG GIAN UNIFIED THEME)
+   Dominant Palette: Black (#0f172a / #111111) & White (#ffffff / #f8fafc)
+   Accent Palette: Royal Blue (#2563eb / #1d4ed8 / #3b82f6)
+   ========================================================================== */
+
+:root {
+    /* 1. Accent Brand Tokens */
+    --brand-blue: #2563eb;
+    --brand-blue-hover: #1d4ed8;
+    --brand-blue-light: #3b82f6;
+    --brand-blue-shadow: rgba(37, 99, 235, 0.35);
+
+    /* 2. Neutral Dark & Light Tokens */
+    --color-dark-bg: #0f172a;
+    --color-dark-surface: #1e293b;
+    --color-dark-text: #0f172a;
+    
+    --color-light-bg: #f8fafc;
+    --color-light-surface: #ffffff;
+    --color-light-text: #ffffff;
+    
+    --color-muted: #64748b;
+    --color-border: #e2e8f0;
+
+    /* 3. Bootstrap Standard Overrides */
+    --bs-primary: var(--brand-blue);
+    --bs-primary-rgb: 37, 99, 235;
+    --bs-warning: var(--brand-blue);
+    --bs-warning-rgb: 37, 99, 235;
+}
