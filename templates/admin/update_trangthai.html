@@ -130,21 +130,8 @@
                                     Chọn trạng thái mới:
                                 </label>
                                 <select class="form-select form-select-lg rounded-3 fw-semibold border-2" name="trangthai" id="statusSelect">
-                                    <option value="ChoXacNhan" {% if don_hang.TrangThai in ['ChoXacNhan', 'Chờ xác nhận', 'Chờ Xử Lý'] %}selected{% endif %}>
-                                        Chờ xác nhận
-                                    </option>
-                                    <option value="DangXuLy" {% if don_hang.TrangThai in ['DangXuLy', 'Chờ xử lý', 'Đang xử lý', 'Đang Xử Lý'] %}selected{% endif %}>
-                                        Đang xử lý
-                                    </option>
-                                    <option value="DangGiao" {% if don_hang.TrangThai in ['DangGiao', 'Đang giao hàng', 'Đang Giao'] %}selected{% endif %}>
-                                        Đang giao hàng
-                                    </option>
-                                    <option value="DaGiao" {% if don_hang.TrangThai in ['DaGiao', 'Hoàn thành', 'Đã Giao', 'Đã giao'] %}selected{% endif %}>
-                                        Hoàn thành (Đã giao)
-                                    </option>
-                                    <option value="DaHuy" {% if don_hang.TrangThai in ['DaHuy', 'Đã hủy', 'Đã Hủy'] %}selected{% endif %}>
-                                        Đã hủy
-                                    </option>
+                                    <option value="Chờ xử lý" {% if don_hang.TrangThai in ['Chờ xử lý', 'ChoXacNhan', 'DangXuLy', 'Chờ xác nhận'] %}selected{% endif %}>Chờ xử lý</option>
+                                    <option value="Đã xác nhận" {% if don_hang.TrangThai in ['Đã xác nhận', 'DaXacNhan', 'DaGiao', 'Hoàn thành'] %}selected{% endif %}>Đã xác nhận</option>
                                 </select>
                             </div>
                             <div class="d-flex justify-content-end gap-2 mt-3">

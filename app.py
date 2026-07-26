@@ -517,22 +517,16 @@ def edit_status(id):
         
         # Ánh xạ giữa văn bản tiếng Việt và các giá trị ENUM cơ sở dữ liệu
         status_map = {
-            'Chờ xử lý': 'DangXuLy',
-            'Chờ Xử Lý': 'DangXuLy',
-            'Chờ xác nhận': 'ChoXacNhan',
-            'Chờ Xác Nhận': 'ChoXacNhan',
-            'ChoXacNhan': 'ChoXacNhan',
-            'DangXuLy': 'DangXuLy',
-            'Đang giao hàng': 'DangGiao',
-            'Đang Giao': 'DangGiao',
-            'DangGiao': 'DangGiao',
-            'Hoàn thành': 'DaGiao',
-            'Đã giao': 'DaGiao',
-            'Đã Giao': 'DaGiao',
-            'DaGiao': 'DaGiao',
-            'Đã hủy': 'DaHuy',
-            'Đã Hủy': 'DaHuy',
-            'DaHuy': 'DaHuy'
+            'Chờ xử lý': 'Chờ xử lý',
+            'Chờ Xử Lý': 'Chờ xử lý',
+            'Chờ xử lý': 'Chờ xử lý',
+            'DangXuLy': 'Chờ xử lý',
+            'Đã xác nhận': 'Đã xác nhận',
+            'Đã Xác Nhận': 'Đã xác nhận',
+            'DaXacNhan': 'Đã xác nhận',
+            'DaGiao': 'Đã xác nhận',
+            'DangGiao': 'Đã xác nhận',
+            'Hoàn thành': 'Đã xác nhận'
         }
         db_status = status_map.get(raw_status, raw_status)
 
@@ -540,7 +534,7 @@ def edit_status(id):
         try:
             # Thử nới rộng kiểu dữ liệu cột TrangThai để chấp nhận chuỗi độ dài lớn hơn
             try:
-                cursor.execute("ALTER TABLE DonHang MODIFY COLUMN TrangThai VARCHAR(50) DEFAULT 'ChoXacNhan'")
+                cursor.execute("ALTER TABLE DonHang MODIFY COLUMN TrangThai VARCHAR(50) DEFAULT 'Chờ xử lý'")
                 mysql.connection.commit()
             except Exception:
                 pass
@@ -553,7 +547,7 @@ def edit_status(id):
             mysql.connection.rollback()
             try:
                 # Nếu cột vẫn là ENUM nghiêm ngặt, sử dụng ENUM mặc định
-                enum_fallback = 'ChoXacNhan'
+                enum_fallback = 'Chờ xử lý'
                 if db_status in ['DaGiao', 'Hoàn thành', 'Đã Giao']:
                     enum_fallback = 'DaGiao'
                 elif db_status in ['DangGiao', 'Đang Giao']:

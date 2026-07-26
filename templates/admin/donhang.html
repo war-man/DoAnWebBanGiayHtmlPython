@@ -173,21 +173,12 @@
                                 </td>
                                 <td class="text-center">
                                     <form action="{{ url_for('update_trangthai', id=item.MaDH) }}" method="POST" class="d-inline-block">
-                                        <select name="trangthai" class="form-select form-select-sm fw-semibold border-0 rounded-pill px-3 py-1 text-white shadow-sm {% if item.TrangThai in ['DaGiao', 'Hoàn thành', 'Đã Giao', 'Đã giao'] %}bg-success{% elif item.TrangThai in ['DangGiao', 'Đang giao hàng', 'Đang Giao'] %}bg-primary{% elif item.TrangThai in ['DaHuy', 'Đã hủy', 'Đã Hủy'] %}bg-danger{% elif item.TrangThai in ['DangXuLy', 'Đang xử lý', 'Đang Xử Lý'] %}bg-info text-white{% else %}bg-primary text-dark{% endif %}" onchange="this.form.submit()" title="Thay đổi trạng thái">
-                                            <option value="ChoXacNhan" {% if item.TrangThai in ['ChoXacNhan', 'Chờ xác nhận', 'Chờ Xử Lý'] %}selected{% endif %} class="bg-white text-dark">
-                                                Chờ xác nhận
+                                        <select name="trangthai" class="form-select form-select-sm fw-semibold border-0 rounded-pill px-3 py-1 shadow-sm {% if item.TrangThai in ['Đã xác nhận', 'DaXacNhan', 'DaGiao', 'Hoàn thành'] %}bg-success text-white{% else %}bg-warning text-dark{% endif %}" onchange="this.form.submit()" title="Thay đổi trạng thái">
+                                            <option value="Chờ xử lý" {% if item.TrangThai in ['Chờ xử lý', 'ChoXacNhan', 'DangXuLy', 'Chờ xác nhận'] %}selected{% endif %} class="bg-white text-dark">
+                                                Chờ xử lý
                                             </option>
-                                            <option value="DangXuLy" {% if item.TrangThai in ['DangXuLy', 'Chờ xử lý', 'Đang xử lý', 'Đang Xử Lý'] %}selected{% endif %} class="bg-white text-dark">
-                                                Đang xử lý
-                                            </option>
-                                            <option value="DangGiao" {% if item.TrangThai in ['DangGiao', 'Đang giao hàng', 'Đang Giao'] %}selected{% endif %} class="bg-white text-dark">
-                                                Đang giao hàng
-                                            </option>
-                                            <option value="DaGiao" {% if item.TrangThai in ['DaGiao', 'Hoàn thành', 'Đã Giao', 'Đã giao'] %}selected{% endif %} class="bg-white text-dark">
-                                                Hoàn thành (Đã giao)
-                                            </option>
-                                            <option value="DaHuy" {% if item.TrangThai in ['DaHuy', 'Đã hủy', 'Đã Hủy'] %}selected{% endif %} class="bg-white text-dark">
-                                                Đã hủy
+                                            <option value="Đã xác nhận" {% if item.TrangThai in ['Đã xác nhận', 'DaXacNhan', 'DaGiao', 'Hoàn thành'] %}selected{% endif %} class="bg-white text-dark">
+                                                Đã xác nhận
                                             </option>
                                         </select>
                                     </form>

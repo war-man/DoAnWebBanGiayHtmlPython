@@ -179,26 +179,10 @@
                                     </span>
                                 </td>
                                 <td class="text-center">
-                                    {% if dh.TrangThai == 'DaGiao' or dh.TrangThai == 'Hoàn thành' %}
-                                    <span class="badge bg-success px-3 py-2">
-                                        Đã Giao
-                                    </span>
-                                    {% elif dh.TrangThai == 'DangGiao' or dh.TrangThai == 'Đang giao hàng' %}
-                                    <span class="badge bg-primary px-3 py-2">
-                                        Đang Giao
-                                    </span>
-                                    {% elif dh.TrangThai == 'DangXuLy' or dh.TrangThai == 'Chờ xử lý' %}
-                                    <span class="badge bg-primary text-dark px-3 py-2">
-                                        Đang Xử Lý
-                                    </span>
-                                    {% elif dh.TrangThai == 'DaHuy' %}
-                                    <span class="badge bg-danger px-3 py-2">
-                                        Đã Hủy
-                                    </span>
+                                    {% if dh.TrangThai in ['Đã xác nhận', 'DaXacNhan', 'DaGiao', 'Hoàn thành'] %}
+                                        <span class="badge bg-success fw-semibold px-3 py-2">Đã xác nhận</span>
                                     {% else %}
-                                    <span class="badge bg-secondary px-3 py-2">
-                                        Chờ Xác Nhận
-                                    </span>
+                                        <span class="badge bg-warning text-dark fw-semibold px-3 py-2">Chờ xử lý</span>
                                     {% endif %}
                                 </td>
                                 <td class="text-center">
