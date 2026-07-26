@@ -1854,11 +1854,11 @@ th {
     color: #2563eb;
 }
 
-/* =========================================================
-   BLACK & WHITE + ROYAL BLUE ACCENT DESIGN SYSTEM
-   Dominant: Black (#111111 / #18181b) & Clean White (#ffffff)
-   Accent: Royal Blue (#2563eb / #1d4ed8)
-========================================================= */
+/* ==========================================================================
+   MASTER BLACK & WHITE + ROYAL BLUE ACCENT DESIGN SYSTEM
+   Dominant Palette: Monochrome Black (#0f172a / #111111) & Clean White (#ffffff / #f8fafc)
+   Accent Palette: Royal Blue (#2563eb / #1d4ed8 / #3b82f6)
+========================================================================== */
 :root {
     --bs-primary: #2563eb;
     --bs-primary-rgb: 37, 99, 235;
@@ -1866,86 +1866,146 @@ th {
     --bs-warning-rgb: 37, 99, 235;
 }
 
-body {
+/* 1. Global Background & Text */
+body, html {
     background-color: #f8fafc !important;
+    color: #0f172a !important;
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+/* 2. Topbar & Header Navigation */
+.topbar-area {
+    background-color: #0f172a !important;
+    color: #ffffff !important;
+}
+
+.main-nav {
+    background-color: #ffffff !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+}
+
+.main-nav .search-bar {
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+.main-nav .search-bar input {
     color: #0f172a !important;
 }
 
-/* Button Overrides */
-.btn-warning {
-    background-color: #2563eb !important;
-    border-color: #2563eb !important;
-    color: #ffffff !important;
-    font-weight: 700;
-    transition: all 0.2s ease-in-out;
-}
-
-.btn-warning:hover, .btn-warning:focus, .btn-warning:active {
-    background-color: #1d4ed8 !important;
-    border-color: #1d4ed8 !important;
-    color: #ffffff !important;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35) !important;
-}
-
-.btn-outline-warning {
-    color: #2563eb !important;
-    border-color: #2563eb !important;
-}
-
-.btn-outline-warning:hover {
-    background-color: #2563eb !important;
-    color: #ffffff !important;
-}
-
-.btn-dark {
-    background-color: #0f172a !important;
-    border-color: #0f172a !important;
-    color: #ffffff !important;
-}
-
-.btn-dark:hover {
-    background-color: #1e293b !important;
-    border-color: #1e293b !important;
-}
-
-/* Text, Background & Border Overrides */
-.text-warning {
-    color: #2563eb !important;
-}
-
-.bg-warning {
-    background-color: #2563eb !important;
-    color: #ffffff !important;
-}
-
-.border-warning {
-    border-color: #2563eb !important;
-}
-
-.text-primary {
-    color: #2563eb !important;
-}
-
-.bg-primary {
-    background-color: #2563eb !important;
-}
-
-.border-primary {
-    border-color: #2563eb !important;
-}
-
-/* Form Search Button */
 .main-nav .search-bar button {
     background-color: #2563eb !important;
+    color: #ffffff !important;
 }
 
 .main-nav .search-bar button:hover {
     background-color: #1d4ed8 !important;
 }
 
-/* Card Hover Accent */
-.product-item-box:hover {
+/* 3. Cards, Containers & Content Blocks */
+.card, .card-admin, .product-item-box, .product-card-flex {
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
+    border-radius: 14px !important;
+    color: #0f172a !important;
+}
+
+.product-item-box:hover, .product-card-flex:hover {
     border-color: #2563eb !important;
-    transform: translateY(-3px);
-    transition: all 0.25s ease;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12) !important;
+}
+
+/* 4. Buttons System */
+/* Primary Action Button -> Royal Blue Accent */
+.btn-primary, .buy-now-btn, .buy-now-detail-btn, .btn-warning {
+    background-color: #2563eb !important;
+    border-color: #2563eb !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    transition: all 0.2s ease-in-out !important;
+}
+
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active,
+.buy-now-btn:hover, .buy-now-detail-btn:hover,
+.btn-warning:hover, .btn-warning:focus, .btn-warning:active {
+    background-color: #1d4ed8 !important;
+    border-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
+}
+
+/* Secondary Action Button -> Black & White */
+.btn-dark {
+    background-color: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+.btn-dark:hover {
+    background-color: #1e293b !important;
+    border-color: #1e293b !important;
+    color: #ffffff !important;
+}
+
+.btn-outline-dark, .add-to-cart-btn, .add-to-cart-detail-btn {
+    background-color: #ffffff !important;
+    border-color: #0f172a !important;
+    color: #0f172a !important;
+    font-weight: 700 !important;
+}
+
+.btn-outline-dark:hover, .add-to-cart-btn:hover, .add-to-cart-detail-btn:hover {
+    background-color: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #ffffff !important;
+}
+
+.btn-outline-primary, .btn-outline-warning {
+    color: #2563eb !important;
+    border-color: #2563eb !important;
+    font-weight: 700 !important;
+}
+
+.btn-outline-primary:hover, .btn-outline-warning:hover {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+}
+
+/* 5. Typography & Text Accents */
+h1, h2, h3, h4, h5, h6, .fw-bold, .fw-extrabold {
+    color: #0f172a !important;
+}
+
+.text-danger, .price-text, .text-warning, .text-primary {
+    color: #2563eb !important;
+}
+
+.text-muted, .text-secondary {
+    color: #64748b !important;
+}
+
+/* 6. Badges & Accents */
+.badge, .bg-primary, .bg-warning {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+}
+
+.border-warning, .border-primary {
+    border-color: #2563eb !important;
+}
+
+/* 7. Footer */
+footer, .footer {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+}
+
+footer a, .footer a {
+    color: #94a3b8 !important;
+}
+
+footer a:hover, .footer a:hover {
+    color: #3b82f6 !important;
 }
