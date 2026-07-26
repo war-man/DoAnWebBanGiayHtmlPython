@@ -269,12 +269,7 @@
                 const anhsp = $(this).data('anhsp');
                 const size = $('input[name="selected_size"]:checked').val() || '40';
                 $.ajax( {
-                    url: " {
-                        {
-                            url_for('add_to_cart')
-                        }
-                    }
-                    ", method: "POST", data:  {
+                    url: "{{ url_for('add_to_cart') }}", method: "POST", data:  {
                         masp: masp, tensp: tensp, gia: gia, anhsp: anhsp, size: size
                     }
                     , success: function (response)  {
@@ -297,12 +292,7 @@
                 const anhsp = $(this).data('anhsp');
                 const size = $('input[name="selected_size"]:checked').val() || '40';
                 $.ajax( {
-                    url: " {
-                        {
-                            url_for('buy_now')
-                        }
-                    }
-                    ", method: "POST", data:  {
+                    url: "{{ url_for('buy_now') }}", method: "POST", data:  {
                         masp: masp, tensp: tensp, gia: gia, anhsp: anhsp, size: size
                     }
                     , success: function (response)  {

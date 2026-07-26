@@ -246,12 +246,7 @@
                     url: '/checkout', method: 'POST', data: $(this).serialize(), success: function(res)  {
                         if (res.status === 'success')  {
                             alert(res.message);
-                            window.location.href = " {
-                                {
-                                    url_for('lsdonhang')
-                                }
-                            }
-                            ";
+                            window.location.href = "{{ url_for('lsdonhang') }}";
                         }
                         else  {
                             alert(res.message || 'Có lỗi xảy ra trong quá trình xử lý.');
