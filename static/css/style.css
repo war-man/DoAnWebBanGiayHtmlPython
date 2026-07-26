@@ -390,3 +390,21 @@ footer .fw-extrabold {
 .fx-white {
     color: var(--color-light-surface) !important;
 }
+
+/* Prominent Category Cards */
+.cat-card-highlight {
+    background-color: var(--color-light-surface) !important;
+    border: 1.5px solid var(--color-border) !important;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.cat-card-highlight:hover {
+    transform: translateY(-8px) scale(1.03) !important;
+    border-color: var(--color-dark-bg) !important;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.15) !important;
+}
+
+.cat-card-highlight:hover .cat-img-wrapper {
+    border-color: var(--color-dark-bg) !important;
+    transform: scale(1.05);
+}
