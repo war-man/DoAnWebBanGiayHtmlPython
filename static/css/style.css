@@ -46,7 +46,8 @@ a {
     color: var(--color-light-surface);
 }
 
-.main-nav, .navbar {
+.main-nav,
+.navbar {
     background-color: var(--color-light-surface) !important;
     border-bottom: 1px solid var(--color-border) !important;
     box-shadow: 0 2px 10px var(--color-shadow);
@@ -58,20 +59,24 @@ a {
     padding: 8px 16px;
 }
 
-.navbar .nav-link:hover, .navbar .nav-link.active, .active-nav {
+.navbar .nav-link:hover,
+.navbar .nav-link.active,
+.active-nav {
     color: var(--color-dark-bg) !important;
     border-bottom: 2px solid var(--color-dark-bg);
 }
 
 /* Search Bar (Black & White Only) */
-.search-bar, .search-bar-flex {
+.search-bar,
+.search-bar-flex {
     background: var(--color-light-bg) !important;
     border: 1px solid var(--color-border) !important;
     border-radius: 20px;
     overflow: hidden;
 }
 
-.search-bar input, .search-bar-flex input {
+.search-bar input,
+.search-bar-flex input {
     border: none;
     background: transparent;
     outline: none;
@@ -79,7 +84,8 @@ a {
     color: var(--color-dark-text);
 }
 
-.search-bar button, .search-bar-flex button {
+.search-bar button,
+.search-bar-flex button {
     background-color: var(--color-dark-bg) !important;
     color: var(--color-light-surface) !important;
     border: none;
@@ -88,14 +94,16 @@ a {
     transition: background 0.2s ease;
 }
 
-.search-bar button:hover, .search-bar-flex button:hover {
+.search-bar button:hover,
+.search-bar-flex button:hover {
     background-color: var(--color-dark-surface) !important;
 }
 
 /* --------------------------------------------------------------------------
    3. HERO BANNER CAROUSEL (ẨN NÚT PREV/NEXT - TỰ ĐỘNG 100%)
    -------------------------------------------------------------------------- */
-.carousel-inner, .carousel-item {
+.carousel-inner,
+.carousel-item {
     border-radius: 16px;
     overflow: hidden;
 }
@@ -106,13 +114,25 @@ a {
     border-radius: 16px;
 }
 
-.carousel-control-prev, .carousel-control-next {
+.carousel-control-prev,
+.carousel-control-next {
     display: none !important;
 }
 
-.banners, .carousel-caption,
-.banners h1, .banners h2, .banners h3, .banners h4, .banners p, .banners span,
-.carousel-caption h1, .carousel-caption h2, .carousel-caption h3, .carousel-caption h4, .carousel-caption p, .carousel-caption span {
+.banners,
+.carousel-caption,
+.banners h1,
+.banners h2,
+.banners h3,
+.banners h4,
+.banners p,
+.banners span,
+.carousel-caption h1,
+.carousel-caption h2,
+.carousel-caption h3,
+.carousel-caption h4,
+.carousel-caption p,
+.carousel-caption span {
     color: #ffffff !important;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6) !important;
 }
@@ -120,7 +140,10 @@ a {
 /* --------------------------------------------------------------------------
    4. CARDS & PRODUCT GRID SYSTEM (SINGLE PRISTINE BORDER ONLY)
    -------------------------------------------------------------------------- */
-.card, .product-item-box, .product-card, .product-card-flex {
+.card,
+.product-item-box,
+.product-card,
+.product-card-flex {
     background-color: var(--color-light-surface) !important;
     border: 1px solid var(--color-border) !important;
     border-radius: 14px !important;
@@ -129,18 +152,31 @@ a {
     overflow: hidden;
 }
 
-/* Triệt tiêu 100% tình trạng viền kép (Double border) */
-.card .card, .product-item-box .card, .card .product-item-box,
-.card a, .product-card-flex a, .product-item-box a, .cat-card-flex {
+/* Triệt tiêu 100% tất cả các viền con/viền lồng lỡ dính trong Card View */
+.card div, .card a, .card span, .card img,
+.product-item-box div, .product-item-box a, .product-item-box span, .product-item-box img,
+.product-card div, .product-card a, .product-card span, .product-card img,
+.product-card-flex div, .product-card-flex a, .product-card-flex span, .product-card-flex img,
+.cat-card-flex {
     border: none !important;
-}
-
-.product-img-holder img, .product img, .product-img {
+    border-top: none !important;
     border-bottom: none !important;
-    border: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    outline: none !important;
 }
 
-.product-item-box:hover, .product-card:hover, .product-card-flex:hover {
+/* Re-enable input/select border inside cards */
+.card input, .card select,
+.product-item-box input, .product-item-box select,
+.product-card input, .product-card select,
+.product-card-flex input, .product-card-flex select {
+    border: 1px solid var(--color-border) !important;
+}
+
+.product-item-box:hover,
+.product-card:hover,
+.product-card-flex:hover {
     transform: translateY(-4px);
     border-color: var(--color-dark-bg) !important;
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12) !important;
@@ -165,7 +201,8 @@ a {
     transition: all 0.2s ease;
 }
 
-.btn-size-item:hover, .btn-size-item.selected {
+.btn-size-item:hover,
+.btn-size-item.selected {
     background: var(--color-dark-bg);
     color: var(--color-light-surface);
     border-color: var(--color-dark-bg);
@@ -174,8 +211,19 @@ a {
 /* --------------------------------------------------------------------------
    5. BUTTON DESIGN SYSTEM (100% UNIFIED STYLE: CHỮ ĐEN NỀN TRẮNG)
    -------------------------------------------------------------------------- */
-.btn, .btn-primary, .buy-now-btn, .buy-now-detail-btn, .btn-warning, .btnthanhtoan, .btn-dark,
-.btn-outline-primary, .btn-outline-warning, .btn-outline-dark, .add-to-cart-btn, .add-to-cart-detail-btn, .btn-outline-secondary {
+.btn,
+.btn-primary,
+.buy-now-btn,
+.buy-now-detail-btn,
+.btn-warning,
+.btnthanhtoan,
+.btn-dark,
+.btn-outline-primary,
+.btn-outline-warning,
+.btn-outline-dark,
+.add-to-cart-btn,
+.add-to-cart-detail-btn,
+.btn-outline-secondary {
     background-color: var(--color-light-surface) !important;
     border: 1.5px solid var(--color-dark-bg) !important;
     color: var(--color-dark-bg) !important;
@@ -185,8 +233,19 @@ a {
     transition: all 0.2s ease-in-out !important;
 }
 
-.btn:hover, .btn-primary:hover, .buy-now-btn:hover, .buy-now-detail-btn:hover, .btn-warning:hover, .btnthanhtoan:hover, .btn-dark:hover,
-.btn-outline-primary:hover, .btn-outline-warning:hover, .btn-outline-dark:hover, .add-to-cart-btn:hover, .add-to-cart-detail-btn:hover, .btn-outline-secondary:hover {
+.btn:hover,
+.btn-primary:hover,
+.buy-now-btn:hover,
+.buy-now-detail-btn:hover,
+.btn-warning:hover,
+.btnthanhtoan:hover,
+.btn-dark:hover,
+.btn-outline-primary:hover,
+.btn-outline-warning:hover,
+.btn-outline-dark:hover,
+.add-to-cart-btn:hover,
+.add-to-cart-detail-btn:hover,
+.btn-outline-secondary:hover {
     background-color: var(--color-dark-bg) !important;
     border-color: var(--color-dark-bg) !important;
     color: var(--color-light-surface) !important;
@@ -210,24 +269,35 @@ a {
 /* --------------------------------------------------------------------------
    6. TYPOGRAPHY & TINY SUBTLE BLUE ACCENTS (CHẤM PHÁ DUY NHẤT VÀO GIÁ TIỀN)
    -------------------------------------------------------------------------- */
-h1, h2, h3, h4, h5, h6, .fw-bold, .fw-extrabold {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.fw-bold,
+.fw-extrabold {
     color: var(--color-dark-text) !important;
 }
 
 /* Giá tiền mang màu Xanh Dương Royal Blue chấm phá duy nhất */
-.price-text, .price, .text-danger.fw-bold {
+.price-text,
+.price,
+.text-danger.fw-bold {
     color: var(--brand-blue) !important;
     font-weight: 700;
 }
 
-.text-muted, .text-secondary {
+.text-muted,
+.text-secondary {
     color: var(--color-muted) !important;
 }
 
 /* --------------------------------------------------------------------------
    7. TABLES & FORMS (BLACK & WHITE)
    -------------------------------------------------------------------------- */
-.table, .giohang-table {
+.table,
+.giohang-table {
     color: var(--color-dark-text) !important;
     background-color: var(--color-light-surface) !important;
     border-color: var(--color-border) !important;
@@ -235,7 +305,8 @@ h1, h2, h3, h4, h5, h6, .fw-bold, .fw-extrabold {
     overflow: hidden;
 }
 
-.table thead th, .giohang-table thead th {
+.table thead th,
+.giohang-table thead th {
     background-color: var(--color-dark-bg) !important;
     color: var(--color-light-surface) !important;
     border-color: var(--color-dark-surface) !important;
@@ -243,11 +314,13 @@ h1, h2, h3, h4, h5, h6, .fw-bold, .fw-extrabold {
     padding: 12px 16px;
 }
 
-.table tbody tr, .giohang-table tbody tr {
+.table tbody tr,
+.giohang-table tbody tr {
     border-bottom: 1px solid var(--color-border);
 }
 
-.form-control, .form-select {
+.form-control,
+.form-select {
     background-color: var(--color-light-surface) !important;
     border: 1px solid var(--color-border) !important;
     color: var(--color-dark-text) !important;
@@ -255,7 +328,8 @@ h1, h2, h3, h4, h5, h6, .fw-bold, .fw-extrabold {
     padding: 10px 14px;
 }
 
-.form-control:focus, .form-select:focus {
+.form-control:focus,
+.form-select:focus {
     border-color: var(--color-dark-bg) !important;
     box-shadow: 0 0 0 0.2rem rgba(15, 23, 42, 0.15) !important;
 }
@@ -263,7 +337,8 @@ h1, h2, h3, h4, h5, h6, .fw-bold, .fw-extrabold {
 /* --------------------------------------------------------------------------
    8. PAGINATION & BREADCRUMBS (BLACK & WHITE)
    -------------------------------------------------------------------------- */
-.pagination .page-item .page-link, .phantrang a {
+.pagination .page-item .page-link,
+.phantrang a {
     color: var(--color-dark-text);
     border: 1px solid var(--color-border);
     border-radius: 6px;
@@ -272,13 +347,15 @@ h1, h2, h3, h4, h5, h6, .fw-bold, .fw-extrabold {
     font-weight: 600;
 }
 
-.pagination .page-item.active .page-link, .phantrang a.active {
+.pagination .page-item.active .page-link,
+.phantrang a.active {
     background-color: var(--color-dark-bg) !important;
     border-color: var(--color-dark-bg) !important;
     color: var(--color-light-surface) !important;
 }
 
-.pagination .page-item .page-link:hover:not(.active), .phantrang a:hover:not(.active) {
+.pagination .page-item .page-link:hover:not(.active),
+.phantrang a:hover:not(.active) {
     background-color: var(--color-border);
     color: var(--color-dark-bg);
 }
@@ -286,7 +363,14 @@ h1, h2, h3, h4, h5, h6, .fw-bold, .fw-extrabold {
 /* --------------------------------------------------------------------------
    9. FOOTER STYLING (EPIC HIGH-SPECIFICITY WHITE TEXT OVERRIDE)
    -------------------------------------------------------------------------- */
-footer, .footer, footer *, .footer *, footer .text-secondary, footer .text-muted, .footer .text-secondary, .footer .text-muted {
+footer,
+.footer,
+footer *,
+.footer *,
+footer .text-secondary,
+footer .text-muted,
+.footer .text-secondary,
+.footer .text-muted {
     color: #ffffff !important;
 }
 
@@ -297,11 +381,15 @@ footer {
     border-top: 2px solid var(--color-dark-surface);
 }
 
-footer a, .footer a, footer a.text-secondary, .footer a.text-secondary {
+footer a,
+.footer a,
+footer a.text-secondary,
+.footer a.text-secondary {
     color: #cbd5e1 !important;
 }
 
-footer a:hover, .footer a:hover {
+footer a:hover,
+.footer a:hover {
     color: #ffffff !important;
     text-decoration: underline !important;
 }
@@ -317,13 +405,16 @@ footer a:hover, .footer a:hover {
 /* --------------------------------------------------------------------------
    10. BADGES & UTILITIES (PURE BLACK)
    -------------------------------------------------------------------------- */
-.badge, .bg-primary, .bg-warning {
+.badge,
+.bg-primary,
+.bg-warning {
     background-color: var(--color-dark-bg) !important;
     color: var(--color-light-surface) !important;
     font-weight: 600;
 }
 
-.border-warning, .border-primary {
+.border-warning,
+.border-primary {
     border-color: var(--color-dark-bg) !important;
 }
 
@@ -331,4 +422,19 @@ footer a:hover, .footer a:hover {
     background-color: var(--color-light-surface) !important;
     border: 1px solid var(--color-border) !important;
     color: var(--color-dark-text) !important;
+}
+
+footer h1,
+footer h2,
+footer h3,
+footer h4,
+footer h5,
+footer h6,
+footer .fw-bold,
+footer .fw-extrabold {
+    color: var(--color-light-surface) !important;
+}
+
+.fx-white {
+    color: var(--color-light-surface) !important;
 }
