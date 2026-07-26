@@ -76,7 +76,7 @@ body {
 }
 
 .main-nav .search-bar button {
-    background-color: #ff5722;
+    background-color: var(--brand-blue);
     border: none;
     padding: 12px 20px;
     cursor: pointer;
@@ -92,7 +92,7 @@ body {
 }
 
 .main-nav .search-bar button:hover {
-    background-color: #e64a19;
+    background-color: var(--brand-blue);
 }
 
 .main-nav .navbar ul {
@@ -203,7 +203,7 @@ body {
     }
 
     .banners .box-left p {
-        color: #ce67a7;
+        color: var(--brand-blue);
         margin-left: 50px;
     }
 
@@ -317,8 +317,8 @@ body {
     height: 140px;
     object-fit: cover;
     border-radius: 50%;
-    background-color: #ffccda;
-    border: 2px solid #ffa9a9;
+    background-color: var(--brand-blue);
+    border: 2px solid var(--brand-blue);
     padding: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -338,7 +338,7 @@ body {
 }
 
 .danhmuc h6:hover {
-    color: #ffa8a8;
+    color: var(--brand-blue);
     transform: scale(1.1);
 }
 
@@ -372,7 +372,7 @@ body {
 }
 
     .footer-section h4 {
-        color: #FF9C9F;
+        color: var(--brand-blue);
         margin-bottom: 10px;
     }
 
@@ -394,7 +394,7 @@ body {
             }
 
                 .footer-section ul li a:hover {
-                    color: #FF9C9F;
+                    color: var(--brand-blue);
                 }
 
 .social-icons a {
@@ -403,7 +403,7 @@ body {
 }
 
     .social-icons a:hover {
-        color: #FF9C9F;
+        color: var(--brand-blue);
     }
 
 .footer-bottom {
@@ -414,7 +414,7 @@ body {
 }
 
 .footer-section h4 {
-    color: #FF9C9F;
+    color: var(--brand-blue);
     margin-bottom: 10px;
 }
 
@@ -436,7 +436,7 @@ body {
         }
 
             .footer-section ul li a:hover {
-                color: #FF9C9F;
+                color: var(--brand-blue);
             }
 
 .social-icons a {
@@ -445,7 +445,7 @@ body {
 }
 
     .social-icons a:hover {
-        color: #FF9C9F;
+        color: var(--brand-blue);
     }
 
 .customer-service {
@@ -486,7 +486,7 @@ body {
     }
 
     #saleoff .box-lefts {
-        background: #ffe0e0;
+        background: var(--brand-blue);
         text-align: center;
         min-height: 322px;
     }
@@ -527,7 +527,7 @@ body {
     gap: 10px;
     justify-content: center;
     padding: 30px;
-    background: #FF9C9F;
+    background: var(--brand-blue);
     margin-bottom: 10px;
 }
 
@@ -564,19 +564,19 @@ body {
 
     .product .price {
         font-size: 18px;
-        color: #FF9C9F;
+        color: var(--brand-blue);
         margin: 10px 0;
     }
 
     .product .contact {
-        color: #FF9C9F;
+        color: var(--brand-blue);
     }
 
 .btn {
     display: inline-block;
     padding: 10px 20px;
-    border: 1px solid #FF9C9F;
-    background-color: #FF9C9F;
+    border: 1px solid var(--brand-blue);
+    background-color: var(--brand-blue);
     color: #f9f9f9;
     text-decoration: none;
     font-size: 14px;
@@ -587,7 +587,7 @@ body {
 }
 
     .btn:hover {
-        background-color: #FF9C9F;
+        background-color: var(--brand-blue);
         color: white;
     }
 
@@ -669,14 +669,14 @@ body {
     }
 
         .phantrang a.active {
-            background-color: #FF9C9F;
+            background-color: var(--brand-blue);
             color: white;
-            border: 1px solid #FF9C9F;
+            border: 1px solid var(--brand-blue);
         }
 
         .phantrang a:hover:not(.active) {
             background-color: #ddd;
-            color: #FF9C9F;
+            color: var(--brand-blue);
         }
 
 
@@ -693,7 +693,7 @@ body {
 }
 
     .content a {
-        color: #FF9C9F;
+        color: var(--brand-blue);
         text-decoration: none;
         margin-right: 5px;
     }
@@ -771,7 +771,7 @@ body {
         }
 
         .giohang-table tbody td a {
-            color: #FF9C9F;
+            color: var(--brand-blue);
             text-decoration: none;
             font-size: 18px;
         }
@@ -846,7 +846,7 @@ body {
 .coupon button {
     padding: 10px 20px;
     border: none;
-    background-color: #FF9C9F;
+    background-color: var(--brand-blue);
     color: white;
     font-size: 14px;
     border-radius: 5px;
@@ -882,7 +882,7 @@ footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #FF9C9F;
+    background-color: var(--brand-blue);
     color: white;
     padding: 20px;
 }
@@ -936,7 +936,7 @@ footer {
 }
 
     .footer-section h4 {
-        color: #FF9C9F;
+        color: var(--brand-blue);
         margin-bottom: 10px;
     }
 
@@ -958,7 +958,7 @@ footer {
             }
 
                 .footer-section ul li a:hover {
-                    color: #FF9C9F;
+                    color: var(--brand-blue);
                 }
 
 .social-icons a {
@@ -967,7 +967,7 @@ footer {
 }
 
     .social-icons a:hover {
-        color: #FF9C9F;
+        color: var(--brand-blue);
     }
 
 .footer-bottom {
@@ -978,7 +978,7 @@ footer {
 }
 
 .footer-section h4 {
-    color: #FF9C9F;
+    color: var(--brand-blue);
     margin-bottom: 10px;
 }
 
@@ -1000,7 +1000,7 @@ footer {
         }
 
             .footer-section ul li a:hover {
-                color: #FF9C9F;
+                color: var(--brand-blue);
             }
 
 .social-icons a {
@@ -1009,7 +1009,7 @@ footer {
 }
 
     .social-icons a:hover {
-        color: #FF9C9F;
+        color: var(--brand-blue);
     }
 
 .customer-service {
@@ -1068,7 +1068,7 @@ footer {
         }
 
     .form-column button {
-        background-color: #FF9C9F;
+        background-color: var(--brand-blue);
         color: white;
         border: none;
         cursor: pointer;
@@ -1076,7 +1076,7 @@ footer {
     }
 
         .form-column button:hover {
-            background-color: #FF9C9F;
+            background-color: var(--brand-blue);
         }
 
 .phone-input {
@@ -1142,7 +1142,7 @@ footer {
     }
 
     .order-summary .order-button {
-        background-color: #FF9C9F;
+        background-color: var(--brand-blue);
         color: white;
         border: none;
         cursor: pointer;
@@ -1151,7 +1151,7 @@ footer {
     }
 
         .order-summary .order-button:hover {
-            background-color: #FF9C9F;
+            background-color: var(--brand-blue);
         }
 /*------------------- Trang tin tức -------------------------*/
 
@@ -1180,10 +1180,10 @@ footer {
 
     .sidebar-section h3 {
         font-size: 18px;
-        color: #FF9C9F;
+        color: var(--brand-blue);
         margin-bottom: 10px;
         padding-bottom: 5px;
-        border-bottom: 2px solid #FF9C9F;
+        border-bottom: 2px solid var(--brand-blue);
     }
 
     .sidebar-section ul {
@@ -1201,7 +1201,7 @@ footer {
             }
 
                 .sidebar-section ul li a:hover {
-                    color: #FF9C9F;
+                    color: var(--brand-blue);
                 }
 
 .main-content {
@@ -1603,7 +1603,7 @@ strong {
 }
 
 .bipbip {
-    color: #ff5722;
+    color: var(--brand-blue);
 }
 
 /* =========================================================
@@ -1619,7 +1619,7 @@ strong {
 }
 
 .box-left h2 span {
-    color: #ff5722;
+    color: var(--brand-blue);
     font-size: 36px;
     font-weight: 800;
     text-transform: uppercase;
@@ -1635,7 +1635,7 @@ strong {
 
 .btn-banner {
     display: inline-block;
-    background: #ff5722;
+    background: var(--brand-blue);
     color: #ffffff;
     padding: 12px 30px;
     border-radius: 25px;
@@ -1647,14 +1647,14 @@ strong {
 }
 
 .btn-banner:hover {
-    background: #e64a19;
+    background: var(--brand-blue);
     transform: translateY(-2px);
 }
 
 .danhmuch2 h2 {
     font-weight: 800;
     color: #111111;
-    border-left: 5px solid #ff5722;
+    border-left: 5px solid var(--brand-blue);
     padding-left: 15px;
     margin: 30px 0 20px;
     font-size: 22px;
@@ -1682,7 +1682,7 @@ strong {
 .product-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-    border-color: #ff5722;
+    border-color: var(--brand-blue);
 }
 
 .product-img-wrapper {
@@ -1720,7 +1720,7 @@ strong {
 }
 
 .product-title a:hover {
-    color: #ff5722;
+    color: var(--brand-blue);
 }
 
 .product-card .price {
@@ -1756,7 +1756,7 @@ strong {
 }
 
 .btn.add-to-cart:hover {
-    background-color: #ff5722;
+    background-color: var(--brand-blue);
 }
 
 /* Detail page size picker buttons */
@@ -1778,13 +1778,13 @@ strong {
 }
 
 .btn-size-item:hover, .btn-size-item.selected {
-    background: #ff5722;
+    background: var(--brand-blue);
     color: #ffffff;
-    border-color: #ff5722;
+    border-color: var(--brand-blue);
 }
 
 .add-to-cart-detail {
-    background: #ff5722;
+    background: var(--brand-blue);
     color: #ffffff;
     border: none;
     padding: 12px 25px;
@@ -1796,7 +1796,7 @@ strong {
 }
 
 .add-to-cart-detail:hover {
-    background: #e64a19;
+    background: var(--brand-blue);
 }
 /*--------------------- Gio hàng -------------------*/
 
