@@ -1318,9 +1318,11 @@ def update_avatar():
 
         cursor = mysql.connection.cursor()
         try:
+            import time
             cursor.execute("UPDATE TaiKhoan SET AnhDaiDien = %s WHERE MaTaiKhoan = %s", (new_filename, user_id))
             mysql.connection.commit()
             session['avatar'] = new_filename
+            session['avatar_v'] = int(time.time())
             flash("Cập nhật ảnh đại diện thành công!", "success")
         except Exception as e:
             mysql.connection.rollback()

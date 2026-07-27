@@ -36,14 +36,14 @@
                     {% endif %}
                     <li class="nav-item dropdown list-unstyled">
                         <a class="nav-link dropdown-toggle d-inline-flex align-items-center gap-2 text-white fw-semibold p-0" href="#" id="userMenuDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="{{ url_for('static', filename='img/' + (session.get('avatar') or 'avatar/default_avatar.png')) }}" alt="Avatar" onerror="this.src='/static/img/avatar/default_avatar.png'" class="rounded-circle border border-2 border-primary shadow-sm" style="width: 38px; height: 38px; object-fit: cover;">
+                            <img src="{{ url_for('static', filename='img/' + (session.get('avatar') or 'avatar/default_avatar.png')) }}?v={{ session.get('avatar_v', 1) }}" alt="Avatar" onerror="this.src='/static/img/avatar/default_avatar.png'" class="rounded-circle border border-2 border-primary shadow-sm" style="width: 38px; height: 38px; object-fit: cover;">
                             <span class="d-none d-sm-inline text-light me-1">{{ session.get('tenkh') or session.get('username') }}</span>
                         </a>
                         <!-- Popover Menu Khách Hàng (Mẫu Ảnh 100%) -->
                         <div class="dropdown-menu dropdown-menu-end p-4 rounded-4 border-0 shadow-lg mt-2" aria-labelledby="userMenuDropdown" style="width: 320px; max-width: 90vw;">
                             <div class="d-flex flex-column align-items-center text-center">
                                 <div class="position-relative mb-2">
-                                    <img src="{{ url_for('static', filename='img/' + (session.get('avatar') or 'avatar/default_avatar.png')) }}" id="popoverAvatarPreview" alt="Avatar" onerror="this.src='/static/img/avatar/default_avatar.png'" class="rounded-circle border border-3 border-light shadow" style="width: 105px; height: 105px; object-fit: cover;">
+                                    <img src="{{ url_for('static', filename='img/' + (session.get('avatar') or 'avatar/default_avatar.png')) }}?v={{ session.get('avatar_v', 1) }}" id="popoverAvatarPreview" alt="Avatar" onerror="this.src='/static/img/avatar/default_avatar.png'" class="rounded-circle border border-3 border-light shadow" style="width: 105px; height: 105px; object-fit: cover;">
                                 </div>
                                 <form action="{{ url_for('update_avatar') }}" method="POST" enctype="multipart/form-data" id="avatarForm">
                                     <label for="avatarInput" class="btn btn-link text-primary fw-semibold text-decoration-none p-0 mb-3 fs-7" style="cursor: pointer;">
@@ -64,7 +64,10 @@
                                         <span>{{ session.get('sdt') or '0912 345 678' }}</span>
                                     </div>
                                 </div>
-                                <div class="w-100 border-top pt-3">
+                                <div class="w-100 border-top pt-3 d-flex flex-column gap-2">
+                                    <a href="/lsdonhang" class="btn btn-light w-100 rounded-3 py-2 fw-semibold d-flex align-items-center justify-content-center gap-2 text-dark">
+                                        <i class="fas fa-receipt text-primary"></i> Đơn hàng của tôi
+                                    </a>
                                     <a href="{{ url_for('dangxuat') }}" class="btn btn-outline-danger w-100 rounded-3 py-2 fw-semibold d-flex align-items-center justify-content-center gap-2">
                                         <i class="fas fa-sign-out-alt"></i> Đăng xuất
                                     </a>
@@ -72,11 +75,7 @@
                             </div>
                         </div>
                     </li>
-                    <li>
-                        <a href="/lsdonhang" class="btn btn-sm btn-outline-light ms-2">
-                            <i class="fas fa-receipt me-1"></i>Đơn hàng
-                        </a>
-                    </li>
+
                     {% else %}
                     <li>
                         <a href="{{ url_for('dangnhap') }}" class="btn btn-sm btn-outline-dark">
