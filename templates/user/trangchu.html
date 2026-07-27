@@ -240,7 +240,7 @@
                 </div>
             </div>
         </div>
-        <!-- Category Highlights (Bản To Nổi Bật Đẳng Cấp) -->
+        <!-- Category Highlights (Hình Tròn Tinh Tế Không Khung Vuông) -->
         <div class="container my-4 my-md-5">
             <div class="d-flex align-items-center justify-content-between mb-4">
                 <h3 class="fw-bold border-start border-4 border-primary ps-3 m-0 fs-4 text-uppercase">
@@ -251,17 +251,17 @@
                 </a>
             </div>
             
-            <div class="row row-cols-2 row-cols-sm-3 row-cols-md-5 g-3 g-md-4">
+            <div class="row row-cols-2 row-cols-sm-3 row-cols-md-5 g-3 g-md-4 justify-content-center">
                 {% for item in danh_muc %}
                 <div class="col">
-                    <a href="{{ url_for('trangchu', danhmuc_id=item.MaLoai) }}" class="cat-card-highlight text-decoration-none d-flex flex-column align-items-center p-3 p-md-4 rounded-4 bg-white border shadow-sm transition-all text-center h-100 position-relative overflow-hidden">
-                        <div class="cat-img-wrapper mb-3 p-2 rounded-circle bg-light d-flex align-items-center justify-content-center shadow-inner" style="width: 105px; height: 105px; border: 2px solid var(--color-border);">
-                            <img src="{{ url_for('static', filename='img/' + (item.AnhLoai or 'cat_thethao.png')) }}" alt="{{ item.TenLoai }}" onerror="this.src='/static/img/default_shoe.png'" class="img-fluid rounded-circle" style="width: 90px; height: 90px; object-fit: cover;">
+                    <a href="{{ url_for('trangchu', danhmuc_id=item.MaLoai) }}" class="cat-circle-item text-decoration-none d-flex flex-column align-items-center p-2 transition-all text-center">
+                        <div class="cat-circle-img-wrapper mb-3 rounded-circle bg-white shadow-sm d-flex align-items-center justify-content-center" style="width: 140px; height: 140px; border: 3px solid #e2e8f0;">
+                            <img src="{{ url_for('static', filename='img/' + (item.AnhLoai or 'cat_thethao.png')) }}" alt="{{ item.TenLoai }}" onerror="this.src='/static/img/default_shoe.png'" class="img-fluid rounded-circle" style="width: 126px; height: 126px; object-fit: cover;">
                         </div>
-                        <h6 class="fw-bold text-dark mb-1 fs-6 text-truncate w-100">
+                        <h6 class="fw-bold text-dark mb-2 fs-6 text-truncate w-100">
                             {{ item.TenLoai }}
                         </h6>
-                        <span class="badge bg-light text-dark border fw-semibold fs-7 rounded-pill px-3 mt-1">
+                        <span class="btn btn-dark btn-sm rounded-pill px-3 py-1 fs-7 fw-semibold shadow-sm">
                             Khám phá ngay
                         </span>
                     </a>
