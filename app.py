@@ -736,20 +736,20 @@ def dangky():
         email = request.form['email']
         password = request.form['password']
         confirm_password = request.form['confirm_password']
+        sdt = request.form.get('sdt', '').strip()
 
         if password != confirm_password:
             flash("Mật khẩu không khớp!", "error")
             return render_template('admin/dangky.html')
 
         try:
-            # Thêm người dùng vào database (không mã hóa mật khẩu)
             cursor = mysql.connection.cursor()
             cursor.execute("""
                 INSERT INTO TaiKhoan (HoTen, Username, Password, Email, CCCD, SDT, DiaChi, MaVaiTro)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
             """, (
                 username, username, password, email, 
-                '123456789012', '0123456789', 'Địa chỉ mặc định', 2
+                '', sdt, '', 2
             ))
             mysql.connection.commit()
             flash("Đăng ký thành công! Bạn có thể đăng nhập ngay bây giờ.", "success")
