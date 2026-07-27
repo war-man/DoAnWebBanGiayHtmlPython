@@ -34,17 +34,47 @@
                         </a>
                     </li>
                     {% endif %}
-                    <li class="d-flex align-items-center gap-2">
-                        <a href="#" data-bs-toggle="modal" data-bs-target="#avatarModal" class="d-inline-flex align-items-center gap-2 text-decoration-none text-light fw-semibold" title="Nhấp để đổi Ảnh đại diện">
-                            <img src="{{ url_for('static', filename='img/' + (session.get('avatar') or 'default_avatar.png')) }}" alt="Avatar" onerror="this.src='/static/img/default_avatar.png'" class="rounded-circle border border-2 border-primary shadow-sm" style="width: 36px; height: 36px; object-fit: cover;">
-                            <span class="d-none d-sm-inline">{{ session['username'] }}</span>
+                    <li class="nav-item dropdown list-unstyled">
+                        <a class="nav-link dropdown-toggle d-inline-flex align-items-center gap-2 text-white fw-semibold p-0" href="#" id="userMenuDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="{{ url_for('static', filename='img/' + (session.get('avatar') or 'default_avatar.png')) }}" alt="Avatar" onerror="this.src='/static/img/default_avatar.png'" class="rounded-circle border border-2 border-primary shadow-sm" style="width: 38px; height: 38px; object-fit: cover;">
+                            <span class="d-none d-sm-inline text-light me-1">{{ session.get('tenkh') or session.get('username') }}</span>
                         </a>
+                        <!-- Popover Menu Khách Hàng (Mẫu Ảnh 100%) -->
+                        <div class="dropdown-menu dropdown-menu-end p-4 rounded-4 border-0 shadow-lg mt-2" aria-labelledby="userMenuDropdown" style="width: 320px; max-width: 90vw;">
+                            <div class="d-flex flex-column align-items-center text-center">
+                                <div class="position-relative mb-2">
+                                    <img src="{{ url_for('static', filename='img/' + (session.get('avatar') or 'default_avatar.png')) }}" id="popoverAvatarPreview" alt="Avatar" onerror="this.src='/static/img/default_avatar.png'" class="rounded-circle border border-3 border-light shadow" style="width: 105px; height: 105px; object-fit: cover;">
+                                </div>
+                                <form action="{{ url_for('update_avatar') }}" method="POST" enctype="multipart/form-data" id="avatarForm">
+                                    <label for="avatarInput" class="btn btn-link text-primary fw-semibold text-decoration-none p-0 mb-3 fs-7" style="cursor: pointer;">
+                                        Thay đổi ảnh
+                                    </label>
+                                    <input type="file" name="avatar" id="avatarInput" class="d-none" accept="image/*" onchange="if(this.files && this.files[0]) { document.getElementById('popoverAvatarPreview').src = window.URL.createObjectURL(this.files[0]); document.getElementById('avatarForm').submit(); }">
+                                </form>
+                                <h5 class="fw-bold text-dark mb-3 fs-5">
+                                    {{ session.get('tenkh') or session.get('username') }}
+                                </h5>
+                                <div class="w-100 d-flex flex-column gap-2 text-start fs-7 mb-4 px-2">
+                                    <div class="d-flex align-items-center gap-2 text-secondary">
+                                        <i class="far fa-envelope fs-6 text-dark" style="width: 20px;"></i>
+                                        <span class="text-truncate">{{ session.get('email') or 'Chưa có email' }}</span>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2 text-secondary">
+                                        <i class="fas fa-phone-alt fs-6 text-dark" style="width: 20px;"></i>
+                                        <span>{{ session.get('sdt') or '0912 345 678' }}</span>
+                                    </div>
+                                </div>
+                                <div class="w-100 border-top pt-3">
+                                    <a href="{{ url_for('dangxuat') }}" class="btn btn-outline-danger w-100 rounded-3 py-2 fw-semibold d-flex align-items-center justify-content-center gap-2">
+                                        <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
                     </li>
                     <li>
-                        <a href="/dangxuat" class="btn btn-sm btn-outline-light">
-                            <i class="fas fa-sign-out-alt me-1">
-                            </i>
-                            Đăng xuất
+                        <a href="/lsdonhang" class="btn btn-sm btn-outline-light ms-2">
+                            <i class="fas fa-receipt me-1"></i>Đơn hàng
                         </a>
                     </li>
                     {% else %}
@@ -505,36 +535,7 @@
         });
         </script>
     
-    <!-- Modal Đổi Ảnh Đại Diện (User Avatar Modal) -->
-    <div class="modal fade" id="avatarModal" tabindex="-1" aria-labelledby="avatarModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content rounded-4 border-0 shadow-lg">
-                <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title fw-bold text-dark" id="avatarModalLabel">
-                        <i class="fas fa-user-circle text-primary me-2"></i>Cập Nhật Ảnh Đại Diện
-                    </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <form action="{{ url_for('update_avatar') }}" method="POST" enctype="multipart/form-data">
-                    <div class="modal-body text-center py-4">
-                        <div class="mb-3 d-inline-block position-relative">
-                            <img src="{{ url_for('static', filename='img/' + (session.get('avatar') or 'default_avatar.png')) }}" id="avatarPreview" alt="Avatar Preview" onerror="this.src='/static/img/default_avatar.png'" class="rounded-circle border border-4 border-primary shadow" style="width: 130px; height: 130px; object-fit: cover;">
-                        </div>
-                        <p class="text-muted fs-7 mb-3">Tải lên hình ảnh đại diện mới từ máy tính của bạn</p>
-                        <div class="input-group">
-                            <input type="file" name="avatar" class="form-control rounded-3" accept="image/*" required onchange="if(this.files && this.files[0]) { document.getElementById('avatarPreview').src = window.URL.createObjectURL(this.files[0]); }">
-                        </div>
-                    </div>
-                    <div class="modal-footer border-0 pt-0">
-                        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
-                        <button type="submit" class="btn btn-primary text-white fw-semibold rounded-pill px-4 shadow-sm">
-                            <i class="fas fa-upload me-1"></i>Lưu Ảnh Đại Diện
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
+    
 
 </body>
 </html>

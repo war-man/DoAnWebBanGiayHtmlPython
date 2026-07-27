@@ -719,6 +719,8 @@ def dangnhap():
             session['role'] = account['TenVaiTro']
             session['email'] = account['Email']
             session['avatar'] = account.get('AnhDaiDien') or 'default_avatar.png'
+            session['tenkh'] = account.get('HoTen') or account.get('Username')
+            session['sdt'] = account.get('SDT') or ''
 
             if account['TenVaiTro'] == 'admin':
                 return redirect(url_for('thongke'))
