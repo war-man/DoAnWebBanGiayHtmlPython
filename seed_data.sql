@@ -89,7 +89,7 @@ CREATE TABLE SanPham (
     Gia DECIMAL(12,2) NOT NULL,
     SoLuong INT DEFAULT 0,
     Size VARCHAR(100) DEFAULT '38, 39, 40, 41, 42, 43',
-    AnhSP VARCHAR(255) DEFAULT 'default_shoe.png',
+    AnhSP VARCHAR(255) DEFAULT 'product/default_shoe.png',
     MoTa TEXT,
     MaLoai INT NOT NULL,
     MaTH INT NOT NULL,
@@ -100,20 +100,20 @@ CREATE TABLE SanPham (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO SanPham (MaSP, TenSP, Gia, SoLuong, Size, AnhSP, MoTa, MaLoai, MaTH) VALUES 
-(1, 'Nike Air Force 1 \'07 White', 2690000, 50, '38, 39, 40, 41, 42, 43', 'nike_af1_white.png', 'Mẫu giày huyền thoại Nike Air Force 1 với chất liệu da cao cấp màu trắng tinh khôi, đệm Air êm ái tôn dáng năng động.', 3, 1),
-(2, 'Nike Air Max 270 Black', 3490000, 40, '39, 40, 41, 42, 43, 44', 'nike_airmax270_black.png', 'Đệm gót Air Max lớn nhất của Nike mang lại trải nghiệm êm ái tối đa, thân giày dệt kiên cố thoáng khí.', 2, 1),
-(3, 'Adidas Ultraboost Light', 3990000, 30, '38, 39, 40, 41, 42, 43', 'adidas_ultraboost_light.png', 'Giày chạy bộ đỉnh cao Adidas Ultraboost với hạt Boost siêu nhẹ đàn hồi năng lượng, đế Continental bám chống trượt.', 2, 2),
-(4, 'Adidas Forum Low White Blue', 2300000, 35, '37, 38, 39, 40, 41, 42', 'adidas_forum_low.png', 'Phong cách bóng rổ retro thập niên 80 với quai quấn cổ điển và chất liệu da bền bỉ.', 3, 2),
-(5, 'Air Jordan 1 Retro High Chicago', 4890000, 20, '40, 41, 42, 43, 44', 'jordan1_chicago.png', 'Mẫu giày Air Jordan 1 phối màu Chicago kinh điển gắn liền với tên tuổi huyền thoại Michael Jordan.', 1, 4),
-(6, 'Air Jordan 4 Cement Grey', 5500000, 15, '39, 40, 41, 42, 43', 'jordan4_cement.png', 'Thiết kế Air Jordan 4 với khoen xỏ dây nhựa đặc trưng và hoạ tiết đá xi măng cá tính.', 1, 4),
-(7, 'Puma Suede Classic Black', 1850000, 45, '36, 37, 38, 39, 40, 41, 42', 'puma_suede_black.png', 'Chất liệu da lộn mịn màng trứ danh của Puma, biểu tượng thời trang đường phố bền vững qua nhiều thập kỷ.', 3, 3),
-(8, 'Puma Deviate Nitro Running', 2890000, 25, '39, 40, 41, 42, 43', 'puma_deviate_nitro.png', 'Công nghệ đệm Nitro nhẹ như bẫy mây giúp bứt phá tốc độ trên đường chạy marathon.', 2, 3),
-(9, 'Converse Chuck Taylor 70s Black High', 1950000, 60, '36, 37, 38, 39, 40, 41, 42, 43', 'converse_chuck70_black.png', 'Giày vải Canvas cổ cao Converse 1970s với đế ngà phủ bóng vintage, lót giày êm ái chống mỏi.', 3, 5),
-(10, 'Converse Run Star Hike Black', 2450000, 30, '36, 37, 38, 39, 40', 'converse_runstar_hike.png', 'Đột phá phong cách với đế xuồng gợn sóng ziczac cá tính, tôn chiều cao và vô cùng nổi bật.', 4, 5),
-(11, 'Vans Old Skool Core Classics', 1750000, 50, '36, 37, 38, 39, 40, 41, 42, 43', 'vans_oldskool_classic.png', 'Mẫu giày trượt ván biểu tượng với sọc Jazz lượn sóng bên hông da thật và đế tổ ong bám ván.', 3, 6),
-(12, 'Vans Knu Skool Bumper Black', 2100000, 25, '37, 38, 39, 40, 41, 42', 'vans_knuskool_black.png', 'Cực phẩm phong cách Y2K béo mập 3D, lưỡi gà và cổ giày dầy dặn cho vẻ ngoài độc lạ.', 4, 6),
-(13, 'Nike Air Force 1 Off-White Custom', 6200000, 10, '40, 41, 42, 43', 'nike_af1_offwhite.png', 'Phiên bản Custom nghệ thuật mang phong cách deconstructive độc đáo và dây thắt khoá cam.', 4, 1),
-(14, 'Adidas Adilette Sandal Sport', 950000, 40, '38, 39, 40, 41, 42', 'adidas_adilette_sandal.png', 'Dép sandal quai dán Adidas chống nước nhanh khô, đệm lòng chân siêu êm ái cho mùa hè.', 5, 2);
+(1, 'Nike Air Force 1 \'07 White', 2690000, 50, '38, 39, 40, 41, 42, 43', 'product/nike_af1_white.png', 'Mẫu giày huyền thoại Nike Air Force 1 với chất liệu da cao cấp màu trắng tinh khôi, đệm Air êm ái tôn dáng năng động.', 3, 1),
+(2, 'Nike Air Max 270 Black', 3490000, 40, '39, 40, 41, 42, 43, 44', 'product/nike_airmax270_black.png', 'Đệm gót Air Max lớn nhất của Nike mang lại trải nghiệm êm ái tối đa, thân giày dệt kiên cố thoáng khí.', 2, 1),
+(3, 'Adidas Ultraboost Light', 3990000, 30, '38, 39, 40, 41, 42, 43', 'product/adidas_ultraboost_light.png', 'Giày chạy bộ đỉnh cao Adidas Ultraboost với hạt Boost siêu nhẹ đàn hồi năng lượng, đế Continental bám chống trượt.', 2, 2),
+(4, 'Adidas Forum Low White Blue', 2300000, 35, '37, 38, 39, 40, 41, 42', 'product/adidas_forum_low.png', 'Phong cách bóng rổ retro thập niên 80 với quai quấn cổ điển và chất liệu da bền bỉ.', 3, 2),
+(5, 'Air Jordan 1 Retro High Chicago', 4890000, 20, '40, 41, 42, 43, 44', 'product/jordan1_chicago.png', 'Mẫu giày Air Jordan 1 phối màu Chicago kinh điển gắn liền với tên tuổi huyền thoại Michael Jordan.', 1, 4),
+(6, 'Air Jordan 4 Cement Grey', 5500000, 15, '39, 40, 41, 42, 43', 'product/jordan4_cement.png', 'Thiết kế Air Jordan 4 với khoen xỏ dây nhựa đặc trưng và hoạ tiết đá xi măng cá tính.', 1, 4),
+(7, 'Puma Suede Classic Black', 1850000, 45, '36, 37, 38, 39, 40, 41, 42', 'product/puma_suede_black.png', 'Chất liệu da lộn mịn màng trứ danh của Puma, biểu tượng thời trang đường phố bền vững qua nhiều thập kỷ.', 3, 3),
+(8, 'Puma Deviate Nitro Running', 2890000, 25, '39, 40, 41, 42, 43', 'product/puma_deviate_nitro.png', 'Công nghệ đệm Nitro nhẹ như bẫy mây giúp bứt phá tốc độ trên đường chạy marathon.', 2, 3),
+(9, 'Converse Chuck Taylor 70s Black High', 1950000, 60, '36, 37, 38, 39, 40, 41, 42, 43', 'product/converse_chuck70_black.png', 'Giày vải Canvas cổ cao Converse 1970s với đế ngà phủ bóng vintage, lót giày êm ái chống mỏi.', 3, 5),
+(10, 'Converse Run Star Hike Black', 2450000, 30, '36, 37, 38, 39, 40', 'product/converse_runstar_hike.png', 'Đột phá phong cách với đế xuồng gợn sóng ziczac cá tính, tôn chiều cao và vô cùng nổi bật.', 4, 5),
+(11, 'Vans Old Skool Core Classics', 1750000, 50, '36, 37, 38, 39, 40, 41, 42, 43', 'product/vans_oldskool_classic.png', 'Mẫu giày trượt ván biểu tượng với sọc Jazz lượn sóng bên hông da thật và đế tổ ong bám ván.', 3, 6),
+(12, 'Vans Knu Skool Bumper Black', 2100000, 25, '37, 38, 39, 40, 41, 42', 'product/vans_knuskool_black.png', 'Cực phẩm phong cách Y2K béo mập 3D, lưỡi gà và cổ giày dầy dặn cho vẻ ngoài độc lạ.', 4, 6),
+(13, 'Nike Air Force 1 Off-White Custom', 6200000, 10, '40, 41, 42, 43', 'product/nike_af1_offwhite.png', 'Phiên bản Custom nghệ thuật mang phong cách deconstructive độc đáo và dây thắt khoá cam.', 4, 1),
+(14, 'Adidas Adilette Sandal Sport', 950000, 40, '38, 39, 40, 41, 42', 'product/adidas_adilette_sandal.png', 'Dép sandal quai dán Adidas chống nước nhanh khô, đệm lòng chân siêu êm ái cho mùa hè.', 5, 2);
 
 -- 7. Bảng DonHang
 CREATE TABLE DonHang (

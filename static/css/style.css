@@ -429,3 +429,16 @@ footer .fw-extrabold {
 .cat-circle-item:hover h6 {
     color: var(--brand-blue-hover) !important;
 }
+
+/* User Profile Popover High Z-Index */
+.user-login .dropdown-menu,
+.dropdown-menu[aria-labelledby="userMenuDropdown"] {
+    z-index: 9999 !important;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.2) !important;
+}
+
+/* Ensure sticky topbar does not clip popover dropdown */
+.topbar-area {
+    position: relative !important;
+    z-index: 1060 !important;
+}

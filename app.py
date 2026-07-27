@@ -718,7 +718,7 @@ def dangnhap():
             session['username'] = account['Username']
             session['role'] = account['TenVaiTro']
             session['email'] = account['Email']
-            session['avatar'] = account.get('AnhDaiDien') or 'default_avatar.png'
+            session['avatar'] = account.get('AnhDaiDien') or 'avatar/default_avatar.png'
             session['tenkh'] = account.get('HoTen') or account.get('Username')
             session['sdt'] = account.get('SDT') or ''
 
@@ -1311,8 +1311,9 @@ def update_avatar():
             return redirect(request.referrer or url_for('trangchu'))
 
         user_id = session.get('id')
-        new_filename = f"avatar_user_{user_id}{ext}"
-        save_path = os.path.join(app.root_path, 'static', 'img', new_filename)
+        filename_only = f"avatar_user_{user_id}{ext}"
+        new_filename = f"avatar/{filename_only}"
+        save_path = os.path.join(app.root_path, 'static', 'img', 'avatar', filename_only)
         file.save(save_path)
 
         cursor = mysql.connection.cursor()
