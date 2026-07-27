@@ -717,7 +717,8 @@ def dangnhap():
             session['id'] = account['MaTaiKhoan']
             session['username'] = account['Username']
             session['role'] = account['TenVaiTro']
-            session['email'] = account['Email']  # Lưu email người dùng vào phiên làm việc (session)
+            session['email'] = account['Email']
+            session['avatar'] = account.get('AnhDaiDien') or 'default_avatar.png'
 
             if account['TenVaiTro'] == 'admin':
                 return redirect(url_for('thongke'))
@@ -1286,3 +1287,45 @@ def favicon():
 
 if __name__ == '__main__':
     app.run(debug=True)
+
+# Route đổi Ảnh đại diện người dùng (User Avatar)
+@app.route('/update_avatar', methods=['POST'])
+def update_avatar():
+    if not session.get('loggedin'):
+        flash("Vui lòng đăng nhập để thực hiện thay đổi ảnh đại diện!", "danger")
+        return redirect(url_for('dangnhap'))
+
+    if 'avatar' not in request.files:
+        flash("Vui lòng chọn tệp ảnh đại diện!", "warning")
+        return redirect(request.referrer or url_for('trangchu'))
+
+    file = request.files['avatar']
+    if file.filename == '':
+        flash("Vui lòng chọn tệp ảnh đại diện!", "warning")
+        return redirect(request.referrer or url_for('trangchu'))
+
+    if file:
+        filename = secure_filename(file.filename)
+        ext = os.path.splitext(filename)[1].lower()
+        if ext not in ['.jpg', '.jpeg', '.png', '.webp', '.gif']:
+            flash("Định dạng tệp không hợp lệ! Vui lòng chọn ảnh (.jpg, .png, .webp).", "danger")
+            return redirect(request.referrer or url_for('trangchu'))
+
+        user_id = session.get('id')
+        new_filename = f"avatar_user_{user_id}{ext}"
+        save_path = os.path.join(app.root_path, 'static', 'img', new_filename)
+        file.save(save_path)
+
+        cursor = mysql.connection.cursor()
+        try:
+            cursor.execute("UPDATE TaiKhoan SET AnhDaiDien = %s WHERE MaTaiKhoan = %s", (new_filename, user_id))
+            mysql.connection.commit()
+            session['avatar'] = new_filename
+            flash("Cập nhật ảnh đại diện thành công!", "success")
+        except Exception as e:
+            mysql.connection.rollback()
+            flash(f"Lỗi cập nhật ảnh đại diện: {str(e)}", "danger")
+        finally:
+            cursor.close()
+
+    return redirect(request.referrer or url_for('trangchu'))
