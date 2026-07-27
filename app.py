@@ -1285,9 +1285,6 @@ def favicon():
     return redirect(url_for('static', filename='favicon.ico'))
 
 
-if __name__ == '__main__':
-    app.run(debug=True)
-
 # Route đổi Ảnh đại diện người dùng (User Avatar)
 @app.route('/update_avatar', methods=['POST'])
 def update_avatar():
@@ -1329,3 +1326,8 @@ def update_avatar():
             cursor.close()
 
     return redirect(request.referrer or url_for('trangchu'))
+
+
+if __name__ == '__main__':
+    app.run(debug=True)
+
