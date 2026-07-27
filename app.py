@@ -480,7 +480,7 @@ def donhang():
         params.extend([search_term] * 6)
 
     query = """
-        SELECT MaDH, HoTen, SDT, DiaChi, TongTien, NgayDatHang, PhuongThucThanhToan, TrangThai
+        SELECT MaDH, HoTen, Email, SDT, DiaChi, TongTien, NgayDatHang, PhuongThucThanhToan, TrangThai
         FROM DonHang
     """
     if filters:
@@ -579,7 +579,7 @@ def order_detail(id=None, order_id=None):
     cursor = mysql.connection.cursor()
     try:
         query_order = """
-            SELECT MaDH, HoTen, SDT, DiaChi, NgayDatHang, PhuongThucThanhToan, TrangThai, TongTien
+            SELECT MaDH, HoTen, Email, SDT, DiaChi, NgayDatHang, PhuongThucThanhToan, TrangThai, TongTien
             FROM DonHang
             WHERE MaDH = %s
         """
