@@ -448,9 +448,9 @@ footer .fw-extrabold {
 .btn-check:checked + label.btn-outline-dark,
 label.size-option-btn.active,
 label.size-option-btn.selected {
-    background-color: #0d6efd !important;
-    color: #ffffff !important;
-    border-color: #0d6efd !important;
+    background-color: var(--bs-btn-active-bg) !important;
+    color: var(--bs-btn-active-color) !important;
+    border-color: var(--bs-btn-active-border-color) !important;
     box-shadow: 0 4px 12px rgba(13, 110, 253, 0.35) !important;
     transform: translateY(-2px) scale(1.03);
     font-weight: 700 !important;
@@ -463,6 +463,6 @@ label.size-option-btn {
 }
 
 label.size-option-btn:hover {
-    border-color: #0d6efd !important;
-    color: #0d6efd !important;
+    border-color: #adc8f0 !important;
+    color: var(--color-light-surface) !important;
 }

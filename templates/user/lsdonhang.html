@@ -175,6 +175,9 @@
                                 <span class="d-lg-none">
                                     Giỏ hàng
                                 </span>
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-count-badge" id="cartCountBadge" style="font-size: 11px;">
+                                    {{ session.get('cart')|length if session.get('cart') else 0 }}
+                                </span>
                             </a>
                             <a href="{{ url_for('lsdonhang') }}" class="btn btn-outline-dark text-dark active flex-fill text-center" title="Đơn hàng">
                                 <i class="fas fa-box me-1">

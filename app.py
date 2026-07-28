@@ -1024,7 +1024,7 @@ def add_to_cart():
         })
 
     session['cart'] = cart
-    return jsonify({'status': 'success', 'cart': cart})
+    return jsonify({'status': 'success', 'cart': cart, 'cart_count': len(cart)})
 
 # Route Mua Ngay (yêu cầu đăng nhập & chuyển hướng đến thanh toán)
 @app.route('/buy_now', methods=['POST'])
