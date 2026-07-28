@@ -212,11 +212,13 @@
                             KÍCH THƯỚC GIÀY (SIZE CHUẨN):
                         </label>
                         <div class="d-flex flex-wrap gap-2" id="sizeButtonGroup">
-                            {% set size_list = (sanpham['Size'] or '38, 39, 40, 41, 42, 43').split(',') %} {% for sz in size_list %} {% set sz_clean = sz.strip() %}
-                            <input type="radio" class="btn-check" name="selected_size" id="size_btn_{{ loop.index }}" value="{{ sz_clean }}" {% if loop.first %}checked{% endif %}>
-                            <label class="btn btn-outline-dark px-3 py-2 fw-semibold rounded-3" for="size_btn_{{ loop.index }}">
-                                Size {{ sz_clean }}
-                            </label>
+                            {% set size_list = (sanpham['Size'] or '38, 39, 40, 41, 42, 43').split(',') %}
+                            {% for sz in size_list %}
+                                {% set sz_clean = sz.strip() %}
+                                <input type="radio" class="btn-check" name="selected_size" id="size_btn_{{ loop.index }}" value="{{ sz_clean }}" {% if loop.first %}checked{% endif %} autocomplete="off">
+                                <label class="btn btn-outline-dark px-3 py-2 fw-bold rounded-3 size-option-btn {% if loop.first %}active{% endif %}" for="size_btn_{{ loop.index }}">
+                                    Size {{ sz_clean }}
+                                </label>
                             {% endfor %}
                         </div>
                     </div>
@@ -356,6 +358,11 @@
         <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
         <script>
         $(document).ready(function ()  {
+            // Click handler cho nút chọn Size giày (Hiển thị nổi bật trạng thái selected)
+            $('#sizeButtonGroup label.size-option-btn').on('click', function () {
+                $('#sizeButtonGroup label.size-option-btn').removeClass('active selected');
+                $(this).addClass('active selected');
+            });
             $('.add-to-cart-detail-btn').on('click', function ()  {
                 const masp = $(this).data('masp');
                 const tensp = $(this).data('tensp');
