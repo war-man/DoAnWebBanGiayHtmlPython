@@ -88,7 +88,21 @@
                     </p>
                 </div>
                 <!-- Thông báo riêng trên Form đăng nhập (Chỉ hiển thị khi đổi mật khẩu thành công) -->
-                <div id="loginFormNotice" class="mb-2"></div>
+                <div id="loginFormNotice" class="mb-2">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                {% if category == 'register_success' or category == 'success' %}
+                                <div class="alert alert-success alert-dismissible fade show rounded-3 fs-7 py-2 border-0 shadow-sm" role="alert">
+                                    <i class="fas fa-check-circle me-2"></i>
+                                    <strong>Đăng ký thành công!</strong> {{ message }}
+                                    <button type="button" class="btn-close py-2" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+                </div>
                 <form action="{{ url_for('dangnhap') }}" method="POST" class="d-flex flex-column gap-3">
                     <div>
                         <label class="form-label fw-semibold fs-7">

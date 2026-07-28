@@ -772,7 +772,7 @@ def dangky():
             ))
             mysql.connection.commit()
             cursor.close()
-            flash("Đăng ký tài khoản thành công! Bạn có thể đăng nhập ngay bây giờ.", "success")
+            flash("Đăng ký tài khoản thành công! Bạn có thể đăng nhập ngay bây giờ.", "register_success")
             return redirect(url_for('dangnhap'))
         except Exception as e:
             mysql.connection.rollback()
