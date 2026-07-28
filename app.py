@@ -1009,7 +1009,7 @@ def add_to_cart():
     cart = session.get('cart', [])
     product_exists = False
     for item in cart:
-        if str(item['masp']) == str(masp) and str(item.get('size', '40')) == str(size):
+        if str(item['masp']) == str(masp) and str(item.get('size', '40')).strip().lower() == str(size).strip().lower():
             product_exists = True
             item['soluong'] += 1
             break
@@ -1025,6 +1025,7 @@ def add_to_cart():
         })
 
     session['cart'] = cart
+    session.modified = True
     return jsonify({'status': 'success', 'cart': cart, 'cart_count': len(cart)})
 
 # Route Mua Ngay (yêu cầu đăng nhập & chuyển hướng đến thanh toán)
@@ -1056,7 +1057,7 @@ def buy_now():
     cart = session.get('cart', [])
     product_exists = False
     for item in cart:
-        if str(item['masp']) == str(masp) and str(item.get('size', '40')) == str(size):
+        if str(item['masp']) == str(masp) and str(item.get('size', '40')).strip().lower() == str(size).strip().lower():
             product_exists = True
             item['soluong'] += soluong
             break
@@ -1072,6 +1073,7 @@ def buy_now():
         })
 
     session['cart'] = cart
+    session.modified = True
     return jsonify({
         'status': 'success',
         'redirect': url_for('checkout')
