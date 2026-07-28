@@ -735,10 +735,10 @@ def dangnhap():
 @app.route('/dangky', methods=['GET', 'POST'])
 def dangky():
     if request.method == 'POST':
-        username = request.form['username']
-        email = request.form['email']
-        password = request.form['password']
-        confirm_password = request.form['confirm_password']
+        hoten = request.form.get('hoten', '').strip() or request.form.get('username', '').strip()
+        email = request.form.get('email', '').strip()
+        password = request.form.get('password', '')
+        confirm_password = request.form.get('confirm_password', '')
         sdt = request.form.get('sdt', '').strip()
         cauhoibaomat = request.form.get('cauhoibaomat', '').strip()
         cautraloibaomat = request.form.get('cautraloibaomat', '').strip()
@@ -751,21 +751,34 @@ def dangky():
             flash("Vui lòng chọn câu hỏi bảo mật và nhập câu trả lời!", "error")
             return render_template('admin/dangky.html')
 
+        cursor = mysql.connection.cursor()
+        
+        # Kiểm tra trùng lặp Email đã được đăng ký trước đó chưa
+        cursor.execute("SELECT MaTaiKhoan FROM TaiKhoan WHERE Email = %s", [email])
+        existing_user = cursor.fetchone()
+        if existing_user:
+            cursor.close()
+            flash("Địa chỉ Email này đã được đăng ký trước đó! Vui lòng chọn Email khác hoặc Đăng nhập.", "error")
+            return render_template('admin/dangky.html')
+
         try:
-            cursor = mysql.connection.cursor()
+            username_val = email  # Đăng nhập mặc định dùng Email
             cursor.execute("""
                 INSERT INTO TaiKhoan (HoTen, Username, Password, Email, CCCD, SDT, DiaChi, CauHoiBaoMat, CauTraLoiBaoMat, MaVaiTro)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """, (
-                username, username, password, email, 
+                hoten, username_val, password, email, 
                 '', sdt, '', cauhoibaomat, cautraloibaomat, 2
             ))
             mysql.connection.commit()
-            flash("Đăng ký thành công! Bạn có thể đăng nhập ngay bây giờ.", "success")
+            cursor.close()
+            flash("Đăng ký tài khoản thành công! Bạn có thể đăng nhập ngay bây giờ.", "success")
             return redirect(url_for('dangnhap'))
         except Exception as e:
-            flash("Có lỗi xảy ra hoặc tài khoản/email đã tồn tại.", "error")
-            print(e)
+            mysql.connection.rollback()
+            cursor.close()
+            flash("Có lỗi xảy ra trong quá trình đăng ký. Vui lòng thử lại sau!", "error")
+            print("Lỗi đăng ký:", e)
 
     return render_template('admin/dangky.html')
 

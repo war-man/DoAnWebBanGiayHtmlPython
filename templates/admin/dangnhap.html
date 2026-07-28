@@ -87,7 +87,8 @@
                         Nhập email và mật khẩu của bạn để tiếp tục
                     </p>
                 </div>
-                <!-- Flash Messages -->
+                <!-- Flash Messages (Always Hidden) -->
+                <div class="d-none" style="display: none !important;">
                 {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %} {% for category, message in messages %}
                 <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show rounded-3 fs-7 py-2" role="alert">
                     <i class="fas fa-exclamation-circle me-1">
@@ -97,6 +98,7 @@
                     </button>
                 </div>
                 {% endfor %} {% endif %} {% endwith %}
+                </div>
                 <form action="{{ url_for('dangnhap') }}" method="POST" class="d-flex flex-column gap-3">
                     <div>
                         <label class="form-label fw-semibold fs-7">
