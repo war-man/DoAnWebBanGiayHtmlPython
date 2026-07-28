@@ -87,14 +87,20 @@
                         Nhập email và mật khẩu của bạn để tiếp tục
                     </p>
                 </div>
-                <!-- Thông báo riêng trên Form đăng nhập (Chỉ hiển thị khi đổi mật khẩu thành công) -->
+                <!-- Thông báo riêng trên Form đăng nhập -->
                 <div id="loginFormNotice" class="mb-2">
                     {% with messages = get_flashed_messages(with_categories=true) %}
                         {% if messages %}
                             {% for category, message in messages %}
-                                {% if category == 'register_success' or category == 'success' %}
+                                {% if category in ['error', 'danger', 'login_error'] %}
+                                <div class="alert alert-danger alert-dismissible fade show rounded-3 fs-7 py-2 border-0 shadow-sm" role="alert">
+                                    <i class="fas fa-exclamation-circle me-2 text-danger"></i>
+                                    <strong>Đăng nhập thất bại:</strong> {{ message }}
+                                    <button type="button" class="btn-close py-2" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                                {% elif category == 'register_success' %}
                                 <div class="alert alert-success alert-dismissible fade show rounded-3 fs-7 py-2 border-0 shadow-sm" role="alert">
-                                    <i class="fas fa-check-circle me-2"></i>
+                                    <i class="fas fa-check-circle me-2 text-success"></i>
                                     <strong>Đăng ký thành công!</strong> {{ message }}
                                     <button type="button" class="btn-close py-2" data-bs-dismiss="alert" aria-label="Close"></button>
                                 </div>
