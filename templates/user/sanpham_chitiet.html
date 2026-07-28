@@ -358,10 +358,16 @@
         <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
         <script>
         $(document).ready(function ()  {
-            // Click handler cho nút chọn Size giày (Hiển thị nổi bật trạng thái selected)
-            $('#sizeButtonGroup label.size-option-btn').on('click', function () {
+            // Change handler cho nút chọn Size giày (Đồng bộ trạng thái radio và màu sắc nổi bật)
+            $(document).on('change', 'input[name="selected_size"]', function () {
                 $('#sizeButtonGroup label.size-option-btn').removeClass('active selected');
-                $(this).addClass('active selected');
+                $('label[for="' + $(this).attr('id') + '"]').addClass('active selected');
+            });
+            $('#sizeButtonGroup label.size-option-btn').on('click', function () {
+                const targetId = $(this).attr('for');
+                if (targetId) {
+                    $('#' + targetId).prop('checked', true).trigger('change');
+                }
             });
             $('.add-to-cart-detail-btn').on('click', function ()  {
                 const masp = $(this).data('masp');
@@ -379,7 +385,7 @@
                             window.location.href = response.redirect;
                         }
                         else if (response.status === 'success')  {
-                            alert('Đã thêm sản phẩm ' + tensp + ' (Size ' + size + ') vào giỏ hàng!');
+                            window.location.reload();
                         }
                     }
                 }

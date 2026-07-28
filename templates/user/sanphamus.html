@@ -538,7 +538,7 @@
                             alert(response.message);
                             window.location.href = response.redirect;
                         } else if (response.status === 'success') {
-                            alert('Sản phẩm ' + tensp + ' (Size ' + size + ') đã được thêm vào giỏ hàng!');
+                            window.location.reload();
                         }
                     }
                 });
