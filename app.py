@@ -987,6 +987,7 @@ def chitiet_sanpham(masp):
 def add_to_cart():
     # Kiểm tra xem người dùng đã đăng nhập chưa
     if not session.get('loggedin'):
+        flash('Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng!', 'login_required')
         return jsonify({
             'status': 'login_required',
             'message': 'Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng!',
@@ -1030,6 +1031,7 @@ def add_to_cart():
 @app.route('/buy_now', methods=['POST'])
 def buy_now():
     if not session.get('loggedin'):
+        flash('Vui lòng đăng nhập để mua hàng ngay!', 'login_required')
         return jsonify({
             'status': 'login_required',
             'message': 'Vui lòng đăng nhập để mua hàng ngay!',
