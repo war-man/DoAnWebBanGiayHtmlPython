@@ -100,11 +100,11 @@
             </div>
         </div>
 
-        <!-- Thông báo dùng alert mặc định của trình duyệt (Native Browser Alert) -->
+        <!-- Thông báo dùng alert mặc định CHỈ khi có lỗi/thất bại (Khi thành công tự động nạp lại trang) -->
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 {% for category, message in messages %}
-                    {% if category in ['success', 'danger', 'warning'] %}
+                    {% if category in ['danger', 'error', 'warning'] %}
                     <script>
                         alert({{ message | tojson }});
                     </script>
