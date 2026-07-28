@@ -36,15 +36,17 @@ CREATE TABLE TaiKhoan (
     SDT VARCHAR(20),
     DiaChi VARCHAR(255),
     AnhDaiDien VARCHAR(255) DEFAULT 'avatar/default_avatar.png',
+    CauHoiBaoMat VARCHAR(255) DEFAULT 'Tên con vật nuôi đầu tiên của bạn?',
+    CauTraLoiBaoMat VARCHAR(255) DEFAULT 'cho',
     NgayTao DATETIME DEFAULT CURRENT_TIMESTAMP,
     MaVaiTro INT NOT NULL,
     CONSTRAINT FK_TaiKhoan_VaiTro
         FOREIGN KEY (MaVaiTro) REFERENCES VaiTro(MaVaiTro)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO TaiKhoan (HoTen, Username, Password, Email, CCCD, SDT, DiaChi, AnhDaiDien, MaVaiTro) VALUES 
-('Quản Trị Viên', 'admin', 'admin123', 'admin@gmail.com', '123456789012', '0987654321', '266 Đội Cấn, Ba Đình, Hà Nội', 'avatar/default_avatar.png', 1),
-('Khách Hàng Demo', 'user', 'user123', 'user@gmail.com', '987654321098', '0912345678', '123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh', 'avatar/default_avatar.png', 2);
+INSERT INTO TaiKhoan (HoTen, Username, Password, Email, CCCD, SDT, DiaChi, AnhDaiDien, CauHoiBaoMat, CauTraLoiBaoMat, MaVaiTro) VALUES 
+('Quản Trị Viên', 'admin', 'admin123', 'admin@gmail.com', '123456789012', '0987654321', '266 Đội Cấn, Ba Đình, Hà Nội', 'avatar/default_avatar.png', 'Tên con vật nuôi đầu tiên của bạn?', 'cho', 1),
+('Khách Hàng Demo', 'user', 'user123', 'user@gmail.com', '987654321098', '0912345678', '123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh', 'avatar/default_avatar.png', 'Tên con vật nuôi đầu tiên của bạn?', 'cho', 2);
 
 -- 3. Bảng OTP
 CREATE TABLE OTP (

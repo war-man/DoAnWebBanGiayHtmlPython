@@ -158,6 +158,37 @@
                             <input type="password" name="confirm_password" class="form-control border-start-0 rounded-end-3 py-2" placeholder="Nhập lại mật khẩu..." required>
                         </div>
                     </div>
+                    <div>
+                        <label class="form-label fw-semibold fs-7">
+                            Câu hỏi bảo mật (Dùng khi quên mật khẩu) *
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-secondary border-end-0 rounded-start-3">
+                                <i class="fas fa-question-circle">
+                                </i>
+                            </span>
+                            <select name="cauhoibaomat" class="form-select border-start-0 rounded-end-3 py-2 fs-7" required>
+                                <option value="" disabled selected>-- Chọn câu hỏi bảo mật --</option>
+                                <option value="Tên con vật nuôi đầu tiên của bạn?">Tên con vật nuôi đầu tiên của bạn?</option>
+                                <option value="Trường tiểu học đầu tiên bạn đã học?">Trường tiểu học đầu tiên bạn đã học?</option>
+                                <option value="Thành phố cha mẹ bạn gặp nhau?">Thành phố cha mẹ bạn gặp nhau?</option>
+                                <option value="Món ăn bạn yêu thích nhất?">Món ăn bạn yêu thích nhất?</option>
+                                <option value="Tên người bạn thân thời thơ ấu của bạn?">Tên người bạn thân thời thơ ấu của bạn?</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label fw-semibold fs-7">
+                            Câu trả lời bảo mật *
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-secondary border-end-0 rounded-start-3">
+                                <i class="fas fa-key">
+                                </i>
+                            </span>
+                            <input type="text" name="cautraloibaomat" class="form-control border-start-0 rounded-end-3 py-2" placeholder="vd: Chó mực" required>
+                        </div>
+                    </div>
                     <button type="submit" class="btn btn-primary btn-lg fw-semibold rounded-pill py-3 text-dark shadow mt-2">
                         <i class="fas fa-user-plus me-2">
                         </i>

@@ -740,19 +740,25 @@ def dangky():
         password = request.form['password']
         confirm_password = request.form['confirm_password']
         sdt = request.form.get('sdt', '').strip()
+        cauhoibaomat = request.form.get('cauhoibaomat', '').strip()
+        cautraloibaomat = request.form.get('cautraloibaomat', '').strip()
 
         if password != confirm_password:
-            flash("Mật khẩu không khớp!", "error")
+            flash("Mật khẩu xác nhận không khớp!", "error")
+            return render_template('admin/dangky.html')
+
+        if not cauhoibaomat or not cautraloibaomat:
+            flash("Vui lòng chọn câu hỏi bảo mật và nhập câu trả lời!", "error")
             return render_template('admin/dangky.html')
 
         try:
             cursor = mysql.connection.cursor()
             cursor.execute("""
-                INSERT INTO TaiKhoan (HoTen, Username, Password, Email, CCCD, SDT, DiaChi, MaVaiTro)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                INSERT INTO TaiKhoan (HoTen, Username, Password, Email, CCCD, SDT, DiaChi, CauHoiBaoMat, CauTraLoiBaoMat, MaVaiTro)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """, (
                 username, username, password, email, 
-                '', sdt, '', 2
+                '', sdt, '', cauhoibaomat, cautraloibaomat, 2
             ))
             mysql.connection.commit()
             flash("Đăng ký thành công! Bạn có thể đăng nhập ngay bây giờ.", "success")
@@ -763,94 +769,68 @@ def dangky():
 
     return render_template('admin/dangky.html')
 
-#Hàm tạo mã OTP 
-def generate_otp():
-    """Hàm tạo mã OTP"""
-    return f"{random.randint(0, 9999):04d}"
+# Route lấy câu hỏi bảo mật cho Quên mật khẩu
+@app.route('/get_security_question', methods=['POST'])
+def get_security_question():
+    data = request.json or {}
+    email_or_user = data.get('email', '').strip()
 
-def send_email_otp(email):
-    """Hàm gửi OTP qua email"""
-    from_email = "nth08051116@gmail.com"
-    from_password = "jgbq qxle grkb iqqi"
-    otp = generate_otp()
+    if not email_or_user:
+        return jsonify({'status': 'error', 'message': 'Vui lòng nhập Email hoặc Tên đăng nhập!'}), 400
 
-    # Cấu hình email
-    subject = "Mã OTP xác nhận"
-    body = f"""\
-    <html>
-        <body>
-            <p><strong>Mã OTP xác nhận:&nbsp;</strong></p>
-            <p>{otp}</p>
-        </body>
-    </html>
-    """
+    cursor = mysql.connection.cursor()
+    cursor.execute("SELECT Email, CauHoiBaoMat FROM TaiKhoan WHERE Email = %s OR Username = %s", (email_or_user, email_or_user))
+    account = cursor.fetchone()
+    cursor.close()
 
-    msg = MIMEMultipart()
-    msg['From'] = from_email
-    msg['To'] = email
-    msg['Subject'] = subject
-    msg.attach(MIMEText(body, 'html'))
-
-    try:
-        # Kết nối với SMTP server
-        with smtplib.SMTP('smtp.gmail.com', 587) as server:
-            server.starttls()  # Bật chế độ mã hóa
-            server.login(from_email, from_password)
-            server.sendmail(from_email, email, msg.as_string())
-        return otp
-    except Exception as e:
-        print(f"Lỗi khi gửi email: {e}")
-        return None
-
-@app.route('/CheckLossPassEmail', methods=['POST'])
-def check_loss_pass_email():
-    """Route kiểm tra và gửi OTP đến email"""
-    data = request.json
-    email = data.get('lossPassEmail')
-
-    if not email:
-        return jsonify({'status': 'error', 'message': 'Email không được để trống!'}), 400
-
-    # TODO: Thêm logic kiểm tra email có tồn tại trong database
-    # Giả sử email luôn hợp lệ trong ví dụ này
-    otp = send_email_otp(email)
-    if otp:
-        # Lưu OTP vào session
-        session['otp'] = otp
-        session['email'] = email
-        return jsonify({'status': 'success', 'message': 'Mã OTP đã được gửi đến email của bạn!'})
+    if account:
+        question = account.get('CauHoiBaoMat') or 'Tên con vật nuôi đầu tiên của bạn?'
+        return jsonify({'status': 'success', 'email': account['Email'], 'question': question})
     else:
-        return jsonify({'status': 'error', 'message': 'Không thể gửi email. Vui lòng thử lại sau!'}), 500
+        return jsonify({'status': 'error', 'message': 'Tài khoản hoặc Email không tồn tại trong hệ thống!'}), 404
 
-#Hàm đổi mật khẩu 
-@app.route('/ResetPassword', methods=['POST'])
-def reset_password():
-    data = request.json
-    new_password = data.get('newPassword')
-    
-    # Kiểm tra mật khẩu hợp lệ
-    if not new_password or len(new_password) < 8:
-        return jsonify({"status": "error", "message": "Mật khẩu phải có ít nhất 8 ký tự."}), 400
-    
-    # Lấy email từ session (sau khi người dùng xác thực OTP)
-    email = session.get('email')
-    if not email:
-        return jsonify({"status": "error", "message": "Không xác định được người dùng. Vui lòng thử lại!"}), 400
+# Route đổi mật khẩu qua Câu hỏi bảo mật
+@app.route('/reset_password_security', methods=['POST'])
+def reset_password_security():
+    data = request.json or {}
+    email = data.get('email', '').strip()
+    answer = data.get('answer', '').strip()
+    new_password = data.get('new_password', '').strip()
+    confirm_password = data.get('confirm_password', '').strip()
 
-    # Kết nối cơ sở dữ liệu và cập nhật mật khẩu
+    if not email or not answer or not new_password:
+        return jsonify({'status': 'error', 'message': 'Vui lòng nhập đầy đủ thông tin!'}), 400
+
+    if new_password != confirm_password:
+        return jsonify({'status': 'error', 'message': 'Mật khẩu xác nhận không trùng khớp!'}), 400
+
+    if len(new_password) < 6:
+        return jsonify({'status': 'error', 'message': 'Mật khẩu phải có ít nhất 6 ký tự!'}), 400
+
+    cursor = mysql.connection.cursor()
+    cursor.execute("SELECT MaTaiKhoan, CauTraLoiBaoMat FROM TaiKhoan WHERE Email = %s", [email])
+    account = cursor.fetchone()
+
+    if not account:
+        cursor.close()
+        return jsonify({'status': 'error', 'message': 'Không tìm thấy tài khoản!'}), 404
+
+    db_answer = (account.get('CauTraLoiBaoMat') or '').strip().lower()
+    user_answer = answer.strip().lower()
+
+    if db_answer != user_answer:
+        cursor.close()
+        return jsonify({'status': 'error', 'message': 'Câu trả lời bảo mật không chính xác! Vui lòng thử lại.'}), 400
+
     try:
-        cursor = mysql.connection.cursor()
-
-        # Cập nhật mật khẩu người dùng dựa trên email
         cursor.execute("UPDATE TaiKhoan SET Password = %s WHERE Email = %s", (new_password, email))
-        mysql.connection.commit()  # Lưu thay đổi
-
+        mysql.connection.commit()
         cursor.close()
-        return jsonify({"status": "success", "message": "Mật khẩu đã được cập nhật thành công!"})
+        return jsonify({'status': 'success', 'message': 'Đổi mật khẩu thành công! Bạn có thể đăng nhập bằng mật khẩu mới.'})
     except Exception as e:
-        mysql.connection.rollback()  # Quay lại nếu có lỗi
+        mysql.connection.rollback()
         cursor.close()
-        return jsonify({"status": "error", "message": f"Lỗi khi cập nhật mật khẩu: {str(e)}"}), 500
+        return jsonify({'status': 'error', 'message': f'Lỗi hệ thống: {str(e)}'}), 500
 
 #Route đăng xuất 
 @app.route('/dangxuat')

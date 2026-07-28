@@ -143,75 +143,177 @@
                 </form>
             </div>
         </div>
-        <!-- Modal Quên Mật Khẩu / Gửi OTP -->
+        <!-- Modal Quên Mật Khẩu Bằng Câu Hỏi Bảo Mật -->
         <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content rounded-4 border-0 shadow">
                     <div class="modal-header bg-dark text-white rounded-top-4">
                         <h5 class="modal-title fw-semibold text-primary">
-                            <i class="fas fa-key me-2">
-                            </i>
+                            <i class="fas fa-user-shield me-2"></i>
                             Khôi Phục Mật Khẩu
                         </h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal">
-                        </button>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body p-4">
-                        <p class="text-muted fs-7">
-                            Nhập Email đã đăng ký để nhận mã OTP khôi phục mật khẩu qua Email.
-                        </p>
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold fs-7">
-                                Email nhận OTP
-                            </label>
-                            <input type="email" id="lossPassEmail" class="form-control rounded-3 py-2" placeholder="email@example.com">
+                        <div id="securityAlert"></div>
+
+                        <!-- Bước 1: Nhập Email/Tên đăng nhập -->
+                        <div id="step1_email">
+                            <p class="text-muted fs-7 mb-3">
+                                Nhập Email hoặc Tên đăng nhập của bạn để kiểm tra Câu hỏi bảo mật.
+                            </p>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold fs-7">Email / Tên đăng nhập *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="fas fa-envelope text-secondary"></i></span>
+                                    <input type="text" id="forgotEmailInput" class="form-control border-start-0 py-2" placeholder="vd: user@gmail.com hoặc nguyenvana">
+                                </div>
+                            </div>
+                            <button type="button" id="btnCheckEmail" class="btn btn-primary w-100 fw-semibold rounded-pill py-2 text-dark">
+                                <i class="fas fa-arrow-right me-1"></i> TIẾP TỤC
+                            </button>
                         </div>
-                        <button type="button" id="btnSendOtp" class="btn btn-primary w-100 fw-semibold rounded-pill py-2 text-dark">
-                            <i class="fas fa-paper-plane me-1">
-                            </i>
-                            GỬI MÃ OTP
-                        </button>
-                        <div id="otpNotice" class="mt-3 text-center fs-7">
+
+                        <!-- Bước 2: Trả lời câu hỏi bảo mật & Nhập mật khẩu mới -->
+                        <div id="step2_security" class="d-none">
+                            <div class="alert alert-info py-2 fs-7 mb-3">
+                                <i class="fas fa-question-circle me-1"></i>
+                                <strong>Câu hỏi bảo mật:</strong><br>
+                                <span id="displaySecurityQuestion" class="fw-bold text-dark fs-6"></span>
+                            </div>
+                            
+                            <input type="hidden" id="verifiedEmail">
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold fs-7">Câu trả lời bảo mật của bạn *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="fas fa-key text-secondary"></i></span>
+                                    <input type="text" id="securityAnswerInput" class="form-control border-start-0 py-2" placeholder="Nhập câu trả lời...">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold fs-7">Mật khẩu mới *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="fas fa-lock text-secondary"></i></span>
+                                    <input type="password" id="newPasswordInput" class="form-control border-start-0 py-2" placeholder="Nhập mật khẩu mới (tối thiểu 6 ký tự)">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold fs-7">Xác nhận mật khẩu mới *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="fas fa-shield-alt text-secondary"></i></span>
+                                    <input type="password" id="confirmPasswordInput" class="form-control border-start-0 py-2" placeholder="Nhập lại mật khẩu mới">
+                                </div>
+                            </div>
+
+                            <button type="button" id="btnResetPassSecurity" class="btn btn-success w-100 fw-semibold rounded-pill py-2 text-white">
+                                <i class="fas fa-check-circle me-1"></i> XÁC NHẬN ĐỔI MẬT KHẨU
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+
         <!-- Footer -->
         <footer class="bg-dark text-light py-4 mt-auto">
             <div class="container text-center text-secondary fs-7">
                 &copy; 2026 Bản quyền thuộc về SHOE STORE
             </div>
         </footer>
+
         <!-- Bootstrap 5 JS Bundle & jQuery -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
         <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
         <script>
-        $(document).ready(function()  {
-            $('#btnSendOtp').on('click', function()  {
-                const email = $('#lossPassEmail').val();
-                if (!email)  {
-                    alert('Vui lòng nhập Email!');
+        $(document).ready(function() {
+            // Reset modal on show
+            $('#forgotPasswordModal').on('show.bs.modal', function () {
+                $('#step1_email').removeClass('d-none');
+                $('#step2_security').addClass('d-none');
+                $('#securityAlert').empty();
+                $('#forgotEmailInput').val('');
+                $('#securityAnswerInput').val('');
+                $('#newPasswordInput').val('');
+                $('#confirmPasswordInput').val('');
+            });
+
+            // Bước 1: Kiểm tra Email và lấy câu hỏi bảo mật
+            $('#btnCheckEmail').on('click', function() {
+                const emailOrUser = $('#forgotEmailInput').val().trim();
+                if (!emailOrUser) {
+                    $('#securityAlert').html('<div class="alert alert-warning py-2 fs-7"><i class="fas fa-exclamation-triangle me-1"></i> Vui lòng nhập Email hoặc Tên đăng nhập!</div>');
                     return;
                 }
-                $('#otpNotice').html('<div class="text-primary fw-semibold"><i class="fas fa-spinner fa-spin me-1"></i> Đang gửi mã OTP...</div>');
-                $.ajax( {
-                    url: '/CheckLossPassEmail', method: 'POST', contentType: 'application/json', data: JSON.stringify( {
-                        lossPassEmail: email
-                    }
-                    ), success: function(res)  {
-                        $('#otpNotice').html('<div class="alert alert-success mt-2 py-2 fs-7">' + res.message + '</div>');
-                    }
-                    , error: function(err)  {
+
+                $('#securityAlert').html('<div class="text-primary fw-semibold py-2 fs-7"><i class="fas fa-spinner fa-spin me-1"></i> Đang tìm kiếm tài khoản...</div>');
+
+                $.ajax({
+                    url: '/get_security_question',
+                    method: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({ email: emailOrUser }),
+                    success: function(res) {
+                        $('#securityAlert').empty();
+                        $('#displaySecurityQuestion').text(res.question);
+                        $('#verifiedEmail').val(res.email);
+                        $('#step1_email').addClass('d-none');
+                        $('#step2_security').removeClass('d-none');
+                    },
+                    error: function(err) {
                         const msg = err.responseJSON ? err.responseJSON.message : 'Có lỗi xảy ra.';
-                        $('#otpNotice').html('<div class="alert alert-danger mt-2 py-2 fs-7">' + msg + '</div>');
+                        $('#securityAlert').html('<div class="alert alert-danger py-2 fs-7"><i class="fas fa-times-circle me-1"></i> ' + msg + '</div>');
                     }
+                });
+            });
+
+            // Bước 2: Xác nhận câu trả lời bảo mật và Đổi mật khẩu
+            $('#btnResetPassSecurity').on('click', function() {
+                const email = $('#verifiedEmail').val();
+                const answer = $('#securityAnswerInput').val().trim();
+                const newPass = $('#newPasswordInput').val();
+                const confirmPass = $('#confirmPasswordInput').val();
+
+                if (!answer) {
+                    $('#securityAlert').html('<div class="alert alert-warning py-2 fs-7"><i class="fas fa-exclamation-triangle me-1"></i> Vui lòng nhập câu trả lời bảo mật!</div>');
+                    return;
                 }
-                );
-            }
-            );
-        }
-        );
+                if (!newPass || newPass.length < 6) {
+                    $('#securityAlert').html('<div class="alert alert-warning py-2 fs-7"><i class="fas fa-exclamation-triangle me-1"></i> Mật khẩu mới phải từ 6 ký tự trở lên!</div>');
+                    return;
+                }
+                if (newPass !== confirmPass) {
+                    $('#securityAlert').html('<div class="alert alert-warning py-2 fs-7"><i class="fas fa-exclamation-triangle me-1"></i> Mật khẩu xác nhận không khớp!</div>');
+                    return;
+                }
+
+                $('#securityAlert').html('<div class="text-primary fw-semibold py-2 fs-7"><i class="fas fa-spinner fa-spin me-1"></i> Đang xác thực và cập nhật mật khẩu...</div>');
+
+                $.ajax({
+                    url: '/reset_password_security',
+                    method: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        email: email,
+                        answer: answer,
+                        new_password: newPass,
+                        confirm_password: confirmPass
+                    }),
+                    success: function(res) {
+                        $('#securityAlert').html('<div class="alert alert-success py-2 fs-7"><i class="fas fa-check-circle me-1"></i> ' + res.message + '</div>');
+                        setTimeout(function() {
+                            $('#forgotPasswordModal').modal('hide');
+                        }, 2000);
+                    },
+                    error: function(err) {
+                        const msg = err.responseJSON ? err.responseJSON.message : 'Câu trả lời bảo mật không chính xác!';
+                        $('#securityAlert').html('<div class="alert alert-danger py-2 fs-7"><i class="fas fa-times-circle me-1"></i> ' + msg + '</div>');
+                    }
+                });
+            });
+        });
         </script>
     </body>
 </html>
