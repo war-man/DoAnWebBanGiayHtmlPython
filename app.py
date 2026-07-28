@@ -786,13 +786,13 @@ def dangky():
 @app.route('/get_security_question', methods=['POST'])
 def get_security_question():
     data = request.json or {}
-    email_or_user = data.get('email', '').strip()
+    email = data.get('email', '').strip()
 
-    if not email_or_user:
-        return jsonify({'status': 'error', 'message': 'Vui lòng nhập Email hoặc Tên đăng nhập!'}), 400
+    if not email:
+        return jsonify({'status': 'error', 'message': 'Vui lòng nhập địa chỉ Email!'}), 400
 
     cursor = mysql.connection.cursor()
-    cursor.execute("SELECT Email, CauHoiBaoMat FROM TaiKhoan WHERE Email = %s OR Username = %s", (email_or_user, email_or_user))
+    cursor.execute("SELECT Email, CauHoiBaoMat FROM TaiKhoan WHERE Email = %s", [email])
     account = cursor.fetchone()
     cursor.close()
 
@@ -800,7 +800,7 @@ def get_security_question():
         question = account.get('CauHoiBaoMat') or 'Tên con vật nuôi đầu tiên của bạn?'
         return jsonify({'status': 'success', 'email': account['Email'], 'question': question})
     else:
-        return jsonify({'status': 'error', 'message': 'Tài khoản hoặc Email không tồn tại trong hệ thống!'}), 404
+        return jsonify({'status': 'error', 'message': 'Địa chỉ Email này không tồn tại trong hệ thống!'}), 404
 
 # Route đổi mật khẩu qua Câu hỏi bảo mật
 @app.route('/reset_password_security', methods=['POST'])

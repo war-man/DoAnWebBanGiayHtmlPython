@@ -159,16 +159,16 @@
                     <div class="modal-body p-4">
                         <div id="securityAlert"></div>
 
-                        <!-- Bước 1: Nhập Email/Tên đăng nhập -->
+                        <!-- Bước 1: Nhập Email -->
                         <div id="step1_email">
                             <p class="text-muted fs-7 mb-3">
-                                Nhập Email hoặc Tên đăng nhập của bạn để kiểm tra Câu hỏi bảo mật.
+                                Nhập địa chỉ Email của bạn để kiểm tra Câu hỏi bảo mật.
                             </p>
                             <div class="mb-3">
-                                <label class="form-label fw-semibold fs-7">Email / Tên đăng nhập *</label>
+                                <label class="form-label fw-semibold fs-7">Địa chỉ Email *</label>
                                 <div class="input-group">
                                     <span class="input-group-text bg-light border-end-0"><i class="fas fa-envelope text-secondary"></i></span>
-                                    <input type="text" id="forgotEmailInput" class="form-control border-start-0 py-2" placeholder="vd: user@gmail.com hoặc nguyenvana">
+                                    <input type="email" id="forgotEmailInput" class="form-control border-start-0 py-2" placeholder="vd: user@gmail.com">
                                 </div>
                             </div>
                             <button type="button" id="btnCheckEmail" class="btn btn-primary w-100 fw-semibold rounded-pill py-2 text-dark">
@@ -246,7 +246,7 @@
             $('#btnCheckEmail').on('click', function() {
                 const emailOrUser = $('#forgotEmailInput').val().trim();
                 if (!emailOrUser) {
-                    $('#securityAlert').html('<div class="alert alert-warning py-2 fs-7"><i class="fas fa-exclamation-triangle me-1"></i> Vui lòng nhập Email hoặc Tên đăng nhập!</div>');
+                    $('#securityAlert').html('<div class="alert alert-warning py-2 fs-7"><i class="fas fa-exclamation-triangle me-1"></i> Vui lòng nhập địa chỉ Email!</div>');
                     return;
                 }
 
@@ -306,8 +306,8 @@
                     success: function(res) {
                         $('#securityAlert').html('<div class="alert alert-success py-2 fs-7"><i class="fas fa-check-circle me-1"></i> ' + res.message + '</div>');
                         setTimeout(function() {
-                            $('#forgotPasswordModal').modal('hide');
-                        }, 2000);
+                            window.location.reload();
+                        }, 1500);
                     },
                     error: function(err) {
                         const msg = err.responseJSON ? err.responseJSON.message : 'Câu trả lời bảo mật không chính xác!';
