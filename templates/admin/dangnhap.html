@@ -87,21 +87,48 @@
                         Nhập email và mật khẩu của bạn để tiếp tục
                     </p>
                 </div>
-                <!-- Thông báo riêng trên Form đăng nhập -->
+                <!-- Thông báo DÀNH RIÊNG cho Form Đăng Nhập (Cách ly 100% với các thông báo khác) -->
                 <div id="loginFormNotice" class="mb-2">
                     {% with messages = get_flashed_messages(with_categories=true) %}
                         {% if messages %}
                             {% for category, message in messages %}
-                                {% if category in ['error', 'danger', 'login_error'] %}
+                                <!-- 1. Sai email / mật khẩu / lỗi đăng nhập -->
+                                {% if category in ['login_error', 'error'] %}
                                 <div class="alert alert-danger alert-dismissible fade show rounded-3 fs-7 py-2 border-0 shadow-sm" role="alert">
                                     <i class="fas fa-exclamation-circle me-2 text-danger"></i>
                                     <strong>Đăng nhập thất bại:</strong> {{ message }}
                                     <button type="button" class="btn-close py-2" data-bs-dismiss="alert" aria-label="Close"></button>
                                 </div>
+                                
+                                <!-- 2. Đăng ký tài khoản thành công -->
                                 {% elif category == 'register_success' %}
                                 <div class="alert alert-success alert-dismissible fade show rounded-3 fs-7 py-2 border-0 shadow-sm" role="alert">
                                     <i class="fas fa-check-circle me-2 text-success"></i>
                                     <strong>Đăng ký thành công!</strong> {{ message }}
+                                    <button type="button" class="btn-close py-2" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+
+                                <!-- 3. Đổi mật khẩu thành công -->
+                                {% elif category == 'reset_success' %}
+                                <div class="alert alert-success alert-dismissible fade show rounded-3 fs-7 py-2 border-0 shadow-sm" role="alert">
+                                    <i class="fas fa-key me-2 text-success"></i>
+                                    <strong>Đổi mật khẩu thành công!</strong> {{ message }}
+                                    <button type="button" class="btn-close py-2" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+
+                                <!-- 4. Yêu cầu đăng nhập trước khi thực hiện chức năng -->
+                                {% elif category == 'login_required' %}
+                                <div class="alert alert-warning alert-dismissible fade show rounded-3 fs-7 py-2 border-0 shadow-sm" role="alert">
+                                    <i class="fas fa-lock me-2 text-warning"></i>
+                                    <strong>Yêu cầu đăng nhập:</strong> {{ message }}
+                                    <button type="button" class="btn-close py-2" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+
+                                <!-- 5. Đăng xuất thành công -->
+                                {% elif category == 'logout_success' %}
+                                <div class="alert alert-info alert-dismissible fade show rounded-3 fs-7 py-2 border-0 shadow-sm" role="alert">
+                                    <i class="fas fa-info-circle me-2 text-info"></i>
+                                    {{ message }}
                                     <button type="button" class="btn-close py-2" data-bs-dismiss="alert" aria-label="Close"></button>
                                 </div>
                                 {% endif %}
