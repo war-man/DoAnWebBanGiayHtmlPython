@@ -848,11 +848,17 @@ def reset_password_security():
 #Route đăng xuất 
 @app.route('/dangxuat')
 def dangxuat():
-    # Xóa thông tin đăng nhập khỏi session
+    # Xóa sạch giỏ hàng và thông tin đăng nhập khỏi session khi đăng xuất
     session.pop('loggedin', None)
     session.pop('id', None)
     session.pop('username', None)
     session.pop('role', None)
+    session.pop('email', None)
+    session.pop('tenkh', None)
+    session.pop('sdt', None)
+    session.pop('avatar', None)
+    session.pop('cart', None)  # Xóa sạch giỏ hàng khi đăng xuất
+    flash('Bạn đã đăng xuất tài khoản thành công.', 'logout_success')
 
     # Chuyển hướng người dùng về trang đăng nhập
     return redirect(url_for('dangnhap'))
