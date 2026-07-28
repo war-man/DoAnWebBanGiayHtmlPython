@@ -100,18 +100,14 @@
             </div>
         </div>
 
-        <!-- Notification Toast Alert Banner (Căn Giữa Màn Hình) -->
+        <!-- Thông báo dùng alert mặc định của trình duyệt (Native Browser Alert) -->
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 {% for category, message in messages %}
                     {% if category in ['success', 'danger', 'warning'] %}
-                    <div class="position-fixed top-50 start-50 translate-middle p-3" style="z-index: 10800;">
-                        <div class="alert alert-{{ 'success' if category == 'success' else ('warning' if category == 'warning' else 'danger') }} alert-dismissible fade show shadow-lg rounded-4 border-0 py-3 px-4 d-flex align-items-center gap-3 bg-white" role="alert" style="min-width: 340px; max-width: 90vw; border-left: 6px solid {{ '#198754' if category == 'success' else ('#ffc107' if category == 'warning' else '#dc3545') }} !important;">
-                            <i class="fas fa-{{ 'check-circle text-success' if category == 'success' else ('exclamation-triangle text-warning' if category == 'warning' else 'times-circle text-danger') }} fs-3"></i>
-                            <div class="fw-bold fs-6 text-dark me-2">{{ message }}</div>
-                            <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
-                        </div>
-                    </div>
+                    <script>
+                        alert({{ message | tojson }});
+                    </script>
                     {% endif %}
                 {% endfor %}
             {% endif %}
